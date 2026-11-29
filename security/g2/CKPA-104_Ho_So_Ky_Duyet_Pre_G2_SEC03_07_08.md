@@ -1,4 +1,4 @@
-﻿# HỒ SƠ KÝ DUYỆT PRE-G2 - CKPA-104
+# HỒ SƠ KÝ DUYỆT PRE-G2 - CKPA-104
 
 - **Jira:** `CKPA-104` - `[G2][SEC03] Ký duyệt Pháp lý, SEC07/08 & 0 Lộ data`
 - **Parent Jira:** `CKPA-85` - `[G2][WP04-05] Hoàn thiện Workspace & Kiểm định Độc lập G2`
