@@ -81,6 +81,21 @@ class TestRepoGuard(unittest.TestCase):
             self.assertIn("[WRONG_DOMAIN]", joined)
             self.assertIn("[NO_MOCK_VIOLATION]", joined)
 
+    def test_detects_secrets_o1_enabled_and_formats_gha_annotations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake_pat = "ghp_" + "A" * 36
+            (root / "leak.md").write_text(
+                f"token={fake_pat}\nOPTION_O1_ENABLED = True\n",
+                encoding="utf-8",
+            )
+            _, errs = repo_guard.run_all_checks(root)
+            joined = "\n".join(errs)
+            self.assertIn("[SECRET_LEAK]", joined)
+            self.assertIn("[O1_SCOPE_VIOLATION]", joined)
+            ann = repo_guard.format_github_annotation("[O1_SCOPE_VIOLATION] leak.md:2 O1 must be OFF")
+            self.assertEqual(ann, "::error file=leak.md,line=2::[O1_SCOPE_VIOLATION] leak.md:2 O1 must be OFF")
+
 
 if __name__ == "__main__":
     unittest.main()
