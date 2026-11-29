@@ -14,6 +14,7 @@ Enforced on every PR/push in CRM-Knowledge-and-Policy-Assistant-Purchaser:
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import os
@@ -56,6 +57,20 @@ PII_PATTERNS = {
         r"(?i)(?:mst|ma[_\s-]*so[_\s-]*thue|tax[_\s-]*id)[:\s#-]*\d{10}\b"
     ),
 }
+
+SECRET_PATTERNS = {
+    "GITHUB_TOKEN": re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
+    "ATLASSIAN_TOKEN": re.compile(r"\bATATT3x[A-Za-z0-9_\-=]{20,}\b"),
+    "GOOGLE_API_KEY": re.compile(r"\bAIzaSy[A-Za-z0-9_\-]{25,}\b"),
+    "OPENAI_OR_LLM_KEY": re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_\-]{20,}\b"),
+    "SLACK_TOKEN": re.compile(r"\bxox[baprs]-[A-Za-z0-9\-]{10,}\b"),
+    "PRIVATE_KEY_HEADER": re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"),
+}
+
+O1_ENABLED_PATTERN = re.compile(
+    r"\b(?:OPTION_O1_ENABLED|ENABLE_O1_CONTEXT_IMPORT)\s*[:=]\s*true\b",
+    re.IGNORECASE,
+)
 
 AI_ARTIFACT_PATTERN = re.compile(r"\[cite\s*:\s*[\d,\s]+\]", re.IGNORECASE)
 LEGACY_ID_PATTERN = re.compile(r"\bCKPAOLD\b|\bSQUAD\b|\[(?:A[1-3]|B[1-3]|C[1-2]|D[1-2])\]")
@@ -186,6 +201,13 @@ def check_pii_and_artifacts(files: list[Path], root: Path = ROOT) -> list[str]:
             for kind, pat in PII_PATTERNS.items():
                 for match in pat.findall(line):
                     errors.append(f"[PII_HIT] {rel}:{line_no} [{kind}] -> {match}")
+            for kind, pat in SECRET_PATTERNS.items():
+                if pat.search(line):
+                    errors.append(f"[SECRET_LEAK] {rel}:{line_no} [{kind}] potential secret/token committed")
+            if O1_ENABLED_PATTERN.search(line):
+                errors.append(
+                    f"[O1_SCOPE_VIOLATION] {rel}:{line_no} Option O1 MUST stay OFF in Base Scope (OPTION_O1_ENABLED=False)"
+                )
             for art in AI_ARTIFACT_PATTERN.findall(line):
                 errors.append(f"[AI_ARTIFACT] {rel}:{line_no} leftover citation tag -> {art}")
             for leg in LEGACY_ID_PATTERN.findall(line):
@@ -374,10 +396,20 @@ def check_g1_manifests(root: Path = ROOT) -> list[str]:
     return errors
 
 
-def _write_step_summary(scanned_count: int, errors: list[str]) -> None:
-    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if not summary_path:
-        return
+ERROR_LOC_RE = re.compile(r"^\[[A-Z0-9_]+\]\s+([^\s:]+)(?::(\d+))?(.*)$")
+
+
+def format_github_annotation(err: str) -> str:
+    m = ERROR_LOC_RE.match(err)
+    if not m:
+        return f"::error::{err}"
+    rel, line_no, _ = m.groups()
+    if line_no:
+        return f"::error file={rel},line={line_no}::{err}"
+    return f"::error file={rel}::{err}"
+
+
+def build_markdown_report(scanned_count: int, errors: list[str]) -> str:
     lines = ["## Purchaser Repo Guardrails Summary\n"]
     lines.append(f"- **Files scanned:** `{scanned_count}`")
     if not errors:
@@ -389,8 +421,15 @@ def _write_step_summary(scanned_count: int, errors: list[str]) -> None:
             lines.append(f"- `{err}`")
         if len(errors) > 50:
             lines.append(f"- ... và `{len(errors) - 50}` lỗi khác.")
+    return "\n".join(lines) + "\n"
+
+
+def _write_step_summary(scanned_count: int, errors: list[str]) -> None:
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary_path:
+        return
     with open(summary_path, "a", encoding="utf-8") as fp:
-        fp.write("\n".join(lines) + "\n")
+        fp.write(build_markdown_report(scanned_count, errors))
 
 
 def run_all_checks(root: Path = ROOT) -> tuple[int, list[str]]:
@@ -404,19 +443,28 @@ def run_all_checks(root: Path = ROOT) -> tuple[int, list[str]]:
     return len(files), errors
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Purchaser Repo Automated Guardrails")
+    parser.add_argument("--report-md", help="Optional path to write Markdown summary report")
+    args = parser.parse_args(argv)
+
     scanned_count, errors = run_all_checks(ROOT)
     _write_step_summary(scanned_count, errors)
+    if args.report_md:
+        Path(args.report_md).write_text(build_markdown_report(scanned_count, errors), encoding="utf-8")
 
     print(f"Purchaser CI Guard scanned {scanned_count} file(s).")
     if errors:
         print(f"FAILED with {len(errors)} issue(s):")
+        is_gha = os.environ.get("GITHUB_ACTIONS") == "true"
         for err in errors:
             print(f"  - {err}")
+            if is_gha:
+                print(format_github_annotation(err))
         return 1
 
     print(
-        "PASSED: 0 forbidden/BOM files, 0 PII/AI/LaTeX/legacy/local-path hits, "
+        "PASSED: 0 forbidden/BOM files, 0 PII/secret/AI/LaTeX/legacy/local-path/O1 hits, "
         "SongNhat domain & No-Mock OK, exact 21/23 CSV schemas & G1 SHA-256 manifests verified."
     )
     return 0
