@@ -1,7 +1,7 @@
-# HỒ SƠ KÝ DUYỆT PRE-G2 - CKPA-104
+﻿# HỒ SƠ KÝ DUYỆT PRE-G2 - CKPA-104
 
-- **Jira:** `CKPA-104` - `[G2][SEC03] Ký duyệt Pháp lý, SEC07/08 & QL& data`
-- **Parent Jira:** `CKPA-85` - `[G2][IWP04-05] Hoàn thiện Workspace & Kiểm định Nghiệm thu G2`
+- **Jira:** `CKPA-104` - `[G2][SEC03] Ký duyệt Pháp lý, SEC07/08 & 0 Lộ data`
+- **Parent Jira:** `CKPA-85` - `[G2][WP04-05] Hoàn thiện Workspace & Kiểm định Độc lập G2`
 - **Cổng & Tiêu chí:** Pre-G2 (`G2-AC04`, `G2-AC07` | RFP: `SEC 01..08`, `Annex C`, `Annex F`, `R02..R05`)
 - **Branch:** `sec/CKPA-104-sign-pre-g2-legal-sec03-08`
 - **Ngày lập:** `28/11/2026`
@@ -23,7 +23,7 @@ Phạm vi bắt buộc:
 - SEC 03 & Khung pháp lý (R02–R05): tuân thủ Luật BVDLCN 91/2025/QH15 & NĐ 356/2025/NĐ-CP (R02–R03), Luật An ninh mạng 116/2025/QH15 (R05), Thông báo minh bạch AI, quyền chủ thể và đánh giá chuyển dữ liệu.
 - SEC 07: thông báo sự cố dữ liệu/sai lệch kiểm soát trọng yếu trong tối đa 4 giờ liên tục.
 - SEC 08: thay đổi provider/model/prompt/selector/scope, đánh giá rủi ro, test, rollback và emergency-disable.
-- QL& data: lịch lưu giữ, data owner, retention, backup, hold, deletion và withdrawal.
+- 0 Lộ data: lịch lưu giữ, data owner, retention, backup, hold, deletion và withdrawal.
 - Base Scope: O1 = OFF; không nạp dữ liệu CRM sản xuất vào giai đoạn G1/G2 và không chuyển hồ sơ khách hàng ra ngoài.
 
 ## 2. Ma trận bằng chứng Pre-G2
@@ -33,9 +33,9 @@ Phạm vi bắt buộc:
 | SEC 03 | Vai trò Controller/Processor/Subprocessor và xử lý dữ liệu | `security/g0/P1_HoSoPhapLy_CoNgay_v1_HoanChinh.md`; `security/g0/legal-privacy-review.md` | PENDING LEGAL SIGN-OFF |
 | SEC 03 | Cơ sở pháp lý, thông báo và quyền chủ thể | `security/g0/P1_HoSoPhapLy_CoNgay_v1_HoanChinh.md` | PENDING LEGAL SIGN-OFF |
 | SEC 03 | Đánh giá chuyển dữ liệu ra nước ngoài | `security/g0/legal-privacy-review.md` mục 2.1 | PENDING LEGAL SIGN-OFF |
-| Annex F | Lập luận phân loại AI có ngày & hồ sơ filing/conformity (`G2-AC07`) | `security/g2/CKPA-103_Lap_Luan_Phan_Loai_AI_Va_Ho_So_Annex_F_G2.md` | PR #64 SUBMITTED; PENDING S1/P1 REVIEW |
+| Annex F | Lập luận phân loại AI có ngày & hồ sơ filing/conformity (`G2-AC07`) | `security/g2/CKPA-103_Lap_Luan_Phan_Loai_AI_Va_Ho_So_Annex_F_G2.md` | PR #64 MERGED ON DEVELOP; PENDING LEGAL/S1/P1 SIGN-OFF |
 | SEC 06/07 | 4-hour incident notification, evidence freeze, fail-closed | `security/g0/legal-privacy-review.md` mục 1.6 | PENDING RUNBOOK SIGN-OFF |
-| SEC 05/07 | Withdrawal fail-closed | `security/g1/CKPA-70_Bao_Cao_Kiem_Toan_Lo_Lot_RBAC_Cache_FailClosed_G1.md` | TECHNICAL PASS; OWNER SIGN-OFF PENDING |
+| SEC 05/07 | Withdrawal fail-closed | `security/g1/CKPA-70_Bao_Cao_Kiem_Toan_Lo_Lot_RBAC_Cache_FailClosed_G1.md` | PR #65 MERGED ON DEVELOP; TECHNICAL PASS; OWNER SIGN-OFF PENDING |
 | SEC 08 | Change control, test and rollback | Runbook change-control trong mục 4 dưới đây | PENDING S5/P4 APPROVAL |
 | DAT/QL | Retention đề xuất 12 tháng / 90 ngày / 35 ngày | `security/g0/P1_RaSoat_Retention_v1_HoanChinh.md` | P1 ĐÃ DUYỆT CÓ SỬA; OWNER PENDING THEO HẠNG MỤC |
 | PII | Không PII trong kho chung/corpus/CI | `security/g1/CKPA-47_Chung_Nhan_Du_Lieu_Kiem_Thu_0_PII_G1.md` | G1 EVIDENCE PASS |
