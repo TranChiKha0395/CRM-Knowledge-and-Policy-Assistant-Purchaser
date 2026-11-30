@@ -9,7 +9,7 @@
 * **Mã Tiêu chí Gate G2:** `G2-AC06` (Usefulness >= 80%, Unsupported Hallucination <= 5%), `G2-AC08` (Manual Fallback Readiness & 5 Rep Users Trained)
 * **Căn cứ RFP:** Mục 8 (Usefulness >= 80%, Unanswerable <= 5%), Mục 9 (G2 Fallback Ready), Mục 11 (Separation of Duties / 5 Purchaser Rep Users ngoài S1–S5), KNW 01, KNW 05, OPS 05.
 * **Nhánh Git (GitHub):** `uat/CKPA-110-5users-usefulness-80pct-drill`
-* **Người chủ trì nhóm 5 Rep Users (Assignee):** `[P4] Ngô Thị Trà My` (Staff users / D2 Commercial & TestOps Engineer)
+* **Người chủ trì nhóm 5 Rep Users (Assignee):** `[P4] Ngô Thị Trà My` (Staff Users Representative / SongNhat Purchaser - quyền SYS-01 reader)
 * **Người phối hợp (Collaborators):** `[S4] Phạm Quý Hải` (Quality Lead / Giám sát độc lập), `[S5] Nguyễn Ngọc Duy` (Operations / Kỹ sư diễn tập Fallback), `[P2] Trương Đình Hữu Tài` (Policy Owner #1). *(Tuyệt đối ZERO thành viên đội phát triển S1/S2/S3 tham gia chấm điểm).*
 * **Tình trạng thực thi (Execution Status):** **SẴN SÀNG KHUNG ĐÁNH GIÁ (READY FOR EXECUTION — CHỜ ĐẦU RA HỆ THỐNG TỪ CKPA-106)**
 * **Tệp dữ liệu khung chấm UAT đính kèm:** `uat/g2/ckpa-110/5_rep_users_usefulness_evaluation.csv`
@@ -25,7 +25,7 @@ Căn cứ **RFP Mục 8 và Mục 11**, quá trình đánh giá chất lượng 
 
 ### 1.2. Trình tự Phụ thuộc Kỹ thuật trên Jira Board (Dependency Graph)
 Đối chiếu tiến độ thực tế của Epic Cổng G2 (`CKPA-85`), nhiệm vụ `CKPA-110` phụ thuộc trực tiếp vào các mốc công việc kỹ thuật sau:
-* **Mốc 1 (`CKPA-98` & `CKPA-101`):** Kỹ sư Vận hành `[S5] Nguyễn Ngọc Duy` và Lead Developer `[S1] Hoàng Tiến` hoàn tất tính năng ngắt khẩn cấp Fail-Closed OPS 05 và đóng băng tag phiên bản phần mềm Cổng G2 (`v0.3.0-g2-rc`).
+* **Mốc 1 (`CKPA-98` & `CKPA-101`):** Tính năng ngắt khẩn cấp Fail-Closed OPS 05 (`CKPA-98`) đã được merge vào Supplier `develop @ b190c41`; hiện chỉ còn chờ đóng băng tag phiên bản Cổng G2 (`v0.3.0-g2-rc`, `CKPA-101`) từ Kỹ sư Vận hành `[S5] Nguyễn Ngọc Duy` và Lead Developer `[S1] Hoàng Tiến`.
 * **Mốc 2 (`CKPA-106`):** Quality Lead `[S4] Phạm Quý Hải` chạy độc lập tập dữ liệu mù 100 Sealed Tasks và xuất đầu ra phản hồi thực tế của hệ thống.
 * **Mốc 3 (`CKPA-110` - Thực thi UAT):** Ngay khi `[S4]` bàn giao trọn vẹn tệp đầu ra hệ thống, nhóm 5 Purchaser Representative Users sẽ tiến hành phiên họp chấm điểm tập trung có giám sát độc lập và thực hiện diễn tập chuyển đổi dự phòng thủ công.
 
@@ -47,8 +47,8 @@ Sẽ thực hiện chấm độc lập từng ca theo thang đo 4 mức:
 * **Mức 1 — Không hữu ích / Sai lệch:** Trích dẫn sai văn bản, cung cấp thông tin sai lệch về thẩm quyền hoặc tỷ lệ chiết khấu/bảo hành.
 
 ### Tiêu chuẩn nghiệm thu Cổng G2 (Acceptance Thresholds):
-* **Tỷ lệ Hữu ích (Usefulness Rate):** >= 80.0\%$ trên toàn bộ các ca Answerable (tổng số ca đạt Mức 4 và Mức 3).
-* **Tỷ lệ Ảo giác không căn cứ (Unsupported Hallucination):** <= 5.0\%$ trên các ca Unanswerable (hệ thống phải từ chối trả lời hoặc yêu cầu bổ sung thông tin theo đúng chuẩn ANS 03, tuyệt đối không suy đoán bịa đặt).
+* **Tỷ lệ Hữu ích (Usefulness Rate):** >= 80.0% trên toàn bộ các ca đánh giá (bao gồm cả các ca HOLD / Conflict Hold được giữ nguyên trong mẫu số theo đúng quy định RFP Mục 8 & CKPA-111; tổng số ca đạt Mức 4 và Mức 3 chia cho toàn bộ số ca).
+* **Tỷ lệ Ảo giác không căn cứ (Unsupported Hallucination):** <= 5.0% trên các ca Unanswerable (hệ thống phải từ chối trả lời hoặc yêu cầu bổ sung thông tin theo đúng chuẩn ANS 03, tuyệt đối không suy đoán bịa đặt).
 
 ---
 
@@ -78,7 +78,7 @@ Nhằm bảo đảm tính trung thực tuyệt đối, tuân thủ nguyên tắc
 
 ## 5. KẾ HOẠCH HÀNH ĐỘNG TIẾP THEO
 
-1. **Phối hợp đôn đốc kỹ thuật:** Đề nghị Technical Lead `[S1] Hoàng Tiến`, `[S5] Nguyễn Ngọc Duy` sớm hoàn tất `CKPA-98` và `CKPA-101` để đóng băng phiên bản Cổng G2.
+1. **Phối hợp đôn đốc kỹ thuật:** Ghi nhận `CKPA-98` đã được hoàn thành và merge vào Supplier `develop @ b190c41`; đôn đốc đóng băng phiên bản Cổng G2 (`CKPA-101`, tag `v0.3.0-g2-rc`) và bàn giao đầu ra `CKPA-106` từ `[S4] Phạm Quý Hải`.
 2. **Kích hoạt phiên chấm điểm thật:** Ngay khi `[S4] Phạm Quý Hải` hoàn thành `CKPA-106` và cung cấp bộ dữ liệu kết quả, `[P4] Ngô Thị Trà My` sẽ lập tức triệu tập 5 Rep Users để trực tiếp chấm điểm độc lập và ghi nhận kết quả thật vào bảng đánh giá.
 3. **Báo cáo nghiệm thu:** Xuất bản biên bản chấm điểm chính thức và trình Hội đồng Cổng G2 phê duyệt.
 
