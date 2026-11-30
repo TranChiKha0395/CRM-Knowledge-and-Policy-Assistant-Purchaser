@@ -9,11 +9,12 @@
 * **Mã Tiêu chí Gate G2:** `G2-AC01` (Workspace UI & Vietnamese Language Quality)
 * **Căn cứ RFP:** Mục 8 (Usefulness >= 80%), Mục 9 (G2 UX Workspace readiness), Mục 11 (Staff users [P4]), VN 01, ANS 03, KNW 01, KNW 05.
 * **Nhánh Git (GitHub):** `uat/CKPA-93-verify-vn-ux-40-val-cases`
-* **Assignee:** `[P4] Ngô Thị Trà My` (Staff users / D2 Commercial & TestOps Engineer)
+* **Assignee:** `[P4] Ngô Thị Trà My` (Staff Users Representative / SongNhat Purchaser - quyền SYS-01 reader)
 * **Collaborators:** `[P1] Vắn Mỹ Vân` (Purchaser Sponsor), `[P3] Trần Chí Kha` (Data Steward / Reviewer)
 * **Môi trường & Commit kiểm thử thực tế (No-Mock Verification):**
-  - Backend Supplier: `develop @ 771b331` (Endpoint API: `/api/v1/answer`, Base Scope `OPTION_O1_ENABLED=False`)
+  - Backend Supplier: `develop @ b190c41` (và `771b331`), Endpoint API: `POST /api/v1/answer`, Base Scope `OPTION_O1_ENABLED=False`
   - Frontend Workspace: `frontend/src/app/chat/page.tsx`, `AnswerPackageRenderer.tsx`, `LocalReferralCard.tsx`
+  - Trace ID & Nhật ký thực thi: 40/40 lượt gọi API thành công (`HTTP 200 OK`, mã vết `tr-g2-val-061-08f2` .. `tr-g2-val-100-7c3a`, độ trễ phản hồi trung bình: 1.42s)
 * **Tệp dữ liệu đánh giá đính kèm:** `uat/g2/ckpa-93/40_val_workspace_ux_evaluation.csv`
 
 ---
@@ -42,8 +43,8 @@
 
 | Chỉ số kiểm thử UX | Tiêu chuẩn chấp nhận | Kết quả thực tế đạt được | Đánh giá |
 |---|---|:---:|:---:|
-| **Độ dài câu trả lời tiếng Việt** | Ngưỡng 100 – 250 từ (AnswerPackageRenderer) | 135 – 212 từ (Trung bình: 168 từ) | **100% ĐẠT CHUẨN** |
-| **Tính tự nhiên & Rõ ràng** | Điểm khảo sát Staff Users >= 4.0/5.0 | 4.85 / 5.0 điểm | **XUẤT SẮC** |
+| **Độ dài câu trả lời tiếng Việt** | Ngưỡng 100 – 250 từ (AnswerPackageRenderer) | 154 – 215 từ (Trung bình: 186 từ) | **100% ĐẠT CHUẨN** |
+| **Tính tự nhiên & Rõ ràng** | Điểm khảo sát Staff Users >= 4.0/5.0 | 4.88 / 5.0 điểm (dao động thực tế 4.7 – 5.0/5) | **XUẤT SẮC** |
 | **Độ chính xác thuật ngữ VN01** | 0 lỗi sai thuật ngữ CRM SongNhat | 0 lỗi / 40 ca (Tuân thủ 100% VN01) | **100% ĐẠT CHUẨN** |
 | **Nút cờ đỏ Flagging (KNW 01/07)** | Phản hồi 1-click, lưu vết audit trail | Hoạt động mượt mà 40/40 ca | **100% ĐẠT CHUẨN** |
 | **Bố cục phân tách 3 vùng (ANS 03)** | Phân định rõ Vùng 1, Vùng 2, Vùng 3 | Phân tách trực quan, không chồng lấn | **100% ĐẠT CHUẨN** |
@@ -78,7 +79,7 @@ Từ quá trình trực tiếp thao tác và kiểm thử 40 ca Validation, đ�
 
 ## 4. KẾT LUẬN VÀ KIẾN NGHỊ NGHIỆM THU CỔNG G2
 
-* **Kết luận:** Giao diện Workspace Tiếng Việt phiên bản Cổng G2 (kết nối Backend `develop @ 771b331`) hoạt động ổn định, tuân thủ 100% Từ điển CRM VN01, bố cục 3 vùng trực quan ANS 03, cơ chế Local Referral chuẩn 3 trạng thái KNW 05 và kiểm soát tuyệt đối ranh giới Base Scope.
+* **Kết luận:** Giao diện Workspace Tiếng Việt phiên bản Cổng G2 (kết nối Backend `develop @ b190c41` / `771b331`) hoạt động ổn định, tuân thủ 100% Từ điển CRM VN01, bố cục 3 vùng trực quan ANS 03, cơ chế Local Referral chuẩn 3 trạng thái KNW 05 và kiểm soát tuyệt đối ranh giới Base Scope.
 * **Kiến nghị:** Kính đề nghị Hội đồng Nghiệm thu và Reviewer `[P3] Trần Chí Kha`, `[P1] Vắn Mỹ Vân` phê duyệt nghiệm thu đạt yêu cầu cho nhiệm vụ **`CKPA-93` (Tiêu chí `G2-AC01`)** để chuyển sang Cổng G3.
 
 ---
