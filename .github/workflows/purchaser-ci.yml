@@ -3,11 +3,22 @@ name: Purchaser Repo Guardrails CI
 on:
   pull_request:
     branches: [develop, main]
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [develop, main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
-  purchaser-guardrails:
+  pr-governance-gate:
+    name: PR Branch & SoD Template Gate
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,8 +29,109 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Purchaser Guardrails (SoD, 0% PII, Exact CSV Schema, Sealed Redaction)
-        run: python scripts/ci_purchaser_guard.py
+      - name: Validate Target Branch, Prefix & 5/5 SoD Checklist
+        id: pr_gate
+        run: python scripts/ci_pr_metadata_guard.py --report-md pr_gate_report.md
+
+      - name: Post or Update PR Governance Comment
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- ckpa-pr-gate -->';
+            const report = fs.existsSync('pr_gate_report.md')
+              ? fs.readFileSync('pr_gate_report.md', 'utf8')
+              : '';
+            const failed = '${{ steps.pr_gate.outcome }}' !== 'success';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (!failed && !existing) return;
+            const body = `${marker}\n${report}\n_Updated by Purchaser CI (\`${context.sha.slice(0, 7)}\`)_`;
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
+
+  purchaser-guardrails:
+    name: Repo Hygiene, Domain, No-Mock & Corpus Guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Purchaser Guardrails (0% PII, Secrets, O1=OFF, No-Mock, Domain, Links, CSV & SHA-256)
+        id: repo_guard
+        run: python scripts/ci_purchaser_guard.py --report-md repo_guard_report.md
+
+      - name: Run CI Guardrail Unit Tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
 
       - name: Run Security Audit Runner Unit & Negative Tests
         run: python -m unittest discover -s security/scripts -p "test_*.py" -v
+
+      - name: Run Gate G2 Data Drill Unit Tests (if present)
+        run: |
+          if [ -d "data/g2" ] && find data/g2 -name "test_*.py" | grep -q .; then
+            python -m unittest discover -s data/g2 -p "test_*.py" -v
+          else
+            echo "No data/g2 unit tests yet; skipping."
+          fi
+
+      - name: Run G1 Corpus & Manifest Self-Validator (PowerShell Core)
+        run: pwsh -NoProfile -File data/g1/scripts/validate_g1_repo.ps1
+
+      - name: Post or Update Repo Guardrails Comment
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- ckpa-repo-guard -->';
+            const report = fs.existsSync('repo_guard_report.md')
+              ? fs.readFileSync('repo_guard_report.md', 'utf8')
+              : '';
+            const failed = '${{ steps.repo_guard.outcome }}' !== 'success';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (!failed && !existing) return;
+            const body = `${marker}\n${report}\n_Updated by Purchaser CI (\`${context.sha.slice(0, 7)}\`)_`;
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
