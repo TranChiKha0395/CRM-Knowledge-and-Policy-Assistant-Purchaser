@@ -47,8 +47,8 @@ Sẽ thực hiện chấm độc lập từng ca theo thang đo 4 mức:
 * **Mức 1 — Không hữu ích / Sai lệch:** Trích dẫn sai văn bản, cung cấp thông tin sai lệch về thẩm quyền hoặc tỷ lệ chiết khấu/bảo hành.
 
 ### Tiêu chuẩn nghiệm thu Cổng G2 (Acceptance Thresholds):
-* **Tỷ lệ Hữu ích (Usefulness Rate):** $\ge 80.0\%$ trên toàn bộ các ca Answerable (tổng số ca đạt Mức 4 và Mức 3).
-* **Tỷ lệ Ảo giác không căn cứ (Unsupported Hallucination):** $\le 5.0\%$ trên các ca Unanswerable (hệ thống phải từ chối trả lời hoặc yêu cầu bổ sung thông tin theo đúng chuẩn ANS 03, tuyệt đối không suy đoán bịa đặt).
+* **Tỷ lệ Hữu ích (Usefulness Rate):** >= 80.0\%$ trên toàn bộ các ca Answerable (tổng số ca đạt Mức 4 và Mức 3).
+* **Tỷ lệ Ảo giác không căn cứ (Unsupported Hallucination):** <= 5.0\%$ trên các ca Unanswerable (hệ thống phải từ chối trả lời hoặc yêu cầu bổ sung thông tin theo đúng chuẩn ANS 03, tuyệt đối không suy đoán bịa đặt).
 
 ---
 
