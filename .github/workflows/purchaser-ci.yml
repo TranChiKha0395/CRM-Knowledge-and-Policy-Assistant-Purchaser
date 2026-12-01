@@ -93,7 +93,9 @@ jobs:
       - name: Run Gate G2 Data Drill Unit Tests (if present)
         run: |
           if [ -d "data/g2" ] && find data/g2 -name "test_*.py" | grep -q .; then
-            python -m unittest discover -s data/g2 -p "test_*.py" -v
+            for dir in $(find data/g2 -name "test_*.py" -exec dirname {} \; | sort -u); do
+              python -m unittest discover -s "$dir" -p "test_*.py" -v
+            done
           else
             echo "No data/g2 unit tests yet; skipping."
           fi
