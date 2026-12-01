@@ -95,7 +95,7 @@ Lưu ý trạng thái: P1 đã ký `Duyệt có sửa` hồ sơ retention ngày 
 | Incident SEC 07 và manual fallback | P1 + P5 + S5/P4 | PENDING |
 | Change control SEC 08 | P1 + P5 + S5/P4 + P3/S1 khi có test | PENDING |
 | Retention và data owner | P1 + P5 + P2/P3/S2/S4/S5 theo từng loại dữ liệu | P1 ĐÃ DUYỆT CÓ SỬA; chi tiết owner PENDING |
-| Sealed/ACL external evidence | S4 + P5/S1 | PENDING external snapshot; PARTIAL_PASS hiện hữu |
+| Sealed/ACL external evidence | S4 + P5/S1 | S4 xác nhận: Phạm Quý Hải (30/11/2026). Snapshot Manage access trong chat CKPA100 và ảnh bổ sung ngày 01/12/2026 cho thấy Base role None, Organization access 0 users/0 teams và 4 Direct access accounts: `anhkhoa-cloud` (read), `Huutai12-cpu` (read), `quyhai-icloud` (write; UI hiển thị Mixed roles), `TranChiKha0395` (read). S2/S3 không xuất hiện trong danh sách. Theo xác nhận của S4, ảnh S2 (Quốc Hưng) và S3 (Yến Nhi) ghi nhận `git ls-remote` trả `Repository not found`/không có refs; S4 xác nhận ảnh S3 là của tài khoản S3 (Yến Nhi). Đây là kiểm tra Git read access, không phải chạy `git clone`; ảnh S3 không hiển thị username trực tiếp nhưng danh tính được S4 xác nhận. Không thử Fork trên repo Sealed thật. PARTIAL_PASS; cần đính kèm snapshot/log đã rà soát thông tin nhạy cảm vào Jira và P5/S1 review; fork chưa được kiểm chứng. |
 
 ## 7. Điều kiện đóng CKPA-104
 
