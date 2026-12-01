@@ -4,105 +4,110 @@
 - **Parent Jira:** `CKPA-85` - `[G2][WP04-05] Hoàn thiện Workspace & Kiểm định Độc lập G2`
 - **Cổng & Tiêu chí:** Pre-G2 (`G2-AC04`, `G2-AC07` | RFP: `SEC 01..08`, `Annex C`, `Annex F`, `R02..R05`)
 - **Branch:** `sec/CKPA-104-sign-pre-g2-legal-sec03-08`
-- **Ngày lập:** `28/11/2026`
-- **Lịch Jira:** `30/12/2026 -> 31/12/2026`
+- **Ngày lập:** `28/11/2026` (Cập nhật xác nhận `[P1]`/`[P4]`/`[S4]`/`[S5]`: `30/11/2026`)
+- **Lịch Jira:** `30/12/2026 -> 31/12/2026` (Hạn chót Pre-G2: `03/12/2026`)
 - **Estimate:** `12h`
 - **Chủ trì:** `[P5]` Nguyễn Anh Khoa
 - **Phối hợp:** `[S5]` Nguyễn Ngọc Duy, `[S4]` Phạm Quý Hải
 - **Nghiệm thu:** `[P1]` Vắn Mỹ Vân
 - **Reviewer:** `[P3]` Trần Chí Kha
 - **Hỗ trợ pháp lý/vận hành:** `[P4]` Ngô Thị Trà My
-- **Bằng chứng G1:** `CKPA-47`, `CKPA-70`, `CKPA-79`, `CKPA-103`
+- **Bằng chứng G1/G2:** `CKPA-47`, `CKPA-48`, `CKPA-70`, `CKPA-79`, `CKPA-98`, `CKPA-103`, `CKPA-116`
 
 ## 1. Mục tiêu và ranh giới
 
-Hồ sơ này chuẩn bị danh mục pháp lý, dữ liệu và vận hành để [P1]/Legal Owner ký duyệt trước Gate G2. Tài liệu không thay thế ý kiến pháp lý chính thức và không xác nhận chữ ký còn thiếu.
+Hồ sơ này tổng hợp bằng chứng và xác nhận ký duyệt pháp lý, bảo mật dữ liệu và vận hành trước Gate G2. Các mục kỹ thuật chưa có bằng chứng thực thi thực tế được giữ ở trạng thái `PENDING` theo nguyên tắc **No-Mock & Fail-Closed**.
 
 Phạm vi bắt buộc:
 
-- SEC 03 & Khung pháp lý (R02–R05): tuân thủ Luật BVDLCN 91/2025/QH15 & NĐ 356/2025/NĐ-CP (R02–R03), Luật An ninh mạng 116/2025/QH15 (R05), Thông báo minh bạch AI, quyền chủ thể và đánh giá chuyển dữ liệu.
-- SEC 07: thông báo sự cố dữ liệu/sai lệch kiểm soát trọng yếu trong tối đa 4 giờ liên tục.
-- SEC 08: thay đổi provider/model/prompt/selector/scope, đánh giá rủi ro, test, rollback và emergency-disable.
-- 0 Lộ data: lịch lưu giữ, data owner, retention, backup, hold, deletion và withdrawal.
-- Base Scope: O1 = OFF; không nạp dữ liệu CRM sản xuất vào giai đoạn G1/G2 và không chuyển hồ sơ khách hàng ra ngoài.
+- **SEC 03 & Khung pháp lý (R02–R05):** Tuân thủ Luật BVDLCN `91/2025/QH15` & NĐ `356/2025/NĐ-CP` (R02–R03), Luật An ninh mạng `116/2025/QH15` (R05), Thông báo minh bạch AI, quyền chủ thể và đánh giá chuyển dữ liệu ra nước ngoài.
+- **Annex F (`G2-AC07`):** Phân loại hệ thống AI theo Luật AI `134/2025/QH15`, NĐ `162/2026/NĐ-CP` và QĐ `33/2026/QĐ-TTg`.
+- **SEC 07:** Thông báo sự cố dữ liệu/sai lệch kiểm soát trọng yếu trong tối đa 4 giờ liên tục từ `T0` và SLA đối soát hậu kiểm trong tối đa 2 giờ làm việc.
+- **SEC 08:** Quy trình 6 bước kiểm soát thay đổi provider/model/prompt/selector/scope, đánh giá rủi ro, test, rollback và emergency-disable.
+- **0 Lộ data:** Lịch lưu giữ, data owner, retention, backup, hold, deletion và withdrawal.
+- **Base Scope:** `O1 = OFF`; không nạp dữ liệu CRM sản xuất vào giai đoạn G1/G2 và không chuyển hồ sơ khách hàng ra ngoài.
 
 ## 2. Ma trận bằng chứng Pre-G2
 
-| Mã | Nội dung cần ký duyệt | Tài liệu/bằng chứng | Trạng thái |
+| Mã | Nội dung cần ký duyệt | Tài liệu/bằng chứng | Trạng thái (`30/11/2026`) |
 |---|---|---|---|
-| SEC 03 | Vai trò Controller/Processor/Subprocessor và xử lý dữ liệu | `security/g0/P1_HoSoPhapLy_CoNgay_v1_HoanChinh.md`; `security/g0/legal-privacy-review.md` | PENDING LEGAL SIGN-OFF |
-| SEC 03 | Cơ sở pháp lý, thông báo và quyền chủ thể | `security/g0/P1_HoSoPhapLy_CoNgay_v1_HoanChinh.md` | PENDING LEGAL SIGN-OFF |
-| SEC 03 | Đánh giá chuyển dữ liệu ra nước ngoài | `security/g0/legal-privacy-review.md` mục 2.1 | PENDING LEGAL SIGN-OFF |
-| Annex F | Lập luận phân loại AI có ngày & hồ sơ filing/conformity (`G2-AC07`) | `security/g2/CKPA-103_Lap_Luan_Phan_Loai_AI_Va_Ho_So_Annex_F_G2.md` | PR #64 MERGED ON DEVELOP; PENDING LEGAL/S1/P1 SIGN-OFF |
-| SEC 06/07 | 4-hour incident notification, evidence freeze, fail-closed | `security/g0/legal-privacy-review.md` mục 1.6 | PENDING RUNBOOK SIGN-OFF |
-| SEC 05/07 | Withdrawal fail-closed | `security/g1/CKPA-70_Bao_Cao_Kiem_Toan_Lo_Lot_RBAC_Cache_FailClosed_G1.md` | PR #65 MERGED ON DEVELOP; TECHNICAL PASS; OWNER SIGN-OFF PENDING |
-| SEC 08 | Change control, test and rollback | Runbook change-control trong mục 4 dưới đây | PENDING S5/P4 APPROVAL |
-| DAT/QL | Retention đề xuất 12 tháng / 90 ngày / 35 ngày | `security/g0/P1_RaSoat_Retention_v1_HoanChinh.md` | P1 ĐÃ DUYỆT CÓ SỬA; OWNER PENDING THEO HẠNG MỤC |
-| PII | Không PII trong kho chung/corpus/CI | `security/g1/CKPA-47_Chung_Nhan_Du_Lieu_Kiem_Thu_0_PII_G1.md` | G1 EVIDENCE PASS |
-| O1 | O1 = OFF; không kết nối CRM thật | `security/g1/CKPA-47_Chung_Nhan_Du_Lieu_Kiem_Thu_0_PII_G1.md`; `policy/g0/CKPA-9_Bien_Ban_Xac_Nhan_Pham_Vi_G0_Va_3_Nhom_Chinh_Sach.md` | G1 BASE-SCOPE PASS |
-| ACL | Kho Sealed và ranh giới collaborator | `security/g1/CKPA-79_Bien_Ban_Kiem_Toan_ACL_Sealed_Va_Chot_Bao_Mat_G1.md` | PART 1 PASS; EXTERNAL PART 2 PARTIAL_PASS/BLOCKED |
+| SEC 03 | Vai trò Controller/Processor/Subprocessor và xử lý dữ liệu | `security/g0/P1_HoSoPhapLy_CoNgay_v1_HoanChinh.md`; `security/g0/legal-privacy-review.md`; Xác nhận `[P1]` trên `CKPA-104` | **SIGNED BY P1 (30/11/2026)** — Song Nhật: Data Controller/AI Deployer; Dự án (`[S1]`–`[S5]`): Data Processor/AI System Provider; OpenAI/Azure OpenAI: Subprocessor |
+| SEC 03 | Cơ sở pháp lý, thông báo và quyền chủ thể | `security/g0/P1_HoSoPhapLy_CoNgay_v1_HoanChinh.md`; Xác nhận `[P1]` & `[P4]` trên `CKPA-104` | **SIGNED BY P1 (30/11/2026)** — Áp dụng minh bạch & Human-in-the-loop (tối đa 20 người dùng định danh nội bộ) |
+| SEC 03 | Đánh giá chuyển dữ liệu ra nước ngoài | `security/g0/legal-privacy-review.md` mục 2.1; Xác nhận `[P1]` trên `CKPA-104` | **SIGNED BY P1 (30/11/2026)** — Base Scope `O1 = OFF`, `0%` PII thật; API Đông Á/Đông Nam Á/Singapore cấu hình bắt buộc **Enterprise ZDR** (in-memory, cấm huấn luyện lại); `audit_logs` lưu tại Việt Nam |
+| Annex F | Lập luận phân loại AI có ngày & hồ sơ filing/conformity (`G2-AC07`) | `security/g2/CKPA-103_Lap_Luan_Phan_Loai_AI_Va_Ho_So_Annex_F_G2.md` (PR #64); `CKPA-116` (PR #73); Xác nhận `[P1]` & `[P4]` | **P1 & P4 CONFIRMED (30/11/2026)** — Nhóm *Rủi ro thấp / trung bình* (`AF-01`, miễn tiền kiểm) + 3 điều kiện kích hoạt phân loại bắt buộc; chờ PR #73 (`CKPA-116`) merge |
+| SEC 06/07 | 4-hour incident notification, evidence freeze, fail-closed & SLA hậu kiểm 2h | `security/g0/legal-privacy-review.md` mục 1.6; Runbook mục 3; Xác nhận `[P1]`, `[P4]`, `[S5]` trên `CKPA-104` | **APPROVED BY P1, P4 & S5 (30/11/2026)** — Chốt đầu mối `[P1]` & `[P5]` (đồng thông báo `[S1]` & Legal Owner), mẫu thông báo 6 mục & SLA hậu kiểm 2h |
+| SEC 05/07 | Withdrawal fail-closed & Cache purge `<= 300s` | `security/g1/CKPA-70_Bao_Cao_Kiem_Toan_Lo_Lot_RBAC_Cache_FailClosed_G1.md` (PR #65); PR #47 (`CKPA-98`) | **CI PASS (PR #47) — PENDING PR #47 MERGE & LIVE DOCKER COMPOSE PURGE LOG (`[S5]`)** |
+| SEC 08 | Change control, test and rollback (6 bước) | Runbook change-control trong mục 4; Xác nhận `[P1]`, `[P4]`, `[S5]` trên `CKPA-104` | **APPROVED BY P1, P4 & S5 (30/11/2026)** — Bắt buộc qua 5 cổng CI & SoD (`[S4]` không review PR code/ops) |
+| DAT/QL | Retention đề xuất 12 tháng / 90 ngày / 35 ngày & Data Owner | `security/g0/P1_RaSoat_Retention_v1_HoanChinh.md`; Xác nhận `[P1]` & `[P4]` trên `CKPA-104` | **APPROVED BY P1 & P4 (30/11/2026)** — Đã chốt mục đích lưu 12 tháng (`Answer/referral/audit`) & đầy đủ Data Owner từng hạng mục |
+| PII | Không PII trong kho chung/corpus/CI | `security/g1/CKPA-47_Chung_Nhan_Du_Lieu_Kiem_Thu_0_PII_G1.md` | **G1 EVIDENCE PASS** |
+| O1 | `O1 = OFF`; không kết nối CRM thật | `security/g1/CKPA-47_Chung_Nhan_Du_Lieu_Kiem_Thu_0_PII_G1.md`; `policy/g0/CKPA-9_Bien_Ban_Xac_Nhan_Pham_Vi_G0_Va_3_Nhom_Chinh_Sach.md` | **G1 BASE-SCOPE PASS** |
+| ACL | Kho Sealed và ranh giới collaborator | `security/g1/CKPA-79_Bien_Ban_Kiem_Toan_ACL_Sealed_Va_Chot_Bao_Mat_G1.md`; `CKPA-48`; `CKPA-100` (PR #1 `sealed-eval-repo`) | **PARTIAL_PASS (`[S4]` 30/11/2026)** — Manage access snapshot confirms Base role `None`, Organization access `0 users / 0 teams`, and S2/S3 absent from the 4 direct-access entries. S2/S3 `git ls-remote` denial evidence is recorded (S3 identity confirmed by S4); sanitized Jira attachment and P5/S1 review remain pending. No fork test was performed on the sealed repository. |
 
 ## 3. Quy trình sự cố SEC 07
 
-1. T0: ghi nhận thời điểm phát hiện nghi ngờ sự cố dữ liệu sản xuất hoặc sai lệch chính sách trọng yếu.
-2. S5 kích hoạt Fail-Closed, khoanh vùng dịch vụ, ngăn truy cập mở rộng và ngừng thay đổi có rủi ro.
-3. S5 bảo toàn snapshot read-only: log truy cập, container, network, audit trail, config, cache và snapshot dữ liệu liên quan.
-4. S5 thông báo Ban Quản trị/SongNhat tối đa 4 giờ liên tục kể từ T0.
-5. P5/P1 đánh giá phạm vi dữ liệu cá nhân, pháp lý, chính sách và trách nhiệm thông báo theo Luật/Nghị định hiện hành.
-6. Ghi nhật ký quyết định, recovery, owner, deadline và bằng chứng đóng cửa.
-7. Sau recovery, P1/P5/S5 thực hiện hậu kiểm và xác nhận không tái diễn trước khi mở lại hoàn toàn.
-8. Khi phục hồi, P4 cùng rep users đối chiếu nhật ký fallback; P3 kiểm tra tính toàn vẹn dữ liệu và audit log; báo cáo kết thúc diễn tập hoàn tất trong 2 giờ làm việc.
-
-Điểm chưa ký: cơ quan/đối tác tiếp nhận thông báo cụ thể, mẫu thông báo pháp lý và SLA hậu kiểm phải được [P1]/Legal Owner xác nhận.
+1. **T0:** Ghi nhận thời điểm phát hiện nghi ngờ sự cố dữ liệu sản xuất hoặc sai lệch chính sách trọng yếu (múi giờ `UTC+7`).
+2. **Cô lập (`< 5s`):** `[S5]` kích hoạt Fail-Closed (`Emergency Disable` hoặc `Withdraw policy`), khoanh vùng dịch vụ, ngăn truy cập mở rộng và ngừng thay đổi có rủi ro.
+3. **Bảo toàn bằng chứng:** `[S5]` bảo toàn snapshot read-only: `audit_logs`, `policy_lifecycle_events`, log truy cập có cấu trúc SEC 08 (đã khử PII/secret kèm commit SHA + timestamp `Asia/Ho_Chi_Minh`), container, network, config và cache.
+4. **Thông báo sự cố (`<= 4 giờ` liên tục từ T0):** `[S5]` thông báo tới đầu mối tiếp nhận chính phía Bên Mua là **`[P1]` Vắn Mỹ Vân & `[P5]` Nguyễn Anh Khoa** (đồng thông báo **`[S1]` Hoàng Tiến** và **Legal Owner SongNhat**).
+   - **Mẫu thông báo sự cố chuẩn (6 nội dung bắt buộc đã được `[P1]` phê duyệt ngày `30/11/2026`):**
+     1. Thời điểm `T0` (`UTC+7`);
+     2. Mức độ & phạm vi ảnh hưởng;
+     3. Trạng thái `Fail-Closed` / `Emergency Disable`;
+     4. Commit SHA & danh mục snapshot read-only đã bảo toàn;
+     5. Đánh giá sơ bộ rủi ro DLCN / chính sách;
+     6. Phương án khắc phục, owner & hạn hậu kiểm.
+5. **Đánh giá pháp lý:** `[P5]`/`[P1]` đánh giá phạm vi dữ liệu cá nhân, pháp lý, chính sách và trách nhiệm thông báo cơ quan nhà nước/chủ thể dữ liệu theo Luật BVDLCN `91/2025/QH15` & NĐ `356/2025/NĐ-CP`.
+6. **Nhật ký đóng sự cố:** Ghi nhật ký quyết định, recovery, owner, deadline và bằng chứng đóng cửa.
+7. **Xác nhận mở lại:** Sau recovery, `[P1]`/`[P5]`/`[S5]` thực hiện hậu kiểm, replay trạng thái `withdrawn`/`tombstone`/`RBAC` và xác nhận không tái diễn trước khi tắt `Emergency Disable`.
+8. **Đối soát phục hồi (`SLA <= 2 giờ làm việc`):** Khi phục hồi, **`[P4]` Ngô Thị Trà My** cùng 5 Rep Users chủ trì đối chiếu toàn bộ nhật ký xử lý thủ công (`Manual Fallback Log`) phát sinh ngoài luồng với các ticket thực tế trên CRM; **`[P3]` Trần Chí Kha** kiểm tra tính toàn vẹn dữ liệu và `audit trail`; hoàn tất báo cáo kết thúc phục hồi trong **tối đa 2 giờ làm việc**.
 
 ## 4. Quy trình thay đổi SEC 08
 
-Mọi thay đổi provider, model, prompt, selector, embedding, scope hoặc data source phải có:
+Mọi thay đổi provider, model, prompt, selector, embedding, scope hoặc data source phải đi qua PR vào `develop`, bắt buộc qua đủ 5 cổng CI tự động, tuân thủ tách biệt nhiệm vụ SoD (cấm `[S4]` review PR code/ops) và thực hiện đủ 6 bước:
 
 | Bước | Yêu cầu bắt buộc | Chủ trách nhiệm |
 |---|---|---|
-| 1 | Ticket thay đổi, lý do, phạm vi, owner và rollback | S5/P4 |
-| 2 | Đánh giá bảo mật, PII, RBAC, source_ref, withdrawal, SLA | P5/P3/S5 |
-| 3 | Chạy unit/integration/G1/G2 test có liên quan | P5/S1 |
-| 4 | Duyệt risk acceptance và emergency-disable | P1/P5 |
-| 5 | Triển khai có kiểm soát, quan sát và log | S5 |
-| 6 | Xác nhận, đóng ticket hoặc rollback ngay | P1/P5/S5 |
+| 1 | Ticket thay đổi, lý do, phạm vi, thẩm định tác động trải nghiệm người dùng, owner và kế hoạch rollback | `[S5]` / `[P4]` |
+| 2 | Đánh giá bảo mật, PII, RBAC, `source_ref`, withdrawal, SLA | `[P5]` / `[P3]` / `[S5]` |
+| 3 | Chạy unit/integration/G1/G2 test và nghiệm thu UAT có liên quan | `[P5]` / `[S1]` / `[P4]` |
+| 4 | Duyệt risk acceptance và phương án `emergency-disable` | `[P1]` / `[P5]` |
+| 5 | Triển khai có kiểm soát, quan sát và ghi log cấu trúc | `[S5]` |
+| 6 | Xác nhận đóng ticket hoặc rollback ngay (`git revert` vào `develop`, không `force-push`, replay trạng thái `withdrawn`/`tombstone`/`RBAC`) | `[P1]` / `[P5]` / `[S5]` |
 
 Không kích hoạt thay đổi mới khi chưa có approval; không xóa/ghi đè bằng chứng; mọi thay đổi rollback phải giữ traceability đến tài liệu và chính sách cũ.
 
-## 5. Lịch lưu giữ và owner
+## 5. Lịch lưu giữ và Data Owner (Đã chốt ngày `30/11/2026`)
 
-| Dữ liệu | Thời hạn đề xuất | Owner/vị trí | Điều kiện trước G2 |
+| Dữ liệu | Thời hạn đã phê duyệt | Data Owner / Vị trí | Trạng thái & Điều kiện áp dụng |
 |---|---:|---|---|
-| Passage tri thức | Duy trì current/superseded/withdrawn khi cần lịch sử | P2/P3, kho nội bộ | P2/P3 xác nhận owner |
-| Critical field | Đồng bộ vòng đời passage và vô hiệu hóa khi hết hiệu lực | P2/P3 | P2/P3 xác nhận giá trị và owner |
-| CRM context/O1 | Base Scope: 0 ngày (`O1 = OFF`); Mở rộng có duyệt: tối đa 12 tháng, xóa sớm hơn khi hết mục đích cần thiết | S2/S5 | O1 OFF; chỉ kích hoạt sau phê duyệt mới |
-| Answer/referral/audit | Tối đa 12 tháng cho mục đích kiểm toán/khiếu nại | S4/S5/P5 | P1 xác nhận mục đích đã duyệt |
-| Raw export | Xóa bản sao tiện ích sau 90 ngày | P3/S2/P4 | Xác nhận chủ đối soát và danh mục quyền |
-| Backup | Xoay vòng 35 ngày | S5 | Xác nhận replay withdrawal/deletion trước G4 |
-| Cache | Withdrawal tối đa 5 phút; emergency-disable tối đa 5 phút | S5 | Đối chiếu bằng chứng live G1 và UAT fallback |
+| Passage tri thức | Duy trì `current` / `superseded` / `withdrawn` khi cần lịch sử | **`[P2]` Trương Đình Hữu Tài & `[P3]` Trần Chí Kha** (kho nội bộ) | **CONFIRMED (30/11/2026)** |
+| Critical field | Đồng bộ vòng đời passage và vô hiệu hóa khi hết hiệu lực | **`[P2]` Trương Đình Hữu Tài & `[P3]` Trần Chí Kha** | **CONFIRMED (30/11/2026)** |
+| CRM context / O1 | Base Scope: `0 ngày` (`O1 = OFF`); Mở rộng có duyệt: tối đa `12 tháng`, xóa sớm hơn khi hết mục đích cần thiết | **`[S2]` Trần Quốc Hưng & `[S5]` Nguyễn Ngọc Duy** | **CONFIRMED (30/11/2026)** — `O1 = OFF` trong G1/G2; chỉ kích hoạt sau phê duyệt mở rộng |
+| Answer / referral / audit | Tối đa `12 tháng` | **`[S4]` Phạm Quý Hải, `[S5]` Nguyễn Ngọc Duy & `[P5]` Nguyễn Anh Khoa** | **APPROVED BY P1 (30/11/2026)** — Phục vụ kiểm toán tuân thủ, đối soát lịch sử tra cứu nội bộ, giải quyết khiếu nại và hậu kiểm sau sự cố/thu hồi (`Withdrawal != Deletion` và `Legal Hold`) |
+| Raw export | Xóa sạch hoàn toàn sau tối đa `90 ngày` (hoặc ngay sau khi kết thúc đợt nghiệm thu Cổng tương ứng) | **`[P3]` Trần Chí Kha, `[S2]` Trần Quốc Hưng & `[P4]` Ngô Thị Trà My (Co-Owner)** | **CONFIRMED (30/11/2026)** — Cấm sao chép ra thiết bị cá nhân ngoài tầm kiểm soát; lưu vết trong sổ đối soát & RBAC |
+| Backup | Xoay vòng `35 ngày` | **`[S5]` Nguyễn Ngọc Duy** | **CONFIRMED (30/11/2026)** — Xác nhận replay withdrawal/deletion trước G4 |
+| Cache | Withdrawal tối đa `5 phút` (`<= 300s`); emergency-disable tối đa `5 phút` | **`[S5]` Nguyễn Ngọc Duy** | **CI PASS (PR #47)** — Chờ merge PR #47 & bổ sung log đo live end-to-end trên Docker Compose |
 
-Chặn truy cập tức thời khác với xóa vật lý. Tài liệu/answer withdrawal phải ngăn truy cập hiện tại ngay lập tức trong khi chỉ giữ bằng chứng kiểm toán và hồ sơ theo thời hạn được phê duyệt.
+Chặn truy cập tức thời khác với xóa vật lý (`Withdrawal != Deletion`). Tài liệu/answer withdrawal phải ngăn truy cập hiện tại ngay lập tức trong khi giữ bằng chứng kiểm toán và hồ sơ theo thời hạn được phê duyệt.
 
-Lưu ý trạng thái: P1 đã ký `Duyệt có sửa` hồ sơ retention ngày `17/11/2026`; [P5] Nguyễn Anh Khoa đề xuất chuyên môn. Các con số trên là đề xuất vận hành/Annex C, chưa phải thời hạn pháp lý bắt buộc cho đến khi Legal Owner/owner chịu trách nhiệm xác nhận.
+## 6. Danh sách ký duyệt (`30/11/2026`)
 
-## 6. Danh sách ký duyệt
-
-| Hạng mục | Người ký/xác nhận | Trạng thái |
+| Hạng mục | Người ký/xác nhận | Trạng thái (`30/11/2026`) |
 |---|---|---|
-| Phân loại hệ thống AI và vai trò pháp lý | Legal Owner SongNhat | PENDING - G0 chỉ có đề xuất không thuộc rủi ro cao |
-| Xử lý DLCN và chuyển dữ liệu ra nước ngoài | Legal Owner + P5 | PENDING |
-| Incident SEC 07 và manual fallback | P1 + P5 + S5/P4 | PENDING |
-| Change control SEC 08 | P1 + P5 + S5/P4 + P3/S1 khi có test | PENDING |
-| Retention và data owner | P1 + P5 + P2/P3/S2/S4/S5 theo từng loại dữ liệu | P1 ĐÃ DUYỆT CÓ SỬA; chi tiết owner PENDING |
-| Sealed/ACL external evidence | S4 + P5/S1 | S4 xác nhận: Phạm Quý Hải (30/11/2026). Snapshot Manage access trong chat CKPA100 và ảnh bổ sung ngày 01/12/2026 cho thấy Base role None, Organization access 0 users/0 teams và 4 Direct access accounts: `anhkhoa-cloud` (read), `Huutai12-cpu` (read), `quyhai-icloud` (write; UI hiển thị Mixed roles), `TranChiKha0395` (read). S2/S3 không xuất hiện trong danh sách. Theo xác nhận của S4, ảnh S2 (Quốc Hưng) và S3 (Yến Nhi) ghi nhận `git ls-remote` trả `Repository not found`/không có refs; S4 xác nhận ảnh S3 là của tài khoản S3 (Yến Nhi). Đây là kiểm tra Git read access, không phải chạy `git clone`; ảnh S3 không hiển thị username trực tiếp nhưng danh tính được S4 xác nhận. Không thử Fork trên repo Sealed thật. PARTIAL_PASS; cần đính kèm snapshot/log đã rà soát thông tin nhạy cảm vào Jira và P5/S1 review; fork chưa được kiểm chứng. |
+| Phân loại hệ thống AI (`Annex F` / `CKPA-103`) | `[P1]` Vắn Mỹ Vân & `[P4]` Ngô Thị Trà My | **CONFIRMED (30/11/2026)** — Nhóm Rủi ro thấp/trung bình (`AF-01`); chờ PR #73 (`CKPA-116`) merge |
+| Xử lý DLCN và chuyển dữ liệu ra nước ngoài (`SEC 03`) | `[P1]` Vắn Mỹ Vân & `[P5]` Nguyễn Anh Khoa | **SIGNED / APPROVED (30/11/2026)** — Đã chốt ma trận 3 bên & yêu cầu Enterprise ZDR |
+| Incident `SEC 07` và manual fallback | `[P1]` Vắn Mỹ Vân, `[P5]` Nguyễn Anh Khoa, `[P4]` Ngô Thị Trà My & `[S5]` Nguyễn Ngọc Duy | **APPROVED (30/11/2026)** — Chốt đầu mối 4h, mẫu 6 mục & SLA hậu kiểm 2h |
+| Change control `SEC 08` | `[P1]` Vắn Mỹ Vân, `[P5]` Nguyễn Anh Khoa, `[P4]` Ngô Thị Trà My & `[S5]` Nguyễn Ngọc Duy | **APPROVED (30/11/2026)** — Quy trình 6 bước & 5 cổng CI |
+| Retention và Data Owner | `[P1]` Vắn Mỹ Vân, `[P5]` Nguyễn Anh Khoa & `[P4]` Ngô Thị Trà My | **APPROVED (30/11/2026)** — Đã duyệt mục đích lưu 12 tháng & chốt đủ Data Owner |
+| Technical live purge proof (`SEC 05/07` — `<= 300s`) | `[S5]` Nguyễn Ngọc Duy & `[P3]`/`[S1]` (PR #47) | **PENDING** — PR #47 (`CKPA-98`) đã CI PASS, chờ merge vào `develop` & chạy log live Docker Compose |
+| Sealed / ACL external evidence (`CKPA-48` / `CKPA-79` / `CKPA-100`) | `[S4]` Phạm Quý Hải & `[P5]` Nguyễn Anh Khoa | **PARTIAL_PASS (`[S4]` 30/11/2026)** — Manage access snapshot (01/12/2026): Base role `None`, Organization access `0 users / 0 teams`; S2/S3 absent from 4 direct-access entries. S2 and S3 `git ls-remote` returned `Repository not found` / no refs; S4 confirms the S3 evidence is Yến Nhi's. This verifies Git read denial, not a direct `git clone`; fork is untested and must not be tested on the real sealed repository. **PENDING:** attach sanitized snapshot/logs to Jira and P5/S1 review. |
 
-## 7. Điều kiện đóng CKPA-104
+## 7. Điều kiện đóng CKPA-104 (Fail-Closed)
 
-CKPA-104 chỉ được chuyển `Done` khi tồn tại ít nhất:
+`CKPA-104` chỉ được chuyển `Done` khi hoàn tất đầy đủ cả 5 điều kiện sau:
 
-- Biên bản hoặc văn bản ký duyệt Legal/Privacy/Security.
-- Runbook SEC 07/08 đã được P1, P5, S5/P4 xác nhận.
-- Ma trận owner và lịch lưu giữ đã hoàn tất.
-- Danh mục remaining evidence và deadline được ghi rõ.
-- Không còn khẳng định pháp lý chưa có cơ sở ký duyệt.
+- [x] Biên bản hoặc văn bản xác nhận Legal/Privacy/Security từ `[P1]` Vắn Mỹ Vân & `[P4]` Ngô Thị Trà My (Hoàn tất `30/11/2026`).
+- [x] Runbook `SEC 07`/`08` đã được `[P1]`, `[P5]`, `[P4]`, `[S5]` xác nhận (Hoàn tất `30/11/2026`).
+- [x] Ma trận Data Owner và lịch lưu giữ đã hoàn tất (Hoàn tất `30/11/2026`).
+- [ ] **Remaining evidence #1 (`[P3]`/`[S1]` & `[S5]`):** PR #47 (`CKPA-98`) được merge vào `develop` và bổ sung log đo thời gian cache purge live end-to-end trên cụm Docker Compose (`<= 300s`).
+- [ ] **Remaining evidence #2 (`[S4]` & `[P5]`):** Đính kèm snapshot Manage access đã rà soát thông tin nhạy cảm và bằng chứng `git ls-remote` bị từ chối của `S2`/`S3` lên Jira (`CKPA-48` / PR #1 `sealed-eval-repo`); nhận review của `[P5]`/`[S1]`. Không thử Fork trên kho Sealed thật.
