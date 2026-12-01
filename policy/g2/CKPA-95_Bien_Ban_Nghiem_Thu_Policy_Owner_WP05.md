@@ -44,7 +44,6 @@
 | 3 | `approved -> scheduled` (`POST /api/v1/admin/policies/PV-QUOTE-2026-V2/transition`) | `200` | `{"policy_version_id": "PV-QUOTE-2026-V2", "previous_status": "approved", "current_status": "scheduled", "actor_id": "p2-huu-tai", "change_impact_report_id": null}` |
 | 4 | `scheduled -> effective` (`POST /api/v1/admin/policies/PV-QUOTE-2026-V2/transition`) | `200` | `{"policy_version_id": "PV-QUOTE-2026-V2", "previous_status": "scheduled", "current_status": "effective", "actor_id": "p2-huu-tai", "change_impact_report_id": "IMP-312357325E25454E"}` |
 | 5 | Kiểm thử chặn nhảy ngược: `effective -> draft` | `409` | `{"error_code": "SOURCE_CONFLICT", "detail": "Illegal transition from effective to draft."}` |
-
 ---
 
 ### 2.3. Luồng `KNW 04` — Thu hồi khẩn cấp (`Withdrawn`) & Change Impact
@@ -57,3 +56,117 @@
      "cache_purge_deadline_seconds": 300,
      "change_impact_report_id": "IMP-AC2AA7A735804AF6"
    }
+
+   ```
+   > **Ghi nhận Fail-Closed:** Trên baseline `b190c41`, trường `stale_answers_marked` trả về `0` do `/api/v1/answer` chưa persist bản ghi trả lời xuống DB (đã được `[S1]` khắc phục tại PR #50 `@109fc11`). Sẽ tái kiểm thử sau khi tag `v0.3.0-g2-rc` (`CKPA-101`) được phát hành để xác nhận `stale_answers_marked >= 1`.
+
+2. **Truy vết Change Impact (`GET /api/v1/admin/change-impacts?policy_version_id=PV-QUOTE-2026-V2&limit=50`) → `HTTP 200`:**
+   ```json
+   [
+     {
+       "id": "IMP-AC2AA7A735804AF6",
+       "event_type": "immediate_withdrawal",
+       "source_type": "policy_lifecycle",
+       "source_id": "PV-QUOTE-2026-V2",
+       "document_version_id": "DV-QUOTE-001-V2",
+       "policy_version_id": "PV-QUOTE-2026-V2",
+       "actor_id": "p2-huu-tai",
+       "reason": "[P2] Thu hồi khẩn cấp chính sách không còn hiệu lực",
+       "stale_answers_marked": 0,
+       "active_view_refresh_interval_seconds": 60,
+       "created_at": "2026-12-01T09:55:15"
+     }
+   ]
+   ```
+
+---
+
+### 2.4. Luồng `KNW 05` — Xử lý Local Referral 3 trạng thái (`WP 05` Referrals View)
+1. **Tiếp nhận phiếu chuyển xử lý (`POST /api/v1/referral` bởi `p4-tra-my`) → `HTTP 201`:**
+   ```json
+   {
+     "id": "REF-8EA1FDB565",
+     "task_id": "TASK-CKPA95-01",
+     "requester_id": "p4-tra-my",
+     "owner_role": "policy_owner",
+     "target_owner": "p2-huu-tai",
+     "policy_family": "commercial_quoting_approval",
+     "question_summary": "Xác nhận ngoại lệ chiết khấu vượt ngưỡng 15%",
+     "hold_reason": "CONFLICT_HOLD",
+     "status": "referred",
+     "created_at": "2026-12-01T09:56:02"
+   }
+   ```
+2. **Policy Owner nhận danh sách phiếu chờ (`GET /api/v1/referral?status=referred` bởi `p2-huu-tai`) → `HTTP 200`:** Hiển thị chính xác phiếu `REF-8EA1FDB565` ở hàng đợi `referred`.
+3. **Ghi nhận phản hồi Policy Owner (`PATCH /api/v1/referral/REF-8EA1FDB565` -> `owner_responded`) → `HTTP 200`:**
+   ```json
+   {
+     "id": "REF-8EA1FDB565",
+     "status": "owner_responded",
+     "owner_response": "[P2] Áp dụng Điều 2.3 trình Giám đốc Kinh doanh phê duyệt trong 48h.",
+     "owner_responded_at": "2026-12-01T09:56:02.269273",
+     "responded_by": "p2-huu-tai"
+   }
+   ```
+4. **Đóng phiếu hoàn tất (`PATCH /api/v1/referral/REF-8EA1FDB565` -> `closed`) → `HTTP 200`:**
+   ```json
+   {
+     "id": "REF-8EA1FDB565",
+     "status": "closed",
+     "resolution_note": "[P2] Đã chốt phương án hướng dẫn nhân viên.",
+     "closed_at": "2026-12-01T09:56:02.273352",
+     "closed_by": "p2-huu-tai"
+   }
+   ```
+
+---
+
+### 2.5. Luồng `KNW 06` — Rà soát Hàng đợi Đề xuất Ứng viên (Không tự động áp dụng)
+1. **Tiếp nhận đề xuất thiếu ngoại lệ (`POST /api/v1/feedback` bởi `p4-tra-my`) → `HTTP 201`:**
+   ```json
+   {
+     "id": "FBK-5B320E69F4",
+     "task_id": "TASK-CKPA95-01",
+     "reporter_id": "p4-tra-my",
+     "reason": "missing_exception",
+     "unanswered_topic": "Ngoại lệ chiết khấu đại lý cấp 1",
+     "comment": "Cần bổ sung phụ lục ngoại lệ vào bản chính sách mới.",
+     "candidate_status": "feedback_candidate",
+     "auto_applied": false,
+     "created_at": "2026-12-01T09:56:02"
+   }
+   ```
+2. **Policy Owner kiểm tra hàng đợi đề xuất (`GET /api/v1/feedback/candidates` bởi `p2-huu-tai`) → `HTTP 200`:**
+   ```json
+   [
+     {
+       "id": "FBK-5B320E69F4",
+       "task_id": "TASK-CKPA95-01",
+       "reporter_id": "p4-tra-my",
+       "reason": "missing_exception",
+       "unanswered_topic": "Ngoại lệ chiết khấu đại lý cấp 1",
+       "comment": "Cần bổ sung phụ lục ngoại lệ vào bản chính sách mới.",
+       "candidate_status": "feedback_candidate",
+       "auto_applied": false,
+       "created_at": "2026-12-01T09:56:02"
+     }
+   ]
+   ```
+   Xác nhận đề xuất `FBK-5B320E69F4` nằm ở hàng đợi `feedback_candidate` với cờ bảo vệ `auto_applied: false`, bảo đảm không có bất kỳ thay đổi tri thức tự động nào bỏ qua bước phê duyệt của Policy Owner.
+
+---
+
+## 3. Kế hoạch Hoàn tất Nghiệm thu G2 (Remaining RC Gate Conditions)
+
+Theo nguyên tắc **Fail-Closed**, biên bản này ghi nhận kết quả kiểm thử API Pre-RC tại trạng thái **`PRE_RC_VERIFIED / PENDING_RC_SIGNOFF`**. Việc ký kết luận cuối cùng **`ACCEPTED FOR G2`** sẽ được thực hiện ngay sau khi hoàn tất 2 điều kiện bắt buộc trên bản phát hành **`v0.3.0-g2-rc`** (`CKPA-101`):
+1. **Xác minh `KNW 04` Stale Answer Propagation:** Chạy quy trình tạo câu trả lời qua `POST /api/v1/answer` (đã có bản vá persist từ PR #50 `@109fc11`), sau đó thực hiện thu hồi khẩn cấp `POST /api/v1/admin/policies/{id}/withdraw` và xác nhận `stale_answers_marked >= 1`.
+2. **Xác minh Giao diện Frontend `WP 05`:** Thực thi kiểm thử thao tác trực tiếp trên giao diện `frontend/src/app/admin` (Policy Governance & Candidates) và `frontend/src/app/referrals` (Referrals View) với ảnh chụp/log xác nhận.
+
+---
+
+## 4. Xác nhận Ký Tiền nghiệm thu (Pre-RC Sign-off)
+
+- **Trạng thái hiện tại:** `PRE_RC_VERIFIED / PENDING_RC_SIGNOFF`
+- **Người thực hiện & Ký xác nhận Pre-RC (Assignee):** `[P2] Hữu Tài` (`p2-huu-tai`)
+- **Đồng phối hợp (Collaborators):** `[P3] Chí Kha`, `[S2] Quốc Hưng`
+- **Ngày lập biên bản:** `2026-12-01`
