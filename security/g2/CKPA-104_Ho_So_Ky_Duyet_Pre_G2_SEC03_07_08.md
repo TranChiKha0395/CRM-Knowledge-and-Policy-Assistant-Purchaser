@@ -21,7 +21,7 @@ Hồ sơ này tổng hợp bằng chứng và xác nhận ký duyệt pháp lý,
 Phạm vi bắt buộc:
 
 - **SEC 03 & Khung pháp lý (R02–R05):** Tuân thủ Luật BVDLCN `91/2025/QH15` & NĐ `356/2025/NĐ-CP` (R02–R03), Luật An ninh mạng `116/2025/QH15` (R05), Thông báo minh bạch AI, quyền chủ thể và đánh giá chuyển dữ liệu ra nước ngoài.
-- **Annex F (`G2-AC07`):** Phân loại hệ thống AI theo Luật AI `134/2025/QH15`, NĐ `162/2026/NĐ-CP` và QĐ `33/2026/QĐ-TTg`.
+- **Annex F (`G2-AC07`):** Phân loại hệ thống AI theo Luật AI `134/2025/QH15`, NĐ `142/2026/NĐ-CP` và QĐ `33/2026/QĐ-TTg`.
 - **SEC 07:** Thông báo sự cố dữ liệu/sai lệch kiểm soát trọng yếu trong tối đa 4 giờ liên tục từ `T0` và SLA đối soát hậu kiểm trong tối đa 2 giờ làm việc.
 - **SEC 08:** Quy trình 6 bước kiểm soát thay đổi provider/model/prompt/selector/scope, đánh giá rủi ro, test, rollback và emergency-disable.
 - **0 Lộ data:** Lịch lưu giữ, data owner, retention, backup, hold, deletion và withdrawal.
@@ -34,7 +34,7 @@ Phạm vi bắt buộc:
 | SEC 03 | Vai trò Controller/Processor/Subprocessor và xử lý dữ liệu | `security/g0/P1_HoSoPhapLy_CoNgay_v1_HoanChinh.md`; `security/g0/legal-privacy-review.md`; Xác nhận `[P1]` trên `CKPA-104` | **SIGNED BY P1 (30/11/2026)** — Song Nhật: Data Controller/AI Deployer; Dự án (`[S1]`–`[S5]`): Data Processor/AI System Provider; OpenAI/Azure OpenAI: Subprocessor |
 | SEC 03 | Cơ sở pháp lý, thông báo và quyền chủ thể | `security/g0/P1_HoSoPhapLy_CoNgay_v1_HoanChinh.md`; Xác nhận `[P1]` & `[P4]` trên `CKPA-104` | **SIGNED BY P1 (30/11/2026)** — Áp dụng minh bạch & Human-in-the-loop (tối đa 20 người dùng định danh nội bộ) |
 | SEC 03 | Đánh giá chuyển dữ liệu ra nước ngoài | `security/g0/legal-privacy-review.md` mục 2.1; Xác nhận `[P1]` trên `CKPA-104` | **SIGNED BY P1 (30/11/2026)** — Base Scope `O1 = OFF`, `0%` PII thật; API Đông Á/Đông Nam Á/Singapore cấu hình bắt buộc **Enterprise ZDR** (in-memory, cấm huấn luyện lại); `audit_logs` lưu tại Việt Nam |
-| Annex F | Lập luận phân loại AI có ngày & hồ sơ filing/conformity (`G2-AC07`) | `security/g2/CKPA-103_Lap_Luan_Phan_Loai_AI_Va_Ho_So_Annex_F_G2.md` (PR #64); `CKPA-116` (PR #73); Xác nhận `[P1]` & `[P4]` | **P1 & P4 CONFIRMED (30/11/2026)** — Nhóm *Rủi ro thấp / trung bình* (`AF-01`, miễn tiền kiểm) + 3 điều kiện kích hoạt phân loại bắt buộc; chờ PR #73 (`CKPA-116`) merge |
+| Annex F | Lập luận phân loại AI có ngày & hồ sơ filing/conformity (`G2-AC07`) | `security/g2/CKPA-103_Lap_Luan_Phan_Loai_AI_Va_Ho_So_Annex_F_G2.md` (PR #64); PR #73 (`CKPA-116`) đã merge @ `acfed89`
 | SEC 06/07 | 4-hour incident notification, evidence freeze, fail-closed & SLA hậu kiểm 2h | `security/g0/legal-privacy-review.md` mục 1.6; Runbook mục 3; Xác nhận `[P1]`, `[P4]`, `[S5]` trên `CKPA-104` | **APPROVED BY P1, P4 & S5 (30/11/2026)** — Chốt đầu mối `[P1]` & `[P5]` (đồng thông báo `[S1]` & Legal Owner), mẫu thông báo 6 mục & SLA hậu kiểm 2h |
 | SEC 05/07 | Withdrawal fail-closed & Cache purge `<= 300s` | `security/g1/CKPA-70_Bao_Cao_Kiem_Toan_Lo_Lot_RBAC_Cache_FailClosed_G1.md` (PR #65); PR #47 (`CKPA-98`) | **PASS (LIVE — 02/12/2026)** — Chạy thực tế trên Docker Compose (`develop @ 6c3fcae`, `2026-12-02 14:07:45 +07:00`): purge end-to-end **`0.2842s`** (`<= 300s`, worker `0.1717s`), emergency disable **`0.06s`** (`< 5s`). Log: `CKPA-104_Live_Compose_Purge_Log_2026-12-02.log` |
 | SEC 08 | Change control, test and rollback (6 bước) | Runbook change-control trong mục 4; Xác nhận `[P1]`, `[P4]`, `[S5]` trên `CKPA-104` | **APPROVED BY P1, P4 & S5 (30/11/2026)** — Bắt buộc qua 5 cổng CI & SoD (`[S4]` không review PR code/ops) |
@@ -86,7 +86,7 @@ Không kích hoạt thay đổi mới khi chưa có approval; không xóa/ghi đ
 | Answer / referral / audit | Tối đa `12 tháng` | **`[S4]` Phạm Quý Hải, `[S5]` Nguyễn Ngọc Duy & `[P5]` Nguyễn Anh Khoa** | **APPROVED BY P1 (30/11/2026)** — Phục vụ kiểm toán tuân thủ, đối soát lịch sử tra cứu nội bộ, giải quyết khiếu nại và hậu kiểm sau sự cố/thu hồi (`Withdrawal != Deletion` và `Legal Hold`) |
 | Raw export | Xóa sạch hoàn toàn sau tối đa `90 ngày` (hoặc ngay sau khi kết thúc đợt nghiệm thu Cổng tương ứng) | **`[P3]` Trần Chí Kha, `[S2]` Trần Quốc Hưng & `[P4]` Ngô Thị Trà My (Co-Owner)** | **CONFIRMED (30/11/2026)** — Cấm sao chép ra thiết bị cá nhân ngoài tầm kiểm soát; lưu vết trong sổ đối soát & RBAC |
 | Backup | Xoay vòng `35 ngày` | **`[S5]` Nguyễn Ngọc Duy** | **CONFIRMED (30/11/2026)** — Xác nhận replay withdrawal/deletion trước G4 |
-| Cache | Withdrawal tối đa `5 phút` (`<= 300s`); emergency-disable tối đa `5 phút` | **`[S5]` Nguyễn Ngọc Duy** | **CI PASS (PR #47)** — Chờ merge PR #47 & bổ sung log đo live end-to-end trên Docker Compose |
+| Cache | Withdrawal tối đa `5 phút` (`<= 300s`); emergency-disable tối đa `5 phút` | **`[S5]` Nguyễn Ngọc Duy** | **PASS (LIVE — 02/12/2026)** — Purge end-to-end `0.2842s` (`<= 300s`), emergency disable `0.06s` (`< 5s`) trên Docker Compose (`CKPA-104_Live_Compose_Purge_Log_2026-12-02.log`) |
 
 Chặn truy cập tức thời khác với xóa vật lý (`Withdrawal != Deletion`). Tài liệu/answer withdrawal phải ngăn truy cập hiện tại ngay lập tức trong khi giữ bằng chứng kiểm toán và hồ sơ theo thời hạn được phê duyệt.
 
@@ -94,7 +94,7 @@ Chặn truy cập tức thời khác với xóa vật lý (`Withdrawal != Deleti
 
 | Hạng mục | Người ký/xác nhận | Trạng thái (`30/11/2026`) |
 |---|---|---|
-| Phân loại hệ thống AI (`Annex F` / `CKPA-103`) | `[P1]` Vắn Mỹ Vân & `[P4]` Ngô Thị Trà My | **CONFIRMED (30/11/2026)** — Nhóm Rủi ro thấp/trung bình (`AF-01`); chờ PR #73 (`CKPA-116`) merge |
+| Phân loại hệ thống AI (`Annex F` / `CKPA-103`) | `[P1]` Vắn Mỹ Vân & `[P4]` Ngô Thị Trà My | **CONFIRMED (30/11/2026)** — Nhóm Rủi ro thấp/trung bình (`AF-01`); PR #73 (`CKPA-116`) đã merge @ `acfed89`
 | Xử lý DLCN và chuyển dữ liệu ra nước ngoài (`SEC 03`) | `[P1]` Vắn Mỹ Vân & `[P5]` Nguyễn Anh Khoa | **SIGNED / APPROVED (30/11/2026)** — Đã chốt ma trận 3 bên & yêu cầu Enterprise ZDR |
 | Incident `SEC 07` và manual fallback | `[P1]` Vắn Mỹ Vân, `[P5]` Nguyễn Anh Khoa, `[P4]` Ngô Thị Trà My & `[S5]` Nguyễn Ngọc Duy | **APPROVED (30/11/2026)** — Chốt đầu mối 4h, mẫu 6 mục & SLA hậu kiểm 2h |
 | Change control `SEC 08` | `[P1]` Vắn Mỹ Vân, `[P5]` Nguyễn Anh Khoa, `[P4]` Ngô Thị Trà My & `[S5]` Nguyễn Ngọc Duy | **APPROVED (30/11/2026)** — Quy trình 6 bước & 5 cổng CI |
