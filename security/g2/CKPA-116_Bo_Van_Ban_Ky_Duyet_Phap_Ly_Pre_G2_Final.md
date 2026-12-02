@@ -93,3 +93,11 @@ Thẻ Jira `CKPA-116` chỉ được chuyển sang trạng thái `Done` khi đá
 1. Tệp tổng hợp này được review và merge hợp lệ vào nhánh `develop` (vượt qua toàn bộ CI Guard).
 2. Có đầy đủ xác nhận đồng ký thực tế (qua bình luận Jira hoặc văn bản ký duyệt) từ `[S1]` Hoàng Tiến, `[S5]` Nguyễn Ngọc Duy, `[P1]` Vắn Mỹ Vân và Legal Owner Song Nhật đối với các hạng mục `PENDING` ở Mục 4.
 3. Toàn bộ bằng chứng liên kết (`CKPA-103`, `CKPA-104`, PR trên `develop`) được cập nhật đầy đủ trên thẻ `CKPA-116`.
+
+---
+
+## Cập nhật Xác nhận Hoàn tất Hồ sơ Pháp lý & Kỹ thuật Pre-G2 (`02/12/2026`)
+
+* **Vận hành Runbook & Cache Purge Live (`SEC 05`, `SEC 07`, `SEC 08`):** Đã nghiệm thu bằng chứng chạy thực tế trên cụm Docker Compose của `[S5]` Nguyễn Ngọc Duy ngày `02/12/2026` (`CKPA-104_Live_Compose_Purge_Log_2026-12-02.log`, commit `develop @ 6c3fcae`, timestamp `2026-12-02 14:07:45 +07:00`): cache purge end-to-end đạt **`0.2842s`** (`<= 300s`), emergency disable đạt **`0.06s`** (`< 5s`) — **PASS (LIVE)**.
+* **Kiểm toán quyền truy cập kho Sealed (`CKPA-48` / `CKPA-100`):** Đã rà soát và xác nhận attribution 5 tệp ảnh đính kèm trên Jira `CKPA-104` và kết luận PR #77 của `[S4]` Phạm Quý Hải (`Base role: None`, `0` Org access, `4` Direct access không có `S2`/`S3`; kèm 4 ảnh denial-test `git ls-remote` & `404` của `S2` Quốc Hưng và `S3` Yến Nhi) — **PARTIAL_PASS** (tuân thủ nguyên tắc No-Mock & Fail-Closed).
+* **Kết luận `[P5]` (Privacy & Security Owner):** Toàn bộ đầu mục thuộc trách nhiệm `[P5]` cho `CKPA-104` và `CKPA-116` đã hoàn tất đầy đủ bằng chứng, đủ điều kiện chuyển `[P1]` Vắn Mỹ Vân & `[S1]` Hoàng Tiến ký nghiệm thu cổng G2 (`CKPA-119`).

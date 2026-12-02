@@ -36,12 +36,12 @@ Phạm vi bắt buộc:
 | SEC 03 | Đánh giá chuyển dữ liệu ra nước ngoài | `security/g0/legal-privacy-review.md` mục 2.1; Xác nhận `[P1]` trên `CKPA-104` | **SIGNED BY P1 (30/11/2026)** — Base Scope `O1 = OFF`, `0%` PII thật; API Đông Á/Đông Nam Á/Singapore cấu hình bắt buộc **Enterprise ZDR** (in-memory, cấm huấn luyện lại); `audit_logs` lưu tại Việt Nam |
 | Annex F | Lập luận phân loại AI có ngày & hồ sơ filing/conformity (`G2-AC07`) | `security/g2/CKPA-103_Lap_Luan_Phan_Loai_AI_Va_Ho_So_Annex_F_G2.md` (PR #64); `CKPA-116` (PR #73); Xác nhận `[P1]` & `[P4]` | **P1 & P4 CONFIRMED (30/11/2026)** — Nhóm *Rủi ro thấp / trung bình* (`AF-01`, miễn tiền kiểm) + 3 điều kiện kích hoạt phân loại bắt buộc; chờ PR #73 (`CKPA-116`) merge |
 | SEC 06/07 | 4-hour incident notification, evidence freeze, fail-closed & SLA hậu kiểm 2h | `security/g0/legal-privacy-review.md` mục 1.6; Runbook mục 3; Xác nhận `[P1]`, `[P4]`, `[S5]` trên `CKPA-104` | **APPROVED BY P1, P4 & S5 (30/11/2026)** — Chốt đầu mối `[P1]` & `[P5]` (đồng thông báo `[S1]` & Legal Owner), mẫu thông báo 6 mục & SLA hậu kiểm 2h |
-| SEC 05/07 | Withdrawal fail-closed & Cache purge `<= 300s` | `security/g1/CKPA-70_Bao_Cao_Kiem_Toan_Lo_Lot_RBAC_Cache_FailClosed_G1.md` (PR #65); PR #47 (`CKPA-98`) | **CI PASS (PR #47) — PENDING PR #47 MERGE & LIVE DOCKER COMPOSE PURGE LOG (`[S5]`)** |
+| SEC 05/07 | Withdrawal fail-closed & Cache purge `<= 300s` | `security/g1/CKPA-70_Bao_Cao_Kiem_Toan_Lo_Lot_RBAC_Cache_FailClosed_G1.md` (PR #65); PR #47 (`CKPA-98`) | **PASS (LIVE — 02/12/2026)** — Chạy thực tế trên Docker Compose (`develop @ 6c3fcae`, `2026-12-02 14:07:45 +07:00`): purge end-to-end **`0.2842s`** (`<= 300s`, worker `0.1717s`), emergency disable **`0.06s`** (`< 5s`). Log: `CKPA-104_Live_Compose_Purge_Log_2026-12-02.log` |
 | SEC 08 | Change control, test and rollback (6 bước) | Runbook change-control trong mục 4; Xác nhận `[P1]`, `[P4]`, `[S5]` trên `CKPA-104` | **APPROVED BY P1, P4 & S5 (30/11/2026)** — Bắt buộc qua 5 cổng CI & SoD (`[S4]` không review PR code/ops) |
 | DAT/QL | Retention đề xuất 12 tháng / 90 ngày / 35 ngày & Data Owner | `security/g0/P1_RaSoat_Retention_v1_HoanChinh.md`; Xác nhận `[P1]` & `[P4]` trên `CKPA-104` | **APPROVED BY P1 & P4 (30/11/2026)** — Đã chốt mục đích lưu 12 tháng (`Answer/referral/audit`) & đầy đủ Data Owner từng hạng mục |
 | PII | Không PII trong kho chung/corpus/CI | `security/g1/CKPA-47_Chung_Nhan_Du_Lieu_Kiem_Thu_0_PII_G1.md` | **G1 EVIDENCE PASS** |
 | O1 | `O1 = OFF`; không kết nối CRM thật | `security/g1/CKPA-47_Chung_Nhan_Du_Lieu_Kiem_Thu_0_PII_G1.md`; `policy/g0/CKPA-9_Bien_Ban_Xac_Nhan_Pham_Vi_G0_Va_3_Nhom_Chinh_Sach.md` | **G1 BASE-SCOPE PASS** |
-| ACL | Kho Sealed và ranh giới collaborator | `security/g1/CKPA-79_Bien_Ban_Kiem_Toan_ACL_Sealed_Va_Chot_Bao_Mat_G1.md`; `CKPA-48`; `CKPA-100` (PR #1 `sealed-eval-repo`) | **PARTIAL_PASS (`[S4]` 30/11/2026) — PENDING EXTERNAL SNAPSHOT & `S2`/`S3` DENIAL-TEST (`[S4]`)** |
+| ACL | Kho Sealed và ranh giới collaborator | `security/g1/CKPA-79_Bien_Ban_Kiem_Toan_ACL_Sealed_Va_Chot_Bao_Mat_G1.md`; `CKPA-48`; `CKPA-100` (PR #1 `sealed-eval-repo`) | **PARTIAL_PASS (`[S4]` & `[P5]` 02/12/2026)** — Đã đối chiếu 5 ảnh trên Jira `CKPA-104` (`Manage Access`: `Base role: None`, `0` Org, `4` Direct không có `S2`/`S3`; 4 ảnh denial-test `git ls-remote` & `404` của `S2`/`S3`) và PR #77 |
 
 ## 3. Quy trình sự cố SEC 07
 
@@ -99,8 +99,8 @@ Chặn truy cập tức thời khác với xóa vật lý (`Withdrawal != Deleti
 | Incident `SEC 07` và manual fallback | `[P1]` Vắn Mỹ Vân, `[P5]` Nguyễn Anh Khoa, `[P4]` Ngô Thị Trà My & `[S5]` Nguyễn Ngọc Duy | **APPROVED (30/11/2026)** — Chốt đầu mối 4h, mẫu 6 mục & SLA hậu kiểm 2h |
 | Change control `SEC 08` | `[P1]` Vắn Mỹ Vân, `[P5]` Nguyễn Anh Khoa, `[P4]` Ngô Thị Trà My & `[S5]` Nguyễn Ngọc Duy | **APPROVED (30/11/2026)** — Quy trình 6 bước & 5 cổng CI |
 | Retention và Data Owner | `[P1]` Vắn Mỹ Vân, `[P5]` Nguyễn Anh Khoa & `[P4]` Ngô Thị Trà My | **APPROVED (30/11/2026)** — Đã duyệt mục đích lưu 12 tháng & chốt đủ Data Owner |
-| Technical live purge proof (`SEC 05/07` — `<= 300s`) | `[S5]` Nguyễn Ngọc Duy & `[P3]`/`[S1]` (PR #47) | **PENDING** — PR #47 (`CKPA-98`) đã CI PASS, chờ merge vào `develop` & chạy log live Docker Compose |
-| Sealed / ACL external evidence (`CKPA-48` / `CKPA-79` / `CKPA-100`) | `[S4]` Phạm Quý Hải & `[P5]` Nguyễn Anh Khoa | **PARTIAL_PASS (`[S4]` 30/11/2026)** — Còn **PENDING** external snapshot danh sách Collaborators & `S2`/`S3` denial-test (PR #1 `sealed-eval-repo`) |
+| Technical live purge proof (`SEC 05/07` — `<= 300s`) | `[S5]` Nguyễn Ngọc Duy & `[P3]`/`[S1]` (PR #47) | **PASS (LIVE — 02/12/2026)** — Purge end-to-end `0.2842s` (`<= 300s`), emergency disable `0.06s` (`< 5s`) trên Docker Compose (`CKPA-104_Live_Compose_Purge_Log_2026-12-02.log`) |
+| Sealed / ACL external evidence (`CKPA-48` / `CKPA-79` / `CKPA-100`) | `[S4]` Phạm Quý Hải & `[P5]` Nguyễn Anh Khoa | **PARTIAL_PASS (`[S4]` & `[P5]` 02/12/2026)** — Đã hoàn tất đối chiếu 5 ảnh Jira (`Manage Access` + `S2`/`S3` denial-test) và PR #77; giữ nguyên giới hạn bằng chứng ảnh terminal/URL |
 
 ## 7. Điều kiện đóng CKPA-104 (Fail-Closed)
 
@@ -109,5 +109,5 @@ Chặn truy cập tức thời khác với xóa vật lý (`Withdrawal != Deleti
 - [x] Biên bản hoặc văn bản xác nhận Legal/Privacy/Security từ `[P1]` Vắn Mỹ Vân & `[P4]` Ngô Thị Trà My (Hoàn tất `30/11/2026`).
 - [x] Runbook `SEC 07`/`08` đã được `[P1]`, `[P5]`, `[P4]`, `[S5]` xác nhận (Hoàn tất `30/11/2026`).
 - [x] Ma trận Data Owner và lịch lưu giữ đã hoàn tất (Hoàn tất `30/11/2026`).
-- [ ] **Remaining evidence #1 (`[P3]`/`[S1]` & `[S5]`):** PR #47 (`CKPA-98`) được merge vào `develop` và bổ sung log đo thời gian cache purge live end-to-end trên cụm Docker Compose (`<= 300s`).
-- [ ] **Remaining evidence #2 (`[S4]` & `[P5]`):** Bổ sung external snapshot danh sách Collaborators + kết quả `S2`/`S3` denial-test (`CKPA-48` / PR #1 `sealed-eval-repo`) để chốt phần Sealed/ACL.
+- [x] **Evidence #1 (`[S5]` & `[P5]` — 02/12/2026):** Đã nghiệm thu log chạy thực tế trên Docker Compose (`CKPA-104_Live_Compose_Purge_Log_2026-12-02.log`, commit `6c3fcae`): cache purge `0.2842s <= 300s`, emergency disable `0.06s < 5s` (**PASS LIVE**).
+- [x] **Evidence #2 (`[S4]` & `[P5]` — 02/12/2026):** Đã đối chiếu và xác nhận attribution 5 ảnh đính kèm trên Jira `CKPA-104` (`Manage Access` + `S2`/`S3` denial-test) và nội dung PR #77 (**PARTIAL_PASS**, tuân thủ No-Mock & Fail-Closed).
