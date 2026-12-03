@@ -1,8 +1,8 @@
 """Cross-Repo G1 Corpus SHA-256 Sync Verifier (CKPA-117 / Same Cleaned Corpus).
 
 Verifies that the 14 authoritative G1 corpus files on Purchaser repo match
-ho4ngTien/CRM-Knowledge-and-Policy-Assistant@develop byte-for-byte (SHA-256).
-Uses Python stdlib only (Fail-Closed on network error or any hash mismatch).
+Song-Nhat/CRM-Knowledge-and-Policy-Assistant@develop byte-for-byte (SHA-256).
+Uses Python stdlib only (Fail-Closed on network/auth error or any hash mismatch).
 """
 
 from __future__ import annotations
@@ -17,8 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SUPPLIER_RAW_BASE = os.environ.get(
     "SUPPLIER_RAW_BASE",
-    "https://raw.githubusercontent.com/ho4ngTien/CRM-Knowledge-and-Policy-Assistant/develop",
+    "https://raw.githubusercontent.com/Song-Nhat/CRM-Knowledge-and-Policy-Assistant/develop",
 )
+SUPPLIER_REPO_TOKEN = os.environ.get("SUPPLIER_REPO_TOKEN", "").strip()
 
 CORPUS_FILES = [
     "data/g1/full/Policy_Corpus_G1_Full.csv",
@@ -45,10 +46,17 @@ def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
-def verify_sync(root: Path = ROOT, raw_base: str = SUPPLIER_RAW_BASE) -> tuple[int, list[str]]:
+def verify_sync(
+    root: Path = ROOT,
+    raw_base: str = SUPPLIER_RAW_BASE,
+    token: str = SUPPLIER_REPO_TOKEN,
+) -> tuple[int, list[str]]:
     errors: list[str] = []
     matched = 0
     base = raw_base.rstrip("/")
+    headers = {"User-Agent": "ckpa-corpus-sync-check/1.0"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
 
     for rel in CORPUS_FILES:
         local_path = root / rel
@@ -57,12 +65,13 @@ def verify_sync(root: Path = ROOT, raw_base: str = SUPPLIER_RAW_BASE) -> tuple[i
             continue
         local_hash = _sha256_bytes(local_path.read_bytes())
         url = f"{base}/{rel}"
-        req = urllib.request.Request(url, headers={"User-Agent": "ckpa-corpus-sync-check/1.0"})
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=20) as resp:
                 remote_bytes = resp.read()
         except (urllib.error.URLError, TimeoutError) as exc:
-            errors.append(f"[FETCH_ERROR] {rel} ({url}): {exc}")
+            hint = " (set SUPPLIER_REPO_TOKEN for private Song-Nhat repo)" if not token else ""
+            errors.append(f"[FETCH_ERROR] {rel} ({url}): {exc}{hint}")
             continue
 
         remote_hash = _sha256_bytes(remote_bytes)

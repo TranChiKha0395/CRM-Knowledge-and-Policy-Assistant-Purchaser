@@ -11,7 +11,7 @@ Tuân thủ **RFP SongNhat (28 trang)** và **SCRM Team Onboarding & Workflow Gu
 | # | Repository | Phía quản lý | Nội dung lưu trữ | Ràng buộc SoD |
 |---|---|---|---|---|
 | **1** | **`CRM-Knowledge-and-Policy-Assistant-Purchaser`** *(Repo này)* | **Purchaser (`P1–P5`)** | Governance (`P1`), Policy approvals & Authority Matrix (`P2`), Corpus CSV + Manifest SHA-256 + Fixtures (`P3`), `60 DEV + 40 VAL` + Từ điển `VN 01` + `source_uri` log (`P4`), RBAC/Legal/PII audit scripts & logs (`P5`). | **0% PII thật**, **0% O1** (Base Scope), **CẤM lưu plaintext `100 Sealed` & `80 Challenges`**. |
-| **2** | **`CRM-Knowledge-and-Policy-Assistant`** *(Repo Build/Code)* | **Supplier (`S1–S5`)** + đồng bộ dữ liệu sạch từ Purchaser | Source code backend/frontend/worker/infra (`S2, S3, S5`), docs kỹ thuật (`S1`), nhận đồng bộ CSV sạch (`P3`) & từ điển `VN 01` (`P4`) qua PR vào `develop`. | `S4` không code & không review PR `feat/`; không chứa `100 Sealed` / `80 Challenges`. |
+| **2** | **`Song-Nhat/CRM-Knowledge-and-Policy-Assistant`** *(Repo Build/Code — Private)* | **Supplier (`S1–S5`)** + đồng bộ dữ liệu sạch từ Purchaser | Source code backend/frontend/worker/infra (`S2, S3, S5`), docs kỹ thuật (`S1`), nhận đồng bộ CSV sạch (`P3`) & từ điển `VN 01` (`P4`) qua PR vào `develop`. | `S4` không code & không review PR `feat/`; không chứa `100 Sealed` / `80 Challenges`. |
 | **3** | **`sealed-eval-repo`** *(Repo Niêm phong — `CKPA-48`)* | **`S4` Quý Hải** + Purchaser liên quan (`P1/P2/P3/P5`) | **100 Sealed Acceptance Cases**, **80 Constructed Challenges** (gồm 40 `VN 02`) và đáp án chuẩn đồng ký bởi `P2/P3` (`CKPA-67`, `CKPA-68`). | **Chinese Wall:** chặn tuyệt đối `Read/Clone` đối với `S2` & `S3`. |
 
 ---
@@ -25,23 +25,30 @@ CRM-Knowledge-and-Policy-Assistant-Purchaser/
 │   └── workflows/purchaser-ci.yml     # CI tự động: chặn Sealed/secrets, quét 0% PII, check CSV 21/23 cột
 ├── governance/                        # [P1] Mỹ Vân   — nhánh gov/
 │   ├── g0/                            # Charter, Quyết định Route/Base Scope/O1 OFF, Sign-off G0
-│   └── g1/                            # Biên bản nghiệm thu các sub-task & Gate G1 (CKPA-81, 84)
+│   ├── g1/                            # Biên bản nghiệm thu các sub-task & Gate G1 (CKPA-81, 84)
+│   └── g2/                            # Tiền thẩm định & Ký duyệt Gate G2 (CKPA-118, 119)
 ├── policy/                            # [P2] Hữu Tài  — nhánh policy/
 │   ├── g0/                            # 3 Họ chính sách, Ma trận 5 lớp thẩm quyền, Ngày hiệu lực & Hold
-│   └── g1/                            # Biên bản duyệt Corpus Họ 1 (CKPA-51), Họ 2-3 (CKPA-62), Reviewer #1 (CKPA-83)
+│   ├── g1/                            # Biên bản duyệt Corpus Họ 1 (CKPA-51), Họ 2-3 (CKPA-62), Reviewer #1 (CKPA-83)
+│   └── g2/                            # Nghiệm thu WP 05 (CKPA-95), Reviewer #1 (CKPA-107), Đào tạo Owner (CKPA-112)
 ├── data/                              # [P3] Chí Kha  — nhánh data/
 │   ├── templates/                     # passages_template.csv (21 cột), critical_fields_template.csv (23 cột)
 │   ├── g0/                            # Source Registry, 30 Passages + 10 Critical Fields mẫu G0
-│   └── g1/                            # Family 1 (CKPA-50), Full 3 Họ (CKPA-58), sources/, fixtures/, reports/
+│   ├── g1/                            # Family 1 (CKPA-50), Full 3 Họ (CKPA-58), sources/, fixtures/, reports/
+│   └── g2/                            # Diễn tập Change Impact & KNW 07 (CKPA-96), Reviewer #2 (CKPA-108), Mẫu số (CKPA-111), G2 Dossier (CKPA-117)
 ├── uat/                               # [P4] Trà My   — nhánh uat/
 │   ├── g0/                            # Question Inventory 4 tuần, Baseline Effort
-│   └── g1/                            # CKPA-55 (60 DEV + 40 VAL, vn01_crm_dictionary.json), CKPA-66 (bản che hash 100 Sealed + source_uri log)
+│   ├── g1/                            # CKPA-55 (60 DEV + 40 VAL, vn01_crm_dictionary.json), CKPA-66 (bản che hash 100 Sealed + source_uri log)
+│   └── g2/                            # CKPA-109 (5 Rep / 20 Named Users), CKPA-93 (40 Val UX), CKPA-110 (Usefulness >=80%), CKPA-113 (Đào tạo)
 ├── security/                          # [P5] Anh Khoa — nhánh sec/
 │   ├── g0/                            # RBAC 20-User, Legal/Privacy Review (Annex F), Retention (Annex C)
 │   ├── g1/                            # CKPA-47 (Chứng nhận 0% PII + .log chạy thật), CKPA-70, CKPA-79
+│   ├── g2/                            # CKPA-103 (Annex F), CKPA-104 (Pre-G2 Legal/SEC 03-08), CKPA-116 (Đồng ký Pre-G2)
 │   └── scripts/                       # Script kiểm toán bảo mật (g1_security_audit_runner.py)
 └── scripts/
-    └── ci_purchaser_guard.py          # Script kiểm định tự động (SoD, 0% PII, CSV schema)
+    ├── ci_purchaser_guard.py          # Script kiểm định tự động (SoD, 0% PII, CSV schema)
+    ├── ci_pr_metadata_guard.py        # Cổng kiểm định PR template, tiền tố nhánh & 5/5 SoD checklist
+    └── ci_corpus_sync_check.py        # Đối soát 14/14 SHA-256 Corpus G1 với Song-Nhat/CRM-Knowledge-and-Policy-Assistant
 ```
 
 ---

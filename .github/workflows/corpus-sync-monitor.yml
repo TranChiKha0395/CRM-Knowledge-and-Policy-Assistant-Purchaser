@@ -22,4 +22,6 @@ jobs:
           python-version: "3.12"
 
       - name: Compare 14/14 Corpus SHA-256 against Supplier develop
+        env:
+          SUPPLIER_REPO_TOKEN: ${{ secrets.SUPPLIER_REPO_TOKEN }}
         run: python scripts/ci_corpus_sync_check.py
