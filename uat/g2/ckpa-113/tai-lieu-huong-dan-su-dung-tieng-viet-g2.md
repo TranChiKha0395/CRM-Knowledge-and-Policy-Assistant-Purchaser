@@ -3,7 +3,7 @@
 
 > **Phạm vi áp dụng:** Công ty Cổ phần Thiết bị Công nghiệp Song Nhật (`Base Scope: OPTION_O1_ENABLED=False`, `0% PII`)  
 > **Đối tượng học viên:** 5 Purchaser Rep Users (`[P4], [P1], [P2], [P3], [P5]` — ZERO S1–S5) và 15 Named Users vận hành (`SN-USR-06..SN-USR-20`)  
-> **Phiên bản phần mềm mục tiêu:** Supplier Workspace G2 (`v0.3.1-g2-rc` / `/chat`, `/referrals`, `/evidence`)  
+> **Phiên bản phần mềm mục tiêu:** Supplier Workspace G2 (`v0.3.2-g2-rc` / `/chat`, `/referrals`, `/evidence`)  
 > **Truy vết RFP:** Mục 8 (Usefulness & Effort 20 ngày), Mục 9 (G2 staff users trained), Mục 11, KNW 01, KNW 02, KNW 05, KNW 07, OPS 05
 
 ---

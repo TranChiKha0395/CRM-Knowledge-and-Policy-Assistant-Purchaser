@@ -24,10 +24,10 @@
 
 1. **Tuân thủ tuyệt đối No-Mock:**
    - Theo nguyên tắc kiểm định của Hội đồng G2, hồ sơ `CKPA-113` tách bạch rõ phần đã hoàn thành hôm nay (`2026-12-03`: ban hành **Tài liệu hướng dẫn tiếng Việt** chuẩn hóa 6 học phần & **Ma trận điểm danh 20 nhân sự**) với phần **Điểm danh & Chữ ký thực tế của từng học viên** đang ở trạng thái `PENDING_LIVE_TRAINING` / `PENDING_SIGNOFF`.
-   - Tuyệt đối không điền sẵn `PASS (10/10)` đồng loạt hay đóng dấu chữ ký trước ngày diễn ra buổi thực hành trực tiếp trên Workspace `v0.3.1-g2-rc`.
+   - Tuyệt đối không điền sẵn `PASS (10/10)` đồng loạt hay đóng dấu chữ ký trước ngày diễn ra buổi thực hành trực tiếp trên Workspace `v0.3.2-g2-rc`.
 2. **Tuân thủ SoD & RBAC `SEC 01` (Đồng bộ `CKPA-109` PR #60):**
    - Danh sách 5 Purchaser Representative Users (`SN-USR-01..SN-USR-05`) gồm `[P4]` Ngô Thị Trà My, `[P1]` Vắn Mỹ Vân, `[P2]` Trương Đình Hữu Tài, `[P3]` Trần Chí Kha, `[P5]` Nguyễn Anh Khoa — **100% nhân sự Bên Mua Song Nhật, ZERO S1–S5**.
-   - Tổng cộng 20 Named Users (`SN-USR-01..SN-USR-20`) phân bổ đúng 4 vai chuẩn `SEC 01`: `17 reader`, `1 policy_owner`, `1 steward`, `2 administrator` (`[P5]` và IT nội bộ `SN-USR-20`).
+   - Tổng cộng 20 Named Users (`SN-USR-01..SN-USR-20`) phân bổ đúng 4 vai chuẩn `SEC 01`: `16 reader`, `1 policy_owner`, `1 steward`, `2 administrator` (`[P5]` và IT nội bộ `SN-USR-20`).
 
 ---
 
@@ -60,14 +60,14 @@ Toàn bộ hướng dẫn chi tiết từng bước được đóng gói trong `
 
 ### 3.2. Nhóm 15 Named Users Vận hành (`SN-USR-06..SN-USR-20`)
 * Chi tiết từng cá nhân (`Đỗ Thu Thảo`, `Lê Hoàng Nam`, `Nguyễn Thanh Tùng`, `Phạm Minh Tuấn`, `Hoàng Văn Bách`, `Trần Thị Kim Oanh`, `Vũ Đình Trọng`, `Bùi Mai Phương`, `Đặng Quốc Việt`, `Dương Thùy Linh`, `Nguyễn Hải Đăng`, `Phan Thị Ngọc Ánh`, `Lê Văn Hùng`, `Tạ Thanh Hương`, `Trần Đình Khang`) được quản lý tại tệp `uat/g2/ckpa-113/20_named_users_training_attendance_and_signoff_matrix.csv`.
-* Toàn bộ 15 học viên giữ trạng thái trung thực `PENDING_LIVE_TRAINING` / `PENDING_SIGNOFF` và sẽ được `[P4]` cập nhật điểm thực hành cùng timestamp ký thật ngay khi hoàn tất buổi thực hành trực tiếp trên Workspace G2 (`v0.3.1-g2-rc`).
+* Toàn bộ 15 học viên giữ trạng thái trung thực `PENDING_LIVE_TRAINING` / `PENDING_SIGNOFF` và sẽ được `[P4]` cập nhật điểm thực hành cùng timestamp ký thật ngay khi hoàn tất buổi thực hành trực tiếp trên Workspace G2 (`v0.3.2-g2-rc`).
 
 ---
 
 ## 4. CAM KẾT & BƯỚC HOÀN TẤT ĐỂ ĐÓNG THẺ `CKPA-113` (`G2-AC08`)
 
 1. **Hoàn tất Giai đoạn Chuẩn bị (Hôm nay `2026-12-03`):** Mở PR trên nhánh `uat/CKPA-113-training-5rep-20users-signoff` chứa trọn bộ tài liệu hướng dẫn tiếng Việt (`tai-lieu-huong-dan-su-dung-tieng-viet-g2.md`), khung điểm danh ký xác nhận 20 người (`20_named_users_training_attendance_and_signoff_matrix.csv`) và biên bản này; vượt qua `scripts/ci_purchaser_guard.py`.
-2. **Hoàn tất Ký Xác nhận Thực hành (Trước khi mở Pilot G3 / `CKPA-119`):** Khi `[S1]`/`[S3]` cung cấp môi trường live Workspace `v0.3.1-g2-rc`, `[P4]` Trà My tổ chức hướng dẫn 5 Rep Users & 20 Named Users thực hành đủ ca mẫu 6 học phần, ghi nhận 100% chữ ký xác nhận quy tắc **Citation-First** & **quy trình ghi Effort 20 ngày** và cập nhật bảng ký để chuyển thẻ `CKPA-113` sang `Done`.
+2. **Hoàn tất Ký Xác nhận Thực hành (Trước khi mở Pilot G3 / `CKPA-119`):** Khi `[S1]`/`[S3]` cung cấp môi trường live Workspace `v0.3.2-g2-rc`, `[P4]` Trà My tổ chức hướng dẫn 5 Rep Users & 20 Named Users thực hành đủ ca mẫu 6 học phần, ghi nhận 100% chữ ký xác nhận quy tắc **Citation-First** & **quy trình ghi Effort 20 ngày** và cập nhật bảng ký để chuyển thẻ `CKPA-113` sang `Done`.
 
 ---
 *(Dữ liệu ma trận chi tiết 20 người lưu trữ tại `uat/g2/ckpa-113/20_named_users_training_attendance_and_signoff_matrix.csv`)*
