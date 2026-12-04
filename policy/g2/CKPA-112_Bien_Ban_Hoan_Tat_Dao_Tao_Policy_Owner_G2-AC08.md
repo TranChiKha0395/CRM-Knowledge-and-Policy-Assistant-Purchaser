@@ -4,15 +4,16 @@
 - **GitHub Branch:** `policy/CKPA-112-policy-owner-training`
 - **Mã Tiêu chí G2:** `G2-AC08` (Policy Owners & Substitutes Trained and Certified)
 - **Phạm vi RFP / SRS:** `RFP Mục 9` (G2 policy owners trained), `RFP Mục 11` (Phân tách nhiệm vụ SoD & Vận hành), `WP 05`, `KNW 03`, `KNW 04`, `KNW 05`, `KNW 06`, `OPS 05`, `SEC 02`
-- **Người thực hiện (Assignee):** `[P2] Hữu Tài` (`user_id: p2-huu-tai`, Jira: `tai.huu`, `huu.tai@songnhat.com.vn` — Policy Owner chính)
+- **Người thực hiện (Assignee):** `[P2] Hữu Tài` (`user_id: p2-huu-tai`, Jira: `tai.huu` — Policy Owner chính)
 - **Đồng phối hợp (Collaborators):**
-  - `[P3] Chí Kha` (Jira: `kha.chi`, `chi.kha@songnhat.com.vn` — Knowledge & Data Steward / QA Audit đối soát)
-  - `[S1] Hoàng Tiến` (Jira: `tien.hoang`, `hoang.tien@supplier.example.vn` — Supplier Tech Lead hỗ trợ môi trường thực hành G2)
+  - `[P3] Chí Kha` (Jira: `kha.chi` — Knowledge & Data Steward / QA Audit đối soát)
+  - `[S1] Hoàng Tiến` (Jira: `tien.hoang` — Supplier Tech Lead hỗ trợ môi trường thực hành G2)
 - **Nhân sự thay thế dự phòng (Substitutes):** `[P1] Mỹ Vân` (Jira: `van.my` — Purchaser Sponsor / Backup Approver) & `[P3] Chí Kha` (Jira: `kha.chi` — Backup Steward & Policy Substitute theo Ma trận thẩm quyền 5 lớp `CKPA-8`)
 - **Ngày thực hiện đào tạo & sát hạch:** `2026-12-04` | **Estimate:** `4h`
 - **Tài liệu & Môi trường thực hành tham chiếu:**
   - Hồ sơ quy tắc thẩm quyền & hiệu lực G0: `policy/g0/CKPA-8_Ma_Tran_Tham_Quyen_5_Lop_Va_Quy_Tac_Ngay_Hieu_Luc_G0.md`, `policy/g0/CKPA-9_Bien_Ban_Xac_Nhan_Pham_Vi_G0_Va_3_Nhom_Chinh_Sach.md`
   - Hồ sơ tiêu chí sẵn sàng G0/G2: `policy/g0/CKPA-41_SUB28_Section13_Evaluation_Rubric_And_Section14_Readiness_Audit.md`
+  - Tài liệu hướng dẫn thao tác tiếng Việt G2: `uat/g2/ckpa-113/tai-lieu-huong-dan-su-dung-tieng-viet-g2.md`
   - Môi trường thực hành G2 (`SongNhat CKPA` Backend & UI `/admin`, `/referrals`) & Bằng chứng thực thi lưu vết `WP 05` (`policy/g2/ckpa95_wp05_rc_verification.log`)
 - **Trạng thái hoàn tất:** **`TRAINED & CERTIFIED FOR G3 PILOT`** *(Sẵn sàng vận hành 20 ngày thí điểm G3)*
 
