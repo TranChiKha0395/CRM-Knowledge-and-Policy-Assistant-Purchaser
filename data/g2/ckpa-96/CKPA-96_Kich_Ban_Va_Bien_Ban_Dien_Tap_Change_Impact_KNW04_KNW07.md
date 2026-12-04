@@ -1,13 +1,13 @@
 # KỊCH BẢN & BIÊN BẢN DIỄN TẬP CHANGE IMPACT, ACTIVE VIEW REFRESH & 5 NHÃN PHẢN HỒI KNW 07 (`CKPA-96`)
 
-> **Trạng thái văn kiện:** `EXECUTED_LIVE_WITH_FINDINGS` *(Đã chạy diễn tập HTTP live thực tế trên Supplier `develop @ b190c41` sau khi PR #46 `CKPA-94` và PR #47 `CKPA-98` được merge — Tuân thủ nghiêm ngặt nguyên tắc No-Mock)*  
+> **Trạng thái văn kiện:** `PASS_VERIFIED_ON_V033_RC` *(Đã tái kiểm chứng HTTP live toàn trình trên Supplier `v0.3.3-g2-rc @ 3753108` ngày `2026-12-04` sau khi đóng Issue #48 & Issue #66 — `9/9 PASS_VERIFIED`, tuân thủ No-Mock; giữ trạng thái xác nhận phối hợp `[P2]`/`[S2]` trung thực)*  
 > **Mã Jira:** `CKPA-96` | **Epic:** `CKPA-85` (Gate G2 — Supervised Use Workspace & Assurance)  
 > **Mã Tiêu chí G2:** `G2-AC02` | **Truy vết RFP:** `WP 05`, `KNW 04`, `KNW 06`, `KNW 07`, `SEC 01`, `SEC 05`, `OPS 05`, `Annex A Fig. 3`, `Annex B (SC-08: Withdrawal mid answer)`  
-> **Nhánh Git:** `data/CKPA-96-drill-withdrawal-change-impact`  
+> **Nhánh Git:** `data/CKPA-96-v033-rc-live-reverification` *(bổ sung từ `data/CKPA-96-drill-withdrawal-change-impact`)*  
 > **Assignee:** `[P3]` Knowledge & Data Steward (Purchaser)  
 > **Collaborators:** `[P2]` Policy Owner, `[S2]` Integration Engineer  
-> **Ngày thực thi live:** `2026-11-30 21:46:31 UTC+7` (`2026-11-30T14:46:31Z`) | **Hạn hoàn thành:** `2026-12-01`  
-> **Bằng chứng log thực thi thật:** `data/g2/ckpa-96/ckpa96_drill_live.log`  
+> **Ngày thực thi live:** Vòng 1 `2026-11-30` (`b190c41`) | **Vòng 2 tái kiểm RC:** `2026-12-04 11:58:14 UTC+7` (`2026-12-04T04:58:14Z`, `v0.3.3-g2-rc @ 3753108`)  
+> **Bằng chứng log thực thi thật:** `data/g2/ckpa-96/ckpa96_drill_live.log` (Pre-RC) & `data/g2/ckpa-96/ckpa96_drill_v033_rc_live.log` (`v0.3.3-g2-rc`)  
 > **Ràng buộc Phạm vi & SoD:** `O1 = OFF` (`OPTION_O1_ENABLED = False`), `0% PII`, chỉ diễn tập trên dữ liệu Corpus G1 mở (`DOC-001..DOC-011`), không chạm `100 Sealed` / `80 Challenges`.
 
 ---
@@ -80,13 +80,35 @@ Tuân thủ nguyên tắc **No-Mock & trung thực kiểm định**, quá trình
 
 ---
 
-## 5. Kết luận & Xác nhận Nghiệm thu (`CKPA-96` — `G2-AC02`)
+## 5. Tái kiểm chứng Live HTTP trên Release Candidate `v0.3.3-g2-rc` (`3753108` — `2026-12-04`)
 
-- **Kết luận diễn tập:** `8/8` nhóm kiểm thử HTTP live trên Supplier `develop @ b190c41` đạt **`PASS_VERIFIED`** (RBAC `KNW 03`, Immediate Withdrawal & Change Impact `KNW 04`, Stale Blocker & Active View `60s`, Emergency Disable `OPS 05`, đủ 5 nhãn `KNW 07` với `auto_applied=False`, và ẩn danh chủ đề `k >= 5` + che PII).
-- **Điều kiện chuyển tiếp sang `CKPA-101`:** `[S2]`/`[S1]` xử lý 2 phát hiện tích hợp ở Mục 4 trước khi cắt tag `v0.3.0-g2-rc` để `[S4]` chạy `CKPA-106`.
+Sau khi đội Supplier hoàn tất đóng **Issue #48** (PR #50/#51) và **Issue #66** (PR #69 -> `v0.3.2-g2-rc`, PR #70 -> `v0.3.3-g2-rc` trên `Song-Nhat/CRM-Knowledge-and-Policy-Assistant`), `[P3]` đã thực thi tái kiểm chứng toàn trình qua HTTP live (`uvicorn` + SQLAlchemy ORM thật + Redis thật + `OpenAICompatibleGateway` + 2 tệp CSV G1 `Policy_Corpus_G1_Full.csv` & `Critical_Fields_G1_Full.csv`):
+
+- **Automated Test Suite (`v0.3.3-g2-rc @ 3753108`):** `mypy backend/src` (`0` lỗi trên `85` files), `pytest` backend **`466 passed, 1 skipped`**, `pytest` worker **`24 passed, 3 skipped`**, đối soát `verify-corpus-sync` **`14/14 MATCH`**.
+- **Nạp Corpus G1 thực tế (xác nhận đóng Issue #48):** `Policy_Corpus_G1_Full.csv` (`93` accepted, `3` quarantined) & `Critical_Fields_G1_Full.csv` (**`40/40` accepted, `0` `SourceConflict`**), khởi tạo đủ `9` `PolicyVersion`.
+- **Kết quả Live HTTP Drill (`data/g2/ckpa-96/ckpa96_drill_v033_rc_live.log` — `9/9 PASS_VERIFIED`):**
+
+| Mã ca | Kết quả thực tế trên `v0.3.3-g2-rc` (`3753108`) | Trạng thái |
+| :---: | :--- | :---: |
+| **`DRILL-CI-01`** | `POST /api/v1/answer` qua `OpenAICompatibleGateway`: `HTTP 200`, `status=answered_with_conditions`, `answer_id=ANS-2B78E9B63E`, **`citations=1` (`PAS-004` / `DOC-001:VER-001`)**, `o1=False` — xác nhận **Issue #66 đã vá triệt để** | **`PASS_VERIFIED`** |
+| **`DRILL-RBAC-01`** | `steward` bị chặn `HTTP 403` trên cả `/withdraw` và `/transition` (`SEC 01` / `KNW 03`) | **`PASS_VERIFIED`** |
+| **`DRILL-CI-02`** | `policy_owner` gọi `POST /api/v1/admin/policies/PV-001/withdraw`: `HTTP 200`, `status=withdrawn`, **`stale_answers_marked=1`**, `cache_purge_deadline_seconds=300`, `impact_id=IMP-0ED9E9E942284D75` | **`PASS_VERIFIED`** |
+| **`DRILL-CI-03`** | `GET /api/v1/admin/change-impacts?policy_version_id=PV-001`: `HTTP 200`, `reports=1`, `event=immediate_withdrawal`, `refresh_s=60` | **`PASS_VERIFIED`** |
+| **`DRILL-CI-04`** | `POST /api/v1/validation/verify`: chủ sở hữu nhận `is_valid=False`, `stale=True`, `refresh_s=60`; chéo user bị chặn `HTTP 403` | **`PASS_VERIFIED`** |
+| **`DRILL-CI-04B`** | Truy vấn lại sau khi thu hồi `PV-001`: `HTTP 200`, `status=hold`, `new_answer_id=ANS-7626A19572`, `leaked_withdrawn_ver=False` (không tái sử dụng cache cũ) | **`PASS_VERIFIED`** |
+| **`DRILL-CI-05`** | `OPS 05` Emergency Disable (`disable=200`) chặn `POST /api/v1/answer` sang `status=hold` (`OPS 05 Emergency Disable active; fail-closed HOLD enforced.`); khôi phục (`restore=200`) | **`PASS_VERIFIED`** |
+| **`DRILL-FB-01..05`** | Đủ `5/5` nhãn `KNW 07` (`missing_source`, `outdated_rule`, `wrong_scope`, `missing_exception`, `rejected`) trả `HTTP 201`, `auto_applied=False` | **`PASS_VERIFIED`** |
+| **`DRILL-FB-06`** | Hàng đợi `candidates=5` (`auto_applied=False`); `unanswered-topics` ẩn khi `k < 5` (`[]`), tổng hợp khi `k = 5` và tự che PII (`[redacted_email]`) | **`PASS_VERIFIED`** |
+
+---
+
+## 6. Kết luận & Xác nhận Nghiệm thu (`CKPA-96` — `G2-AC02`)
+
+- **Kết luận diễn tập:** **`9/9` nhóm kiểm thử HTTP live trên `v0.3.3-g2-rc` (`3753108`) đạt `PASS_VERIFIED`**. Cả 02 phát hiện tích hợp Pre-RC (Mục 4 — Issue #48) và lỗi chặn trích dẫn trên `v0.3.1-g2-rc` (Issue #66) đều đã được xác minh khắc phục hoàn toàn ở runtime.
+- **Trạng thái đối soát SoD:** `[P3]` hoàn tất toàn bộ phần diễn tập & bằng chứng kỹ thuật của `CKPA-96`; giữ cột xác nhận của `[P2]` và `[S2]` đúng nguyên tắc No-Mock cho đến khi 2 vai trò xác nhận phối hợp trên Jira `CKPA-96`.
 
 | Vai trò RFP | Trách nhiệm | Trạng thái xác nhận |
 | :--- | :--- | :---: |
-| **`[P3]` Knowledge & Data Steward** | Chủ trì diễn tập `SC-08`, thu log live & báo cáo phát hiện tích hợp | **`EXECUTED & VERIFIED (2026-11-30)`** |
+| **`[P3]` Knowledge & Data Steward** | Chủ trì diễn tập `SC-08` (Pre-RC `2026-11-30` & tái kiểm `v0.3.3-g2-rc` `2026-12-04`) | **`PASS_VERIFIED (2026-12-04)`** |
 | **`[P2]` Policy Owner** | Phối hợp xác nhận quy trình thu hồi & hàng đợi ứng viên `KNW 06` | `PENDING` |
-| **`[S2]` Integration Engineer** | Xác nhận & vá 2 phát hiện tích hợp trước `CKPA-101` (`v0.3.0-g2-rc`) | `PENDING` |
+| **`[S2]` Integration Engineer** | Đã vá Issue #48 & hoàn thiện WP 05 (`PR #50/#51/#65/#67`); chờ xác nhận chốt trên Jira `CKPA-96` | `PENDING` |
