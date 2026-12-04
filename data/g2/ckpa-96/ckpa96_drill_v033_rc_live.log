@@ -1,0 +1,16 @@
+=== [P3] CKPA-96 LIVE HTTP DRILL ON SUPPLIER v0.3.3-g2-rc (3753108) ===
+Executed At (UTC): 2026-12-04T04:58:14Z
+Target Base URL  : http://127.0.0.1:18096
+G1 Corpus Ingest : {"passages_accepted": 93, "passages_quarantined": 3, "critical_accepted": 40, "critical_quarantined": 0, "policy_versions_count": 9}
+--------------------------------------------------------------------------------------------
+[PASS_VERIFIED] DRILL-CI-01 | HTTP 200 status=answered_with_conditions answer_id=ANS-2B78E9B63E citations=1 doc_ver=DOC-001:VER-001 o1=False sha=9f35095875ad8c7d
+[PASS_VERIFIED] DRILL-RBAC-01 | steward /withdraw=403, /transition=403
+[PASS_VERIFIED] DRILL-CI-02 | HTTP 200 status=withdrawn stale_answers_marked=1 purge_s=300 impact_id=IMP-0ED9E9E942284D75 sha=ac179791b641dfeb
+[PASS_VERIFIED] DRILL-CI-03 | HTTP 200 reports=1 event=immediate_withdrawal refresh_s=60
+[PASS_VERIFIED] DRILL-CI-04 | owner HTTP 200 is_valid=False stale=True refresh_s=60 | cross-user HTTP 403
+[PASS_VERIFIED] DRILL-CI-04B | post-withdraw HTTP 200 status=hold new_answer_id=ANS-7626A19572 leaked_withdrawn_ver=False
+[PASS_VERIFIED] DRILL-CI-05 | disable=200 answer_status=hold hold_reason='OPS 05 Emergency Disable active; fail-closed HOLD enforced.' restore=200
+[PASS_VERIFIED] DRILL-FB-01..05 | 5/5 KNW 07 reasons submitted HTTP 201 with auto_applied=False
+[PASS_VERIFIED] DRILL-FB-06 | candidates=5 k<5=[] k=5=[{'topic': '[redacted_email]', 'count': 5}]
+--------------------------------------------------------------------------------------------
+SUMMARY: 9/9 checks PASSED | OVERALL VERDICT: PASS_VERIFIED
