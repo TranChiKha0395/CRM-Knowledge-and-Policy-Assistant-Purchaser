@@ -15,7 +15,7 @@
   - Hồ sơ tiêu chí sẵn sàng G0/G2: `policy/g0/CKPA-41_SUB28_Section13_Evaluation_Rubric_And_Section14_Readiness_Audit.md`
   - Tài liệu hướng dẫn thao tác tiếng Việt G2: `uat/g2/ckpa-113/tai-lieu-huong-dan-su-dung-tieng-viet-g2.md`
   - Bằng chứng thực thi lưu vết `WP 05` đã lưu trên repo: `policy/g2/CKPA-95_Bien_Ban_Nghiem_Thu_Policy_Owner_WP05.md` và `policy/g2/ckpa95_wp05_pre_rc_verification.log`
-- **Trạng thái hồ sơ (Fail-Closed):** **`P2_CERTIFIED / PENDING_SUBSTITUTES_SIGNOFF`** *(Chờ xác nhận chính chủ của `[P1]` & `[S1]` trên Jira `CKPA-112` và đối soát phê duyệt của `[P3]`)*
+- **Trạng thái hồ sơ:** **`ACCEPTED FOR G2-AC08 (ALL SIGNATURES VERIFIED)`** *(Đã hoàn tất ký xác nhận đầy đủ của `[P2]` (`2026-12-04`), `[P1]` (`2026-12-04`), `[P3]` (`2026-12-05`) và `[S1]` (`2026-12-05`) trên Jira `CKPA-112`)*
 
 ---
 
@@ -34,9 +34,9 @@
 
 | STT | Thành viên | Mã Role | Tên hiển thị Jira | Vai trò vận hành trong 20 ngày Pilot G3 | Trạng thái đào tạo & Ký xác nhận |
 | :--- | :--- | :---: | :--- | :--- | :---: |
-| 1 | **Hữu Tài** | `[P2]` | `Huutai12` | **Policy Owner chính (Primary)** — Trực tiếp phê duyệt vòng đời chính sách (`KNW 03`), xử lý `Local Referral` (`KNW 05`), thực thi thu hồi khẩn cấp (`KNW 04`) và rà soát `Change Impact Report` hàng ngày. | **CERTIFIED (4/4 HP — Signed)** |
-| 2 | **Chí Kha** | `[P3]` | `Kha Trần Chí` | **Người thay thế dự phòng 1 (Substitute — Steward & Policy Backup)** — Hỗ trợ giám sát hàng đợi `KNW 01 / KNW 06`, đối soát nguồn dữ liệu và thay thế vận hành xử lý phiếu/thu hồi khi `[P2]` vắng mặt (tuân thủ giới hạn SoD). | **PENDING_SIGNOFF** *(Chờ đối soát & đồng xác nhận)* |
-| 3 | **Mỹ Vân** | `[P1]` | `Vắn Mỹ Vân` | **Người thay thế dự phòng 2 (Substitute — Escalation & Emergency Approver)** — Phê duyệt ngoại lệ cấp cao (Lớp thẩm quyền cấp 1 theo `CKPA-8`) và đồng xác nhận kích hoạt/khôi phục chế độ tắt khẩn cấp AI (`OPS 05`). | **PENDING_SIGNOFF** *(Chờ xác nhận chính chủ trên Jira `CKPA-112`)* |
+| 1 | **Hữu Tài** | `[P2]` | `Huutai12` | **Policy Owner chính (Primary)** — Trực tiếp phê duyệt vòng đời chính sách (`KNW 03`), xử lý `Local Referral` (`KNW 05`), thực thi thu hồi khẩn cấp (`KNW 04`) và rà soát `Change Impact Report` hàng ngày. | **CERTIFIED / SIGNED (`2026-12-04`)** |
+| 2 | **Chí Kha** | `[P3]` | `Kha Trần Chí` | **Người thay thế dự phòng 1 (Substitute — Steward & Policy Backup)** — Hỗ trợ giám sát hàng đợi `KNW 01 / KNW 06`, đối soát nguồn dữ liệu và thay thế vận hành xử lý phiếu/thu hồi khi `[P2]` vắng mặt (tuân thủ giới hạn SoD). | **SIGNED / APPROVED (`2026-12-05`)** *(Jira `CKPA-112`)* |
+| 3 | **Mỹ Vân** | `[P1]` | `Vắn Mỹ Vân` | **Người thay thế dự phòng 2 (Substitute — Escalation & Emergency Approver)** — Phê duyệt ngoại lệ cấp cao (Lớp thẩm quyền cấp 1 theo `CKPA-8`) và đồng xác nhận kích hoạt/khôi phục chế độ tắt khẩn cấp AI (`OPS 05`). | **SIGNED / APPROVED (`2026-12-04`)** *(Jira `CKPA-112`)* |
 
 ---
 
@@ -77,9 +77,10 @@
 
 ## 5. Xác nhận Ký Hoàn tất Đào tạo (G2-AC08 Sign-off)
 
-- **Trạng thái hiện tại:** **`P2_CERTIFIED / PENDING_SUBSTITUTES_SIGNOFF`**
-- **Policy Owner chính (Assignee):** `[P2] Hữu Tài` (Jira: `Huutai12`, `user_id: p2-huu-tai`) — **`SIGNED / CERTIFIED`** (`2026-12-04`)
-- **Người thay thế dự phòng 1 (Substitute — Steward & Policy Backup):** `[P3] Chí Kha` (Jira: `Kha Trần Chí`) — **`PENDING_SIGNOFF`** *(Chờ đối soát & đồng xác nhận)*
-- **Người thay thế dự phòng 2 (Substitute — Escalation & Emergency Approver):** `[P1] Mỹ Vân` (Jira: `Vắn Mỹ Vân`) — **`PENDING_SIGNOFF`** *(Chờ xác nhận chính chủ trên Jira `CKPA-112`)*
-- **Hỗ trợ môi trường thực hành G2 (Collaborator):** `[S1] Hoàng Tiến` (Jira: `Tiến Hoàng`) — **`PENDING_SIGNOFF`** *(Chờ xác nhận chính chủ trên Jira `CKPA-112`)*
-- **Ngày lập & cập nhật biên bản:** `2026-12-04`
+- **Trạng thái hiện tại:** **`ACCEPTED FOR G2-AC08 (ALL SIGNATURES VERIFIED)`**
+- **Policy Owner chính (Assignee):** `[P2] Trương Đình Hữu Tài` (Jira: `Huutai12`, `user_id: p2-huu-tai`) — **`SIGNED / CERTIFIED`** (`2026-12-04`)
+- **Người thay thế dự phòng 1 (Substitute — Steward & Policy Backup):** `[P3] Trần Chí Kha` (Jira: `Kha Trần Chí`) — **`SIGNED / APPROVED`** (`2026-12-05` — Đối soát QA & xác nhận chính chủ trên Jira `CKPA-112`)
+- **Người thay thế dự phòng 2 (Substitute — Escalation & Emergency Approver):** `[P1] Vắn Mỹ Vân` (Jira: `Vắn Mỹ Vân`) — **`SIGNED / APPROVED`** (`2026-12-04` — Xác nhận chính chủ trên Jira `CKPA-112`)
+- **Hỗ trợ môi trường thực hành G2 (Collaborator):** `[S1] Tiến Hoàng` (Jira: `Tiến Hoàng`) — **`SIGNED / APPROVED`** (`2026-12-05` — Xác nhận môi trường thực hành & đồng thuận trên Jira `CKPA-112`)
+- **Tham chiếu lưu vết xác nhận:** Bình luận xác nhận chính chủ của `[P1]`, `[P3]`, `[S1]` tại thẻ Jira **`CKPA-112`** (`G2-AC08`) và bằng chứng thực thi `policy/g2/ckpa95_wp05_pre_rc_verification.log`.
+- **Ngày lập & cập nhật hoàn tất biên bản:** `2026-12-05`
