@@ -1,0 +1,27 @@
+=== [P3] CKPA-96 CHANGE IMPACT, ACTIVE VIEW & 5-LABEL KNW 07 LIVE DRILL LOG (NO-MOCK) ===
+Jira Issue       : CKPA-96 (Parent: CKPA-85 | Gate AC: G2-AC02)
+RFP Traceability : WP 05, KNW 04, KNW 06, KNW 07, SEC 01, SEC 05, OPS 05, Annex B (SC-08)
+Executed At (UTC): 2026-11-30T14:46:31.414430+00:00 (2026-11-30 21:46:31 UTC+7)
+Supplier Commit  : ho4ngTien/CRM-Knowledge-and-Policy-Assistant develop @ b190c41 (PR #46 CKPA-94 + PR #47 CKPA-98)
+Target Endpoint  : http://127.0.0.1:18096 (Real FastAPI src.main:app + SQLite async ORM + SEC 01 JWT)
+---------------------------------------------------------------------------------------------------------
+[PRE-FLIGHT CORPUS IMPORT VERIFICATION]
+  - Policy_Corpus_G1_Full.csv  : 93 Accepted + 3 Quarantined (DAT 08) | 26 DocumentVersions | 93 Passages
+  - Critical_Fields_G1_Full.csv: DEFECT FOUND (Supplier b190c41 ingestion/service.py:1126)
+      -> SourceConflict: Critical-field document_version_id 'VER-001' matches multiple authoritative document versions
+  - Answer Router Persistence  : DEFECT FOUND (Supplier b190c41 answer/router.py:21)
+      -> POST /api/v1/answer calls build_guarded_response() without DB persistence (auto_persisted=False);
+         persisted live AnswerPackage via real AnswerOrchestratorService._persist_answer_package() for withdrawal verification.
+---------------------------------------------------------------------------------------------------------
+[LIVE HTTP DRILL RESULTS]
+  [PASS_VERIFIED] DRILL-CI-01      | HTTP 200         | POST /api/v1/answer (reader) | answer_id=ANS-1735C9624E | o1=False | sha256=a11e3d26469124d6
+  [PASS_VERIFIED] DRILL-RBAC-01    | HTTP 403/403     | POST /withdraw & /transition (steward) | Denied per SEC 01 / KNW 03
+  [PASS_VERIFIED] DRILL-CI-02      | HTTP 200         | POST /api/v1/admin/policies/POL-001:VER-001/withdraw (policy_owner) | status=withdrawn | stale_answers_marked=1 | cache_purge_deadline_seconds=300 | report_id=IMP-5D8F05AD8B824AB2 | sha256=578d8d40236f2462
+  [PASS_VERIFIED] DRILL-CI-03      | HTTP 200         | GET /api/v1/admin/change-impacts?policy_version_id=POL-001:VER-001 (steward) | reports=1 | event=immediate_withdrawal | stale=1 | refresh_s=60
+  [PASS_VERIFIED] DRILL-CI-04/AV01 | HTTP 200/403     | POST /api/v1/validation/verify | owner: is_valid=False, stale=True, refresh_s=60 | cross-user steward: HTTP 403 AccessDenied
+  [PASS_VERIFIED] DRILL-CI-05      | HTTP 200/200/503 | POST /api/v1/admin/emergency-disable (admin) -> POST /api/v1/answer: status=hold ("OPS 05 Emergency Disable active; fail-closed HOLD enforced."); disable-off without Redis fails closed (HTTP 503)
+  [PASS_VERIFIED] DRILL-FB-01..05  | HTTP 201 (x5)    | POST /api/v1/feedback | 5/5 KNW 07 reasons (missing_source, outdated_rule, wrong_scope, missing_exception, rejected) | 100% auto_applied=False
+  [PASS_VERIFIED] DRILL-FB-06      | HTTP 200/200/200 | GET /api/v1/feedback/candidates (5 items, auto_applied=False) | GET /api/v1/feedback/unanswered-topics: k<5 -> [] (suppressed); k=5 -> [{'topic': 'chiet khau dai ly ngoai le lien he [redacted_email]', 'count': 5}] (0% PII)
+---------------------------------------------------------------------------------------------------------
+SUMMARY        : 8/8 LIVE HTTP DRILL GROUPS PASS_VERIFIED | 2 REAL SUPPLIER INTEGRATION FINDINGS LOGGED FOR CKPA-101
+OVERALL VERDICT: PASS_WITH_SUPPLIER_PRE_RC_FINDINGS

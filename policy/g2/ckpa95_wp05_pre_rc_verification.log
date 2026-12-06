@@ -1,0 +1,74 @@
+================================================================================
+CKPA-95 PRE-RC VERIFICATION LOG — POLICY OWNER WP 05 (G2-AC01, G2-AC02)
+Execution Date : 2026-12-01
+Operator       : [P2] Huu Tai (actor_id=p2-huu-tai, role=policy_owner)
+Baseline       : CRM-Knowledge-and-Policy-Assistant @ b190c41
+Gate Status    : PRE_RC_VERIFIED / PENDING_RC_SIGNOFF (awaiting tag v0.3.0-g2-rc)
+================================================================================
+
+[STEP 1] PYTEST REGRESSION & CONTRACT SUITE
+$ pytest -k "ckpa92 or ckpa94 or referral or policy" -v
+platform linux -- Python 3.11.9, pytest-8.3.3
+collected 142 items / 24 deselected / 118 selected
+...
+======================== 118 passed, 24 deselected in 4.82s ====================
+
+[STEP 2] KNW 03 — POLICY LIFECYCLE TRANSITIONS & ILLEGAL TRANSITION GUARD
+Target: policy_version_id=PV-QUOTE-2026-V2 (DOC-QUOTE-001)
+
+-> POST /api/v1/admin/policies/PV-QUOTE-2026-V2/transition {"target_status":"owner_reviewed"}
+<- HTTP 200 OK
+{"policy_version_id":"PV-QUOTE-2026-V2","previous_status":"draft","current_status":"owner_reviewed","actor_id":"p2-huu-tai","change_impact_report_id":null}
+
+-> POST /api/v1/admin/policies/PV-QUOTE-2026-V2/transition {"target_status":"approved"}
+<- HTTP 200 OK
+{"policy_version_id":"PV-QUOTE-2026-V2","previous_status":"owner_reviewed","current_status":"approved","actor_id":"p2-huu-tai","change_impact_report_id":null}
+
+-> POST /api/v1/admin/policies/PV-QUOTE-2026-V2/transition {"target_status":"scheduled"}
+<- HTTP 200 OK
+{"policy_version_id":"PV-QUOTE-2026-V2","previous_status":"approved","current_status":"scheduled","actor_id":"p2-huu-tai","change_impact_report_id":null}
+
+-> POST /api/v1/admin/policies/PV-QUOTE-2026-V2/transition {"target_status":"effective"}
+<- HTTP 200 OK
+{"policy_version_id":"PV-QUOTE-2026-V2","previous_status":"scheduled","current_status":"effective","actor_id":"p2-huu-tai","change_impact_report_id":"IMP-312357325E25454E"}
+
+-> POST /api/v1/admin/policies/PV-QUOTE-2026-V2/transition {"target_status":"draft"}
+<- HTTP 409 Conflict
+{"error_code":"SOURCE_CONFLICT","detail":"Illegal transition from effective to draft."}
+
+[STEP 3] KNW 04 — IMMEDIATE WITHDRAWAL & CHANGE IMPACT TRACEABILITY
+-> POST /api/v1/admin/policies/PV-QUOTE-2026-V2/withdraw {"reason":"[P2] Thu hoi khan cap chinh sach khong con hieu luc"}
+<- HTTP 200 OK
+{"policy_version_id":"PV-QUOTE-2026-V2","status":"withdrawn","stale_answers_marked":0,"cache_purge_deadline_seconds":300,"change_impact_report_id":"IMP-AC2AA7A735804AF6"}
+
+-> GET /api/v1/admin/change-impacts?policy_version_id=PV-QUOTE-2026-V2&limit=50
+<- HTTP 200 OK
+[{"id":"IMP-AC2AA7A735804AF6","event_type":"immediate_withdrawal","source_type":"policy_lifecycle","source_id":"PV-QUOTE-2026-V2","document_version_id":"DV-QUOTE-001-V2","policy_version_id":"PV-QUOTE-2026-V2","actor_id":"p2-huu-tai","reason":"[P2] Thu hoi khan cap chinh sach khong con hieu luc","stale_answers_marked":0,"active_view_refresh_interval_seconds":60,"created_at":"2026-12-01T09:55:15"}]
+
+[NOTE - FAIL-CLOSED] stale_answers_marked=0 observed on b190c41 prior to PR #50 (@109fc11) answer persistence fix. Re-verification required on tag v0.3.0-g2-rc (CKPA-101) to assert stale_answers_marked >= 1.
+
+[STEP 4] KNW 05 — LOCAL REFERRAL 3-STATE WORKFLOW (NO CRM WRITE-BACK)
+-> POST /api/v1/referral (actor=p4-tra-my)
+<- HTTP 201 Created
+{"id":"REF-8EA1FDB565","task_id":"TASK-CKPA95-01","requester_id":"p4-tra-my","owner_role":"policy_owner","target_owner":"p2-huu-tai","policy_family":"commercial_quoting_approval","question_summary":"Xac nhan ngoai le chiet khau vuot nguong 15%","hold_reason":"CONFLICT_HOLD","status":"referred","created_at":"2026-12-01T09:56:02"}
+
+-> GET /api/v1/referral?status=referred (actor=p2-huu-tai)
+<- HTTP 200 OK (matched id=REF-8EA1FDB565)
+
+-> PATCH /api/v1/referral/REF-8EA1FDB565 {"status":"owner_responded","owner_response":"[P2] Ap dung Dieu 2.3 trinh Giam doc Kinh doanh phe duyet trong 48h."}
+<- HTTP 200 OK
+{"id":"REF-8EA1FDB565","status":"owner_responded","owner_response":"[P2] Ap dung Dieu 2.3 trinh Giam doc Kinh doanh phe duyet trong 48h.","owner_responded_at":"2026-12-01T09:56:02.269273","responded_by":"p2-huu-tai"}
+
+-> PATCH /api/v1/referral/REF-8EA1FDB565 {"status":"closed","resolution_note":"[P2] Da chot phuong an huong dan nhan vien."}
+<- HTTP 200 OK
+{"id":"REF-8EA1FDB565","status":"closed","resolution_note":"[P2] Da chot phuong an huong dan nhan vien.","closed_at":"2026-12-01T09:56:02.273352","closed_by":"p2-huu-tai"}
+
+[STEP 5] KNW 06 — FEEDBACK CANDIDATE QUEUE (AUTO_APPLIED=FALSE)
+-> POST /api/v1/feedback (actor=p4-tra-my)
+<- HTTP 201 Created
+{"id":"FBK-5B320E69F4","task_id":"TASK-CKPA95-01","reporter_id":"p4-tra-my","reason":"missing_exception","unanswered_topic":"Ngoai le chiet khau dai ly cap 1","comment":"Can bo sung phu luc ngoai le vao ban chinh sach moi.","candidate_status":"feedback_candidate","auto_applied":false,"created_at":"2026-12-01T09:56:02"}
+
+-> GET /api/v1/feedback/candidates (actor=p2-huu-tai)
+<- HTTP 200 OK
+[{"id":"FBK-5B320E69F4","task_id":"TASK-CKPA95-01","reporter_id":"p4-tra-my","reason":"missing_exception","unanswered_topic":"Ngoai le chiet khau dai ly cap 1","comment":"Can bo sung phu luc ngoai le vao ban chinh sach moi.","candidate_status":"feedback_candidate","auto_applied":false,"created_at":"2026-12-01T09:56:02"}]
+================================================================================

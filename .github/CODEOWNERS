@@ -1,0 +1,10 @@
+# SongNhat SCRM (CKPA) Purchaser Repository — Role-Based Code Ownership (RFP Muc 11 / SoD)
+# Automatically requests review from the responsible Purchaser role owner + [P3] Data Steward.
+
+/governance/   @vanvm26 @TranChiKha0395
+/policy/       @Huutai12-cpu @TranChiKha0395
+/data/         @TranChiKha0395
+/scripts/      @TranChiKha0395
+/.github/      @TranChiKha0395
+/uat/          @MYMY-278 @TranChiKha0395
+/security/     @anhkhoa-cloud @TranChiKha0395

@@ -14,6 +14,7 @@ Enforces SCRM Onboarding Guide & SoD PR rules automatically on GitHub Actions:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -96,10 +97,7 @@ def validate_pr_metadata(base_ref: str, head_ref: str, title: str, body: str) ->
     return errors
 
 
-def _write_summary(base_ref: str, head_ref: str, errors: list[str]) -> None:
-    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if not summary_path:
-        return
+def build_summary_md(base_ref: str, head_ref: str, errors: list[str]) -> str:
     lines = ["## PR Governance & SoD Checklist Gate\n"]
     lines.append(f"- **Route:** `{head_ref}` -> `{base_ref}`")
     if not errors:
@@ -108,11 +106,22 @@ def _write_summary(base_ref: str, head_ref: str, errors: list[str]) -> None:
         lines.append(f"- **Verdict:** **FAIL ({len(errors)} lỗi quản trị PR)**\n")
         for err in errors:
             lines.append(f"- {err}")
+    return "\n".join(lines) + "\n"
+
+
+def _write_summary(base_ref: str, head_ref: str, errors: list[str]) -> None:
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary_path:
+        return
     with open(summary_path, "a", encoding="utf-8") as fp:
-        fp.write("\n".join(lines) + "\n")
+        fp.write(build_summary_md(base_ref, head_ref, errors))
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="PR Governance & SoD Checklist Gatekeeper")
+    parser.add_argument("--report-md", help="Optional path to write Markdown summary report")
+    args = parser.parse_args(argv)
+
     event_path = os.environ.get("GITHUB_EVENT_PATH")
     if not event_path or not os.path.exists(event_path):
         print("No GITHUB_EVENT_PATH detected; skipping PR metadata check outside pull_request event.")
@@ -133,6 +142,9 @@ def main() -> int:
 
     errors = validate_pr_metadata(base_ref, head_ref, title, body)
     _write_summary(base_ref, head_ref, errors)
+    if args.report_md:
+        with open(args.report_md, "w", encoding="utf-8") as fp:
+            fp.write(build_summary_md(base_ref, head_ref, errors))
 
     print(f"Checking PR metadata: {head_ref} -> {base_ref}")
     if errors:
