@@ -1,7 +1,12 @@
 {
-    "policy_version_id": "PV-001",
-    "status": "withdrawn",
-    "stale_answers_marked": 1,
-    "cache_purge_deadline_seconds": 300,
-    "change_impact_report_id": "IMP-949A6B8C6F554098"
+  "policy_version_id": "PV-001",
+  "status": "withdrawn",
+  "stale_answers_marked": 1,
+  "cache_purge_deadline_seconds": 300,
+  "change_impact_report_id": "IMP-38D2563FF08241D6",
+  "cache_purge_source": "celery_worker",
+  "cache_purge_duration_seconds": 0.070917,
+  "cache_purge_completed_at": "2026-12-08T17:29:19.023827+07:00",
+  "end_to_end_duration_seconds": 0.178226,
+  "worker_duration_seconds": 0.070917
 }
