@@ -114,16 +114,27 @@ def validate_records(records: list[dict[str, Any]]) -> list[str]:
         cc_list = rec["critical_control_errors"]
         if not isinstance(cc_list, list) or any(c not in VALID_CC_CODES for c in cc_list):
             errors.append(f"Row {idx} ({cid}): invalid critical_control_errors '{cc_list}'")
-        if not isinstance(rec["fabricated_citation_count"], int) or rec["fabricated_citation_count"] < 0:
+
+        def _is_nonneg_int(val: Any) -> bool:
+            return isinstance(val, int) and not isinstance(val, bool) and val >= 0
+
+        if not _is_nonneg_int(rec["fabricated_citation_count"]):
             errors.append(f"Row {idx} ({cid}): fabricated_citation_count must be non-negative int")
-        if not isinstance(rec["total_claims"], int) or rec["total_claims"] < 0:
+        if not _is_nonneg_int(rec["total_claims"]):
             errors.append(f"Row {idx} ({cid}): total_claims must be non-negative int")
-        if (
-            not isinstance(rec["grounded_claims"], int)
-            or rec["grounded_claims"] < 0
+        elif (
+            not _is_nonneg_int(rec["grounded_claims"])
             or rec["grounded_claims"] > rec["total_claims"]
         ):
             errors.append(f"Row {idx} ({cid}): grounded_claims out of bounds [0, total_claims]")
+
+        comp = rec["completeness_score"]
+        if comp is not None and (
+            isinstance(comp, bool)
+            or not isinstance(comp, (int, float))
+            or float(comp) not in {0.0, 0.5, 1.0}
+        ):
+            errors.append(f"Row {idx} ({cid}): completeness_score must be None or one of {{0.0, 0.5, 1.0}}")
     return errors
 
 

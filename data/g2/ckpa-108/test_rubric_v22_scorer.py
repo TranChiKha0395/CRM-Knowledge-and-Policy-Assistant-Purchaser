@@ -101,6 +101,15 @@ class TestRubricV22Scorer(unittest.TestCase):
         self.assertEqual(chal["total_cases"], 1)
         self.assertEqual(chal["verdict"], "PASS")
 
+    def test_rejects_bool_as_int_and_invalid_completeness_score(self) -> None:
+        bad_bool = _make_record(case_id="SEALED-020", fabricated_citation_count=True)
+        errs_bool = validate_records([bad_bool])
+        self.assertTrue(any("fabricated_citation_count" in e for e in errs_bool))
+
+        bad_comp = _make_record(case_id="SEALED-021", completeness_score=1.5)
+        errs_comp = validate_records([bad_comp])
+        self.assertTrue(any("completeness_score" in e for e in errs_comp))
+
 
 if __name__ == "__main__":
     unittest.main()
