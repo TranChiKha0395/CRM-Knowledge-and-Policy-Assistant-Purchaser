@@ -1,4 +1,4 @@
-# [G2][Rubric & Protocol] CKPA-107 — Bộ Tiêu chí (Rubric) Chấm điểm Độc lập, Schema Evidence & Quy tắc Aggregate (`G2-AC04`, `G2-AC05`)
+﻿# [G2][Rubric & Protocol] CKPA-107 — Bộ Tiêu chí (Rubric) Chấm điểm Độc lập, Schema Evidence & Quy tắc Aggregate (`G2-AC04`, `G2-AC05`)
 
 - **Mã công việc (Jira):** `CKPA-107` *(đồng bộ thẩm định chéo với `CKPA-106` & `CKPA-108` — Policy Reviewer #2)*
 - **Lịch sử GitHub:**
@@ -28,9 +28,9 @@
    - Toàn bộ quá trình chạy đánh giá và chấm điểm diễn ra trong vùng cô lập (*sealed region*). Tuyệt đối không gửi dữ liệu thô (`raw sealed data`) ra bất kỳ dịch vụ/mô hình bên ngoài nào ngoài tuyến đã được `[P5]` thẩm định; không sao chép, trích xuất hay đính kèm nội dung đề bài gốc/dữ liệu thô của `sealed_100` và `80 Constructed Challenges` lên GitHub hoặc Jira.
 3. **Phân tách quyền truy cập & Vai trò Runner (`Least Privilege` & `SoD` — đồng bộ `CKPA-100` & phân công `[P1]`):**
    - **Vận hành & Bàn giao Runner kỹ thuật:**
-     - **`[S2]`:** Bàn giao runner kỹ thuật.
+     - **`[S2]`:** Bàn giao runner kỹ thuật *(áp dụng `ZERO` truy cập / `DENY` đối với vùng Sealed và dữ liệu thô theo nguyên tắc Chinese Wall `CKPA-48`)*.
      - **`[S4]` Phạm Quý Hải (`quyhai-icloud`, *Quality Lead*):** Trực tiếp vận hành runner trong vùng Sealed và quản trị `sealed-eval-repo` (quyền `write/Owner`), xuất gói `sanitized case-level evidence` theo đúng schema Mục 3.1. Không tài khoản Supplier nào được tham gia chấm điểm hay chỉnh sửa nhãn.
-     - **`[S1]`, `[S3]`, `[S5]`:** Áp dụng `ZERO` truy cập (`DENY`) đối với vùng Sealed và dữ liệu thô.
+     - **`[S1]`, `[S2]`, `[S3]`, `[S5]`:** Áp dụng `ZERO` truy cập (`DENY`) đối với vùng Sealed và dữ liệu thô.
    - **Điều phối UAT & Hội đồng Chấm điểm Độc lập (Purchaser):**
      - **`[P4]` Ngô Thị Trà My:** Điều phối UAT và **chỉ tiếp nhận output đã khử nhạy cảm (`sanitized output`)** sau khi `[P1]`/`[P5]` chốt phân quyền hiệu lực; không trực tiếp vận hành runner vùng Sealed.
      - **`[P2]` (`Huutai12-cpu`) & `[P3]` (`TranChiKha0395`):** Policy Reviewer #1 & #2, trực tiếp chấm điểm độc lập trên gói `sanitized case-level evidence` (quyền `read` vùng Sealed theo kiểm toán ACL `CKPA-100`).
