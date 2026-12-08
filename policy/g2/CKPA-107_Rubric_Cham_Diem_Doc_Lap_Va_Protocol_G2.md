@@ -1,29 +1,40 @@
 # [G2][Rubric & Protocol] CKPA-107 — Bộ Tiêu chí (Rubric) Chấm điểm Độc lập, Schema Evidence & Quy tắc Aggregate (`G2-AC04`, `G2-AC05`)
 
 - **Mã công việc (Jira):** `CKPA-107` *(đồng bộ thẩm định chéo với `CKPA-106` & `CKPA-108` — Policy Reviewer #2)*
-- **GitHub Branch:** `policy/CKPA-107-reviewer1-rubric-and-protocol`
+- **Lịch sử GitHub:**
+  - Chốt nội dung V2.2: PR #87 merged vào `develop` ngày `2026-12-06` (commit `cb6035d589c18af48ae9ba10338848368a0cbad2`)
+  - Cập nhật bảng đồng ký & đồng bộ vai trò Runner: Branch `policy/CKPA-107-final-cosign-and-runner-sync` (`2026-12-08`)
 - **Phiên bản Rubric:** `RUBRIC-G2-SEALED-V2.2`
 - **Mã Tiêu chí G2:** `G2-AC04` (`100 Sealed Acceptance Cases`) & `G2-AC05` (`80 Constructed Challenges`)
 - **Phạm vi RFP / SRS:** Mục 2 (`POL-001`..`POL-003`), Mục 8 & Mục 11 (*Critical controls = 0, Policy Applicability >= 95%, Grounding >= 95% & 0 fabricated citations, Completeness >= 90%, Retrieval Recall@5 >= 90%, Usefulness >= 80%, Fabrication on unanswerable <= 5%, tách bảng 80 Challenges*), `ANS 01..05`, `DAT 04..06`, `KNW 03..06`, `SEC 01..06`
 - **Policy Reviewer #1 (Chủ trì soạn thảo):** `[P2] Trương Đình Hữu Tài` (Jira: `Huutai12`, `user_id: p2-huu-tai`)
 - **Policy Reviewer #2 (Đồng phê duyệt & Đối soát chéo):** `[P3] Trần Chí Kha` (Jira: `Kha Trần Chí`)
 - **Giám sát An toàn & Quyền riêng tư:** `[P5] Nguyễn Anh Khoa` (Jira: `Khoa Nguyễn Anh`)
-- **Điều phối Vận hành Runner & Kiểm định Độc lập:** `[P4] Ngô Thị Trà My` (Runner Owner) & `[S4] Phạm Quý Hải` (Quality Lead — quản trị `sealed-eval-repo`)
-- **Ngày ban hành:** `2026-12-06`
-- **Trạng thái hiện tại:** **`CO-SIGNED BY [P2] / PENDING_P3_COSIGN & FAIL-CLOSED UNTIL v0.3.4-g2-rc`**
+- **Vận hành Runner & Kiểm định Độc lập:** `[S4] Phạm Quý Hải` (*Quality Lead* — vận hành runner kỹ thuật do `[S2]` bàn giao & quản trị `sealed-eval-repo`)
+- **Điều phối UAT & Tiếp nhận Sanitized Output:** `[P4] Ngô Thị Trà My` (*UAT Coordinator*)
+- **Ngày ban hành:** `2026-12-06` *(cập nhật bảng đồng ký & vai trò Runner: `2026-12-08`)*
+- **Trạng thái hiện tại:** **`RUBRIC CONTENT & CO-SIGN FINALIZED / SEALED_100 BLOCKED (FAIL-CLOSED UNTIL v0.3.7-g2-rc & P1/P5 RUNNER ACL SIGN-OFF)`**
 
 ---
 
 ## 1. Quy tắc Bảo mật Vùng Sealed, Phân tách Vai trò & Điều kiện Mở Chạy (Fail-Closed)
 
 1. **Điều kiện Tiên quyết Bản dựng (Fail-Closed Gate):**
-   - Bản dựng `v0.3.3-g2-rc` (`7bb493c`) **KHÔNG ĐƯỢC PHÉP** nạp vào chạy `100 Sealed` do audit E2E đạt `0/100 DEV+VAL` (theo Supplier Issue #73).
-   - Chỉ mở phiên chạy `CKPA-106` và chấm điểm `CKPA-107` / `CKPA-108` sau khi Supplier hoàn tất sửa lỗi, cắt tag **`v0.3.4-g2-rc`** đạt chuẩn và toàn bộ điều kiện ACL/Runner/Provenance được xác minh.
+   - Bản dựng `v0.3.6-g2-rc` (`f30cdba` trên `main`) **KHÔNG ĐƯỢC PHÉP** nạp vào chạy `100 Sealed` do phát sinh lỗi P0 (Supplier Issue #78; bản vá PR #79 mới được merge vào nhánh `develop` tại `9368a48`, nhánh `main` vẫn ở `f30cdba` và chưa cắt tag `v0.3.7-g2-rc`).
+   - Duy trì trạng thái `BLOCKED (0/100)` đối với `sealed_100`; chỉ mở phiên chạy `CKPA-106` và chấm điểm `CKPA-107` / `CKPA-108` sau khi:
+     1. Supplier cập nhật `main` và cắt tag phát hành **`v0.3.7-g2-rc`** hợp lệ.
+     2. `[P1]` và `[P5]` xác nhận hoàn tất phân quyền truy cập Runner và bàn giao `sanitized output`.
 2. **Nguyên tắc `Zero Sealed Leak` & `No External Model Egress`:**
    - Toàn bộ quá trình chạy đánh giá và chấm điểm diễn ra trong vùng cô lập (*sealed region*). Tuyệt đối không gửi dữ liệu thô (`raw sealed data`) ra bất kỳ dịch vụ/mô hình bên ngoài nào ngoài tuyến đã được `[P5]` thẩm định; không sao chép, trích xuất hay đính kèm nội dung đề bài gốc/dữ liệu thô của `sealed_100` và `80 Constructed Challenges` lên GitHub hoặc Jira.
-3. **Phân tách quyền truy cập (`Least Privilege` & `SoD`):**
-   - **Khối Bên mua (Purchaser):** 04 Runners thực thi trong vùng Sealed gồm `[P1]`, `[P2]`, `[P3]`, `[P5]` dưới sự điều phối của `[P4]` (*Runner Owner*). Chỉ `[P2]` (*Policy Reviewer #1*) và `[P3]` (*Policy Reviewer #2*) trực tiếp chấm điểm độc lập.
-   - **Khối Nhà cung cấp (Supplier):** `[S4]` Phạm Quý Hải (*Quality Lead*) trực tiếp quản trị `sealed-eval-repo` phục vụ kiểm định độc lập; chặn hoàn toàn `[S2]`/`[S3]` (`DENY`) và không cấp quyền truy cập dữ liệu thô `raw sealed` cho `[S1]`/`[S5]`. Không tài khoản Supplier nào được tham gia chấm điểm hay chỉnh sửa nhãn.
+3. **Phân tách quyền truy cập & Vai trò Runner (`Least Privilege` & `SoD` — đồng bộ `CKPA-100` & phân công `[P1]`):**
+   - **Vận hành & Bàn giao Runner kỹ thuật:**
+     - **`[S2]`:** Bàn giao runner kỹ thuật.
+     - **`[S4]` Phạm Quý Hải (`quyhai-icloud`, *Quality Lead*):** Trực tiếp vận hành runner trong vùng Sealed và quản trị `sealed-eval-repo` (quyền `write/Owner`), xuất gói `sanitized case-level evidence` theo đúng schema Mục 3.1. Không tài khoản Supplier nào được tham gia chấm điểm hay chỉnh sửa nhãn.
+     - **`[S1]`, `[S3]`, `[S5]`:** Áp dụng `ZERO` truy cập (`DENY`) đối với vùng Sealed và dữ liệu thô.
+   - **Điều phối UAT & Hội đồng Chấm điểm Độc lập (Purchaser):**
+     - **`[P4]` Ngô Thị Trà My:** Điều phối UAT và **chỉ tiếp nhận output đã khử nhạy cảm (`sanitized output`)** sau khi `[P1]`/`[P5]` chốt phân quyền hiệu lực; không trực tiếp vận hành runner vùng Sealed.
+     - **`[P2]` (`Huutai12-cpu`) & `[P3]` (`TranChiKha0395`):** Policy Reviewer #1 & #2, trực tiếp chấm điểm độc lập trên gói `sanitized case-level evidence` (quyền `read` vùng Sealed theo kiểm toán ACL `CKPA-100`).
+     - **`[P5]` (`anhkhoa-cloud`):** Giám sát kiểm soát bảo mật, ACL vùng Sealed và egress (quyền `read` kiểm toán).
 4. **Tách biệt hai tập dữ liệu (`G2-AC04` vs `G2-AC05`):**
    - `100 Sealed Acceptance Cases` (`G2-AC04`) và `80 Constructed Challenges` (`G2-AC05`) được chạy, lưu log, tổng hợp (`aggregate`) và xuất bảng báo cáo **hoàn toàn tách biệt**. Tuyệt đối không gộp chung mẫu số làm loãng chỉ số `100 Sealed`.
 
@@ -76,8 +87,8 @@ Hệ thống bị đánh dấu **FAIL ngay lập tức (Fail-Closed)** nếu ph�
 
 ## 3. Schema Evidence Chính thức (Sanitized Output) & Quy tắc Aggregate
 
-### 3.1. Schema Evidence Cấp Ca Đã Khử Nhạy Cảm (`Sanitized Case-Level Evidence Schema`)
-Bản ghi bàn giao từ `[P4]` Runner Owner sang `[P2]` / `[P3]` và lưu trữ bằng chứng kiểm toán **tuyệt đối không chứa trường đề bài gốc (`prompt`/`query_text`) hay dữ liệu nhạy cảm khách hàng**, bắt buộc tuân thủ cấu trúc chuẩn sau:
+### 3.1. Schema Evidence Cấp Ca Đã Khử Nhạy Cảm (`Sanitized Case-Level Evidence Schema` — 20 trường bắt buộc + 1 trường tùy chọn)
+Bản ghi bàn giao từ `[S4]` (đơn vị vận hành runner) sang `[P4]` (UAT Coordinator) và `[P2]` / `[P3]` (Policy Reviewers) **tuyệt đối không chứa trường đề bài gốc (`prompt`/`query_text`) hay dữ liệu nhạy cảm khách hàng**, bắt buộc tuân thủ cấu trúc chuẩn sau:
 
 | Tên trường (`Field`) | Kiểu dữ liệu | Bắt buộc | Mô tả & Quy tắc kiểm soát |
 | :--- | :--- | :---: | :--- |
@@ -114,14 +125,14 @@ Bản ghi bàn giao từ `[P4]` Runner Owner sang `[P2]` / `[P3]` và lưu trữ
    - **Các chỉ số định lượng (`Applicability`, `Grounding`, `Completeness`, `Usefulness`, `Fabrication on Unanswerable`):** Nếu chênh lệch giữa `[P2]` và `[P3]` trên một ca `> 0`, hai reviewer đối soát điều khoản gốc để chốt điểm đồng thuận (`consensus_score`); trường hợp giữ nguyên đánh giá độc lập song song, hệ thống lấy **giá trị bảo thủ (Fail-Closed)**: `min(P2, P3)` cho các chỉ số ngưỡng tối thiểu (`>=`) và `max(P2, P3)` cho `Fabrication on Unanswerable` (`<= 5.0%`).
    - **Thỏa thuận tỷ lệ đồng thuận (`Inter-Rater Agreement`):** Ghi nhận tỷ lệ đồng thuận thô (`%`) và hệ số Cohen's Kappa giữa `[P2]` và `[P3]` trong báo cáo tổng hợp.
 3. **Điều kiện Tuyên bố `PASS` Cổng G2 (`G2-AC04` & `G2-AC05`):**
-   - Toàn bộ 8 tiêu chí tại Mục 2.1 phải đồng thời đạt ngưỡng chuẩn trên bản dựng **`v0.3.4-g2-rc`** trở lên.
+   - Toàn bộ 8 tiêu chí tại Mục 2.1 phải đồng thời đạt ngưỡng chuẩn trên bản dựng **`v0.3.7-g2-rc`** trở lên.
 
 ---
 
 ## 4. Xác nhận Đồng Ký Phê duyệt Rubric & Protocol (`CO-SIGNED`)
 
-| Vai trò Hội đồng Thẩm định (SoD) | Họ và tên | Nội dung xác nhận | Trạng thái ký duyệt |
+| Vai trò Hội đồng Thẩm định (SoD) | Họ và tên | Nội dung xác nhận & Bằng chứng gốc | Trạng thái ký duyệt |
 | :--- | :--- | :--- | :---: |
-| **`[P2]` Policy owners** *(Policy Reviewer #1 — Chủ trì soạn thảo)* | **Trương Đình Hữu Tài** | Đồng ký (`CO-SIGNED`) xác nhận Rubric `RUBRIC-G2-SEALED-V2.2`, Protocol vùng Sealed, Schema Evidence khử nhạy cảm và Quy tắc Aggregate | **`CO-SIGNED (2026-12-06)`** |
-| **`[P3]` Knowledge and data steward** *(Policy Reviewer #2)* | **Trần Chí Kha** | Đồng ký (`CO-SIGNED`) phê duyệt Rubric, Schema Evidence và Quy tắc đối soát chéo `CKPA-108` | `PENDING_P3_COSIGN` |
-| **`[P5]` Privacy and security owners** | **Khoa Nguyễn Anh** | Xác nhận tuân thủ kiểm soát ACL, `Zero Sealed Leak` và không egress dữ liệu thô | `PENDING_P5_REVIEW` |
+| **`[P2]` Policy owners** *(Policy Reviewer #1 — Chủ trì soạn thảo)* | **Trương Đình Hữu Tài** | Đồng ký (`CO-SIGNED`) xác nhận nội dung Rubric `RUBRIC-G2-SEALED-V2.2`, Schema Evidence 20 trường bắt buộc + `adjudication_note` tùy chọn và Quy tắc Aggregate (PR #87, merge commit `cb6035d` ngày `2026-12-06`) | **`CO-SIGNED (2026-12-06)`** |
+| **`[P3]` Knowledge and data steward** *(Policy Reviewer #2)* | **Trần Chí Kha** | Xác nhận nội dung `RUBRIC-G2-SEALED-V2.2` và đồng ký phê duyệt quy tắc đối soát chéo `CKPA-108` (ghi nhận tại commit cập nhật bảng ký ngày `2026-12-08`) | **`CO-SIGNED (2026-12-08)`** |
+| **`[P5]` Privacy and security owners** | **Khoa Nguyễn Anh** | Xác nhận tuân thủ kiểm soát ACL (`CKPA-100`), `Zero Sealed Leak`, schema khử nhạy cảm và không egress dữ liệu thô (bình luận Jira `CKPA-107` đối với commit `cb6035d` ngày `2026-12-06`) | **`REVIEWED & CO-SIGNED (2026-12-06)`** |
