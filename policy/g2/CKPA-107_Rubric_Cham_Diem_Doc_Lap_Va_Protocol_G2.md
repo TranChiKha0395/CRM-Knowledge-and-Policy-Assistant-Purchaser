@@ -1,4 +1,4 @@
-﻿# [G2][Rubric & Protocol] CKPA-107 — Bộ Tiêu chí (Rubric) Chấm điểm Độc lập, Schema Evidence & Quy tắc Aggregate (`G2-AC04`, `G2-AC05`)
+# [G2][Rubric & Protocol] CKPA-107 — Bộ Tiêu chí (Rubric) Chấm điểm Độc lập, Schema Evidence & Quy tắc Aggregate (`G2-AC04`, `G2-AC05`)
 
 - **Mã công việc (Jira):** `CKPA-107` *(đồng bộ thẩm định chéo với `CKPA-106` & `CKPA-108` — Policy Reviewer #2)*
 - **Lịch sử GitHub:**
