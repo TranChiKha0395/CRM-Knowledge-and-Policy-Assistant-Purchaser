@@ -8,7 +8,7 @@
 - **Tiêu đề công việc:** `[G2][VN01] Đánh giá UX Workspace trên 40 ca Val`
 - **Mã Tiêu chí Gate G2:** `G2-AC01` (Workspace UI & Vietnamese Language Quality)
 - **Căn cứ RFP:** WP 04, ANS 01, ANS 03, ANS 07, KNW 01, KNW 05, VN 01, Mục 8 (`40 Val`, `0%` Sealed, Usefulness >= 80%), Mục 9, Mục 11 (`[P4]` Staff users)
-- **Nhánh Git (Purchaser Repo):** `uat/CKPA-93-verify-vn-ux-40-val-cases` (Base: `develop`)
+- **Nhánh Git (Purchaser Repo):** `uat/CKPA-93-live-40-val-ux-v037-rc` (Base: `develop`)
 - **Người chủ trì (Assignee):** `[P4] Ngô Thị Trà My` (Staff Users Representative / SongNhat Purchaser — tài khoản `p4-tra-my` / `tra.my@songnhat.vn`, quyền `reader`)
 - **Người phối hợp (Collaborators):** `[P2] Trương Đình Hữu Tài` (Policy Owner), `[P3] Trần Chí Kha` (Data Steward / Reviewer), `[S3] Phạm Lương Yến Nhi` (Retrieval & Application Engineer)
 - **Ngày thực thi live (UTC+7):** `2026-12-10` (`22:39 – 23:07 Asia/Ho_Chi_Minh`)
@@ -77,7 +77,7 @@ Toàn bộ **40 ca Validation (`TASK-061`..`TASK-100`, 0% Sealed)** đã đượ
 | **2. Tính tự nhiên & Rõ ràng tiếng Việt (`VN_Naturalness_Rating`)** | Điểm trung bình **`4.28 / 5.0`** toàn tập (`4.55 / 5.0` trên 33 ca đạt kỳ vọng). Hành văn tiếng Việt doanh nghiệp chuẩn mực, tách bạch câu hỏi gốc, lời giải thích tổng hợp, và trích dẫn nguyên văn. | **PASS** |
 | **3. Tuân thủ Từ điển CRM `VN 01`** | **0 lỗi** chính tả, 0 lỗi gõ telex, sử dụng đúng thuật ngữ SongNhat (`CRM`, `ĐKKD`, `MST`, `GTGT`, `SLA`, `VIP`, `CSKH`, `Ex-d/ATEX`, `Tuyến 1 / Tuyến 2`). | **PASS** |
 | **4. Nút cờ đỏ `KNW 01` & Bố cục 3 vùng `ANS 03`** | Giao diện `/chat` phân tách rõ 3 vùng: Vùng 1 (`Tóm tắt hướng dẫn`), Vùng 2 (`Thông số trọng yếu` — Critical Fields), Vùng 3 (`Trích dẫn nguyên văn liên kết` kèm nút `Xem chứng cứ` / `Mở toàn trang`). Nút `Báo lỗi nội dung` mở đủ 5 nhãn `KNW 01`, gửi thành công `FBK-38AEF85868` (`auto_applied: false`, toast `"Đã ghi nhận phản hồi và chuyển tới Quản lý tri thức."`). | **PASS** |
-| **5. Ranh giới Base Scope (`O1=OFF`) & Local Referral (`KNW 05`)** | 40/40 phản hồi có `o1_enabled: false`; UI hiển thị rõ `"Hồ sơ khách hàng (O1): Không đính kèm bản ghi CRM | Phạm vi chuẩn"`; endpoint `/api/v1/ingestion/o1/context/import` trả `HTTP 403`. Trang `/referrals` hiển thị đủ 3 trạng thái (`Chờ xử lý -> Chủ chính sách đã phản hồi -> Đã đóng`) và tạo thành công phiếu `REF-BF20CAC84F` (`TASK-9B11E462`). *(Ghi nhận 1 lỗi UX ở nút chuyển tuyến inline trên `/chat` — xem Mục 3).* | **PASS (kèm ghi nhận UX-BUG-01)** |
+| **5. Ranh giới Base Scope (`O1=OFF`) & Local Referral (`KNW 05`)** | 40/40 phản hồi có `o1_enabled: false`; UI hiển thị rõ `"Hồ sơ khách hàng (O1): Không đính kèm bản ghi CRM — Phạm vi chuẩn"`; endpoint `/api/v1/ingestion/o1/context/import` trả `HTTP 403`. Trang `/referrals` hiển thị đủ 3 trạng thái (`Chờ xử lý -> Chủ chính sách đã phản hồi -> Đã đóng`) và tạo thành công phiếu `REF-BF20CAC84F` (`TASK-9B11E462`). *(Ghi nhận 1 lỗi UX ở nút chuyển tuyến inline trên `/chat` — xem Mục 3).* | **PASS (kèm ghi nhận UX-BUG-01)** |
 
 ---
 
