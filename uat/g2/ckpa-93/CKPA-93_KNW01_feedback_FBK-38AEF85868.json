@@ -1,0 +1,14 @@
+[
+  {
+    "id": "FBK-38AEF85868",
+    "task_id": "TASK-CC7393D1",
+    "answer_package_id": "ANS-D36BC39544",
+    "reporter_id": "p4-tra-my",
+    "reason": "missing_exception",
+    "unanswered_topic": null,
+    "comment": "Kiểm thử UAT CKPA-93 nút gắn cờ KNW 01 (P4 Trà My)",
+    "candidate_status": "feedback_candidate",
+    "auto_applied": false,
+    "created_at": "2026-12-10T16:03:56.946725Z"
+  }
+]
