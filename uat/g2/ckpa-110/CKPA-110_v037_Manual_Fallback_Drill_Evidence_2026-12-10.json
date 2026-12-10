@@ -1,0 +1,351 @@
+{
+  "ticket": "CKPA-110",
+  "criteria": [
+    "G2-AC08",
+    "OPS 05",
+    "KNW 05"
+  ],
+  "release_tag": "v0.3.7-g2-rc",
+  "commit_sha": "f1e5119",
+  "target_url": "http://127.0.0.1:8000",
+  "execution_scope": "live_docker_compose_isolated_test",
+  "drill_started_at_vn": "2026-12-10T21:13:23.780497+07:00",
+  "sealed_cases_accessed": 0,
+  "s1_s2_s3_participated": false,
+  "steps": {
+    "step1_enable_emergency_disable": {
+      "actor": "s5-ngoc-duy",
+      "http_status": 200,
+      "emergency_disabled": true,
+      "measured_elapsed_seconds": 0.0072,
+      "server_elapsed_seconds": 0.00407,
+      "within_5s_sla": true,
+      "s5_temporary_logout_http": 200,
+      "completed_at_vn": "2026-12-10T21:13:24.101766+07:00"
+    },
+    "step2_rep_users_failclosed_and_manual_csv": {
+      "concurrent_sessions_active": 5,
+      "users_passed": 5,
+      "users_total": 5,
+      "details": [
+        {
+          "code": "U1",
+          "user_id": "p4-tra-my",
+          "role_label": "[P4] Staff users (Lead 5 Rep Users)",
+          "answer_http": 200,
+          "answer_status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "llm_calls_used": 0,
+          "citations_count": 0,
+          "answer_latency_ms": 27.73,
+          "passages_csv_http": 200,
+          "passages_csv": {
+            "row_count": 75,
+            "column_count": 21,
+            "statuses": [
+              "effective"
+            ]
+          },
+          "critical_fields_csv_http": 200,
+          "critical_fields_csv": {
+            "row_count": 26,
+            "column_count": 23,
+            "statuses": [
+              "effective"
+            ]
+          },
+          "csv_fetch_latency_ms": 127.03,
+          "passed": true
+        },
+        {
+          "code": "U2",
+          "user_id": "p1-my-van",
+          "role_label": "[P1] Purchaser sponsor",
+          "answer_http": 200,
+          "answer_status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "llm_calls_used": 0,
+          "citations_count": 0,
+          "answer_latency_ms": 13.46,
+          "passages_csv_http": 200,
+          "passages_csv": {
+            "row_count": 96,
+            "column_count": 21,
+            "statuses": [
+              "approved",
+              "draft",
+              "effective",
+              "owner_reviewed",
+              "scheduled",
+              "superseded",
+              "withdrawn"
+            ]
+          },
+          "critical_fields_csv_http": 200,
+          "critical_fields_csv": {
+            "row_count": 40,
+            "column_count": 23,
+            "statuses": [
+              "effective",
+              "scheduled",
+              "superseded",
+              "withdrawn"
+            ]
+          },
+          "csv_fetch_latency_ms": 96.49,
+          "passed": true
+        },
+        {
+          "code": "U3",
+          "user_id": "p2-huu-tai",
+          "role_label": "[P2] Policy owners",
+          "answer_http": 200,
+          "answer_status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "llm_calls_used": 0,
+          "citations_count": 0,
+          "answer_latency_ms": 13.81,
+          "passages_csv_http": 200,
+          "passages_csv": {
+            "row_count": 96,
+            "column_count": 21,
+            "statuses": [
+              "approved",
+              "draft",
+              "effective",
+              "owner_reviewed",
+              "scheduled",
+              "superseded",
+              "withdrawn"
+            ]
+          },
+          "critical_fields_csv_http": 200,
+          "critical_fields_csv": {
+            "row_count": 40,
+            "column_count": 23,
+            "statuses": [
+              "effective",
+              "scheduled",
+              "superseded",
+              "withdrawn"
+            ]
+          },
+          "csv_fetch_latency_ms": 43.11,
+          "passed": true
+        },
+        {
+          "code": "U4",
+          "user_id": "p3-chi-kha",
+          "role_label": "[P3] Knowledge steward",
+          "answer_http": 200,
+          "answer_status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "llm_calls_used": 0,
+          "citations_count": 0,
+          "answer_latency_ms": 14.8,
+          "passages_csv_http": 200,
+          "passages_csv": {
+            "row_count": 96,
+            "column_count": 21,
+            "statuses": [
+              "approved",
+              "draft",
+              "effective",
+              "owner_reviewed",
+              "scheduled",
+              "superseded",
+              "withdrawn"
+            ]
+          },
+          "critical_fields_csv_http": 200,
+          "critical_fields_csv": {
+            "row_count": 40,
+            "column_count": 23,
+            "statuses": [
+              "effective",
+              "scheduled",
+              "superseded",
+              "withdrawn"
+            ]
+          },
+          "csv_fetch_latency_ms": 43.98,
+          "passed": true
+        },
+        {
+          "code": "U5",
+          "user_id": "p5-anh-khoa",
+          "role_label": "[P5] Security owners",
+          "answer_http": 200,
+          "answer_status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "llm_calls_used": 0,
+          "citations_count": 0,
+          "answer_latency_ms": 13.94,
+          "passages_csv_http": 200,
+          "passages_csv": {
+            "row_count": 96,
+            "column_count": 21,
+            "statuses": [
+              "approved",
+              "draft",
+              "effective",
+              "owner_reviewed",
+              "scheduled",
+              "superseded",
+              "withdrawn"
+            ]
+          },
+          "critical_fields_csv_http": 200,
+          "critical_fields_csv": {
+            "row_count": 40,
+            "column_count": 23,
+            "statuses": [
+              "effective",
+              "scheduled",
+              "superseded",
+              "withdrawn"
+            ]
+          },
+          "csv_fetch_latency_ms": 46.28,
+          "passed": true
+        }
+      ]
+    },
+    "step3_local_referral_knw05": {
+      "referrals_created_passed": 5,
+      "referrals_total": 5,
+      "details": [
+        {
+          "code": "U1",
+          "user_id": "p4-tra-my",
+          "task_id": "CKPA110-DRILL-U1",
+          "referral_id": "REF-0B47E9E20E",
+          "http_status": 201,
+          "status": "referred",
+          "policy_family": "commercial_quoting_approval",
+          "target_owner": "p2-huu-tai",
+          "latency_ms": 9.58,
+          "passed": true
+        },
+        {
+          "code": "U2",
+          "user_id": "p1-my-van",
+          "task_id": "CKPA110-DRILL-U2",
+          "referral_id": "REF-4454497011",
+          "http_status": 201,
+          "status": "referred",
+          "policy_family": "commercial_quoting_approval",
+          "target_owner": "p2-huu-tai",
+          "latency_ms": 9.13,
+          "passed": true
+        },
+        {
+          "code": "U3",
+          "user_id": "p2-huu-tai",
+          "task_id": "CKPA110-DRILL-U3",
+          "referral_id": "REF-4CD4190E55",
+          "http_status": 201,
+          "status": "referred",
+          "policy_family": "customer_info_handling",
+          "target_owner": "p2-huu-tai",
+          "latency_ms": 8.13,
+          "passed": true
+        },
+        {
+          "code": "U4",
+          "user_id": "p3-chi-kha",
+          "task_id": "CKPA110-DRILL-U4",
+          "referral_id": "REF-73EB55B03B",
+          "http_status": 201,
+          "status": "referred",
+          "policy_family": "service_warranty_routing",
+          "target_owner": "p2-huu-tai",
+          "latency_ms": 7.28,
+          "passed": true
+        },
+        {
+          "code": "U5",
+          "user_id": "p5-anh-khoa",
+          "task_id": "CKPA110-DRILL-U5",
+          "referral_id": "REF-9D025881B8",
+          "http_status": 201,
+          "status": "referred",
+          "policy_family": "customer_info_handling",
+          "target_owner": "p2-huu-tai",
+          "latency_ms": 6.92,
+          "passed": true
+        }
+      ],
+      "knw05_3state_lifecycle_check": {
+        "sample_referral_id": "REF-0B47E9E20E",
+        "owner_actor": "p2-huu-tai",
+        "owner_responded_http": 200,
+        "owner_responded_status": "owner_responded",
+        "closed_http": 200,
+        "closed_status": "closed",
+        "passed": true
+      },
+      "rep_users_logout_http": {
+        "p4-tra-my": 200,
+        "p1-my-van": 200,
+        "p2-huu-tai": 200,
+        "p3-chi-kha": 200,
+        "p5-anh-khoa": 200
+      }
+    },
+    "step4_restore_and_cleanup": {
+      "actor": "s5-ngoc-duy",
+      "http_status": 200,
+      "emergency_disabled_after_restore": false,
+      "measured_restore_seconds": 0.0075,
+      "server_elapsed_seconds": 0.003894,
+      "within_5s_sla": true,
+      "post_restore_health_http": 200,
+      "audit_emergency_disable_events_count": 3,
+      "audit_emergency_disable_events": [
+        {
+          "id": 41,
+          "action": "ops05.emergency_disable",
+          "actor_id": "s5-ngoc-duy",
+          "outcome": "disabled",
+          "created_at": "2026-12-10T14:13:24.691015Z"
+        },
+        {
+          "id": 23,
+          "action": "ops05.emergency_disable",
+          "actor_id": "s5-ngoc-duy",
+          "outcome": "enabled",
+          "created_at": "2026-12-10T14:13:24.089310Z"
+        },
+        {
+          "id": 20,
+          "action": "ops05.emergency_disable",
+          "actor_id": "s5-ngoc-duy",
+          "outcome": "disabled",
+          "created_at": "2026-12-10T13:40:47.756835Z"
+        }
+      ],
+      "drill_referrals_cleanup": "DELETE 5",
+      "completed_at_vn": "2026-12-10T21:13:25.055190+07:00",
+      "s5_final_logout_http": 200
+    }
+  },
+  "precheck": {
+    "health_http": 200,
+    "iam_isolated_from_production": true,
+    "sec06_layers": {
+      "vpc": null,
+      "database": null,
+      "storage": null,
+      "api_keys": null
+    },
+    "sec04_locks": {
+      "llm_allow_training": false,
+      "llm_zero_data_retention": true,
+      "llm_telemetry_enabled": false
+    },
+    "initial_emergency_disabled": false
+  },
+  "drill_completed_at_vn": "2026-12-10T21:13:25.062969+07:00",
+  "overall_verdict": "PASS"
+}
