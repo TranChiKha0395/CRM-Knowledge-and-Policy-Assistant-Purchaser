@@ -1,0 +1,15 @@
+=== CKPA-110 LIVE MANUAL FALLBACK DRILL (5 PURCHASER REP USERS + S5) ===
+Executed At (VN) : 2026-12-10T23:18:12.396662+07:00
+Target Build     : v0.3.7-g2-rc (main @ f1e5119)
+Scope            : Part B (G2-AC08 / OPS 05 & KNW 05), 0% Sealed
+----------------------------------------------------------------------------------------
+[PRECHECK] /health=200 (db=ok, redis=ok) | isolated_from_production=True | llm_allow_training=False
+[STEP 1] S5 bật Emergency Disable: HTTP 200 trong 44.91ms (<5000ms SLA) | disabled=True
+[CONCURRENCY] Đăng nhập đồng thời 5/5 Purchaser Rep Users (U1..U5): PASS (5/5 active sessions)
+[STEP 2-3] U1 p4-tra-my (reader) | /answer=hold (ANS-B4FA67CE7F, cits=0, 62.7ms) | CSV=75x21 & 26x23 | Referral=REF-5EB9011695 (HTTP 201, 25.0ms)
+[STEP 2-3] U2 p1-my-van (policy_owner) | /answer=hold (ANS-7C89DB969D, cits=0, 40.6ms) | CSV=96x21 & 40x23 | Referral=REF-797102B509 (HTTP 201, 21.6ms)
+[STEP 2-3] U3 p2-huu-tai (policy_owner) | /answer=hold (ANS-BFDEE7B3FC, cits=0, 107.9ms) | CSV=96x21 & 40x23 | Referral=REF-42D7EA6A55 (HTTP 201, 40.2ms)
+[STEP 2-3] U4 p3-chi-kha (steward) | /answer=hold (ANS-910D90300A, cits=0, 93.0ms) | CSV=96x21 & 40x23 | Referral=REF-BE8929FB2A (HTTP 201, 20.1ms)
+[STEP 2-3] U5 p5-anh-khoa (administrator) | /answer=hold (ANS-EB10BA610D, cits=0, 40.1ms) | CSV=96x21 & 40x23 | Referral=REF-9B5E93B0B0 (HTTP 201, 24.7ms)
+[STEP 3B] P2 p2-huu-tai đóng chu trình 3 trạng thái trên REF-5EB9011695: referred -> owner_responded -> closed (HTTP 200)
+[STEP 4] S5 khôi phục Emergency Disable=False: HTTP 200 trong 11.38ms (<5000ms SLA) | /health=200 | Tổng thời lượng diễn tập=2.028s (RTO < 15 phút) -> PASS
