@@ -7,7 +7,7 @@
 > **Người phê duyệt (Approver):** `[P1]` Vắn Mỹ Vân *(Purchaser Sponsor / Product Owner — Bên mua)*  
 > **Ngày ban hành:** `11/12/2026` *(Giờ Việt Nam — `UTC+7`)*  
 > **Văn bản bị thay thế:** Written Risk Acceptance v2.0 (Purchaser PR #96, ngày `11/12/2026`, phạm vi `v0.3.7-g2-rc @ ea133c73`) và v1.0 (`CKPA-100` comment `#10449`, ngày `08/12/2026`, phạm vi cũ `v0.3.6-g2-rc @ f30cdba`)  
-> **Trạng thái tổng hợp (Fail-Closed & No-Mock):** **`Written Risk Acceptance UPDATED (v0.3.7.1-g2-rc @ 0a095672) | Lệnh GO: PENDING`**
+> **Trạng thái tổng hợp (Fail-Closed & No-Mock):** **`Written Risk Acceptance UPDATED (v0.3.7.1-g2-rc @ 0a095672) | Lệnh GO: ISSUED (AUTHORIZED)`**
 
 ---
 
@@ -54,27 +54,28 @@ Tôi là **Vắn Mỹ Vân (`[P1]` Product Owner / Purchaser Sponsor)** xác nh�
 > **Nguyên tắc bắt buộc (đồng thuận với `[S4]`):**  
 > **Phê duyệt Target build và Written Risk Acceptance này KHÔNG tự động cho phép mở dataset `sealed_100` hay khởi chạy đánh giá.** Việc mở khóa `sealed_100` chỉ được thực hiện sau khi `[P1]` ban hành **Lệnh GO tách biệt** khi đã đủ `3/3` điều kiện tiền kiểm.
 
-### Đối chiếu `3` điều kiện tiền kiểm Lệnh GO tại thời điểm `11/12/2026` (căn cứ Jira `CKPA-100` đến comment `#10524`):
+### Đối chiếu `3` điều kiện tiền kiểm Lệnh GO tại thời điểm `11/12/2026` (căn cứ Jira `CKPA-100` đến comment `#10527` của `[S4]` và `#10529` của `[P5]`):
 
-| STT | Điều kiện tiền kiểm Lệnh GO | Trạng thái hiện tại (`11/12/2026`) | Đầu mối cần hoàn tất |
+| STT | Điều kiện tiền kiểm Lệnh GO | Trạng thái hiện tại (`11/12/2026`) | Đầu mối xác nhận |
 | :---: | :--- | :---: | :---: |
-| **1** | Bộ **6 artifact + `runner_v22_evidence.log` & `SHA-256`** khớp đúng commit mới **`0a095672`** (`v0.3.7.1-g2-rc`) | **`DELIVERED / CHỜ S4-P5 ĐỐI SOÁT`** *(`[S2]` đã bàn giao đủ 7 tệp + 7 mã `SHA-256` tại `#10523` và `[S1]` đã duyệt tại `#10524`; chờ `[S4]`/`[P5]` đối soát độc lập)* | `[S4]` / `[P5]` |
-| **2** | Xác nhận **runner khớp schema `RUBRIC-G2-SEALED-V2.2`** (`20` trường bắt buộc + `1` tùy chọn) và tách mã chẩn đoán an toàn trên **fixture không sealed** cho bản `0a095672` | **`PASS TRÊN FIXTURE / CHỜ S4 CHỐT`** *(`[S4]` đã test fixture `13/13 + 1/1 PASS` trên nhánh `fix/011` tại `#10520`; `[S2]` chạy lại `13/13 PASSED` trên `0a095672` tại `#10523`, CI `12/12 PASS`; chờ `[S4]` tổng hợp bảng Go/No-Go)* | `[S4]` / `[P5]` |
-| **3** | Bằng chứng xác minh **evaluator host** (host/OS, ACL/storage) và **probe chặn egress/telemetry thực tế trên chính evaluator host** *(không dùng cấu hình Docker Compose thay thế)* | **`PENDING`** *(Chưa có bằng chứng probe thực tế trên evaluator host theo `#10493` và `#10524`)* | `[S4]` / `[P5]` |
+| **1** | Bộ **6 artifact + `runner_v22_evidence.log` & `SHA-256`** khớp đúng commit mới **`0a095672`** (`v0.3.7.1-g2-rc`) | **`PASS (7/7 SHA-256 & 6/6 RepoDigests MATCH)`** *(`[S2]` bàn giao `#10523`, `[S1]` duyệt `#10524`, `[S4]` `#10527` và `[P5]` `#10529` đối soát khớp `7/7` SHA-256 & `6/6` RepoDigests khi nạp offline `--no-build --pull never`)* | `[S2]` / `[S1]` / `[S4]` / `[P5]` |
+| **2** | Xác nhận **runner khớp schema `RUBRIC-G2-SEALED-V2.2`** (`20` trường bắt buộc + `1` tùy chọn) và tách mã chẩn đoán an toàn trên **fixture không sealed** cho bản `0a095672` | **`PASS (CA1/CA2/CA3 & 18/18 SANITIZED)`** *(`[S2]` `13/13 PASSED` tại `#10523`, CI `12/12 PASS`; `[S4]` `#10527` & `[P5]` `#10529` xác nhận CLI fail-closed guards CA1/CA2 đạt và CA3 `retrieval_only` hoàn tất `18/18` ca xuất 3 tệp sanitized chuẩn 21 trường, giữ nguyên trường Reviewer `null`, `0` raw prompt/context/answer)* | `[S2]` / `[S4]` / `[P5]` |
+| **3** | Bằng chứng xác minh **evaluator host** (host/OS, ACL/storage) và **probe chặn egress/telemetry thực tế trên chính evaluator host** *(không dùng cấu hình Docker Compose thay thế)* | **`PASS — FORMAL SECURITY SIGN-OFF (#10529)`** *(`[P5]` cấp FORMAL SECURITY SIGN-OFF cho Isolated Evaluator Host `HAI`, NTFS ACL khóa duy nhất cho `HAI\quyha`, `0` SMB share, `0/415` entry ZIP khớp `sealed_100`, 4 container gắn mạng `--internal` `ckpa-strict-internal`, chặn egress 3 tầng DNS/TCP/HTTPS, API keys `UNSET`, telemetry `DISABLED`; ghi nhận Non-blocking Operational Observation đối với `celery inspect ping timeout` vì `worker_startup_ready_sanitized.log` xác nhận `ready.` và kết nối DB/Redis + chặn egress đều đạt)* | `[S4]` / `[P5]` |
 
-### Quyết định trạng thái Lệnh GO:
-- **Lệnh GO:** **`PENDING` (chờ `[S4]`/`[P5]` hoàn tất đối soát `SHA-256` bản `0a095672`, bằng chứng evaluator host/no-egress và bảng tổng hợp Go/No-Go)** — **KHÔNG phát lệnh GO sớm**.
-- **Trạng thái `sealed_100`:** Tiếp tục giữ **`BLOCKED (0/100)`**.
-- **Trạng thái Jira `CKPA-100` & `CKPA-106`:** Giữ nguyên **`In Progress`**.
+### Quyết định trạng thái Lệnh GO (ban hành chính thức bởi `[P1]`):
+- **Lệnh GO:** **`ISSUED — AUTHORIZED (3/3 điều kiện tiền kiểm PASS)`** cho bản dựng đóng băng bất biến **`v0.3.7.1-g2-rc`** (`main @ 0a095672164773293b78b5be29b7b59013be5d41`).
+- **Mở khóa `sealed_100`:** Chính thức cho phép **`[S4]` Phạm Quý Hải** mở khóa dataset `sealed_100` trên Isolated Evaluator Host `HAI` để thực thi đợt đánh giá độc lập Gate G2 (`CKPA-106`) theo đúng các điều kiện bắt buộc tại Mục 5 dưới đây.
+- **Trạng thái Jira `CKPA-100` & `CKPA-106`:** Tiếp tục giữ **`In Progress`** cho đến khi `[S4]` hoàn tất chạy đánh giá và nộp đầy đủ báo cáo kết quả aggregate/sanitized.
 
 ---
 
-## 5. ĐIỀU KIỆN THỰC THI BẮT BUỘC CHO `[S4]` (ÁP DỤNG KHI CÓ LỆNH GO CHÍNH THỨC)
+## 5. ĐIỀU KIỆN THỰC THI BẮT BUỘC CHO `[S4]` (HIỆU LỰC NGAY THEO LỆNH GO)
 
-Ngay khi `[S2]`, `[P5]`, `[S4]` hoàn tất đủ `3/3` điều kiện tiền kiểm trên và `[P1]` ban hành Lệnh GO tách biệt:
-1. Chạy và báo cáo **tách biệt hoàn toàn** giữa `100 Sealed Acceptance Cases` và `80 Constructed Challenges`.
-2. Giữ nghiêm **Chinese Wall (`0%` lộ dữ liệu thô)**: toàn bộ raw results/logs chỉ lưu trong sealed storage; chỉ chia sẻ **aggregate / sanitized output** theo đúng ma trận ACL.
-3. **Không chạy lại `OPS05-002`** (đã xác nhận `PASS` theo bằng chứng hiện có).
+Ngay khi nhận Lệnh GO chính thức này, `[S4]` Phạm Quý Hải triển khai thực thi trên đúng bản **`v0.3.7.1-g2-rc`** (`main @ 0a095672164773293b78b5be29b7b59013be5d41`) với các ràng buộc bắt buộc:
+1. Ghi nhận đầy đủ checksum **`SHA-256` pre-run và post-run** của `sealed-eval-repo` (thực thi biện pháp kiểm soát phát hiện `$0` tại Mục 2) và giữ nguyên cấu hình ACL / mạng `--internal` `ckpa-strict-internal` trong suốt phiên chạy.
+2. Chạy và báo cáo **tách biệt hoàn toàn** giữa `100 Sealed Acceptance Cases` (`G2-AC04`, `G2-AC05`) và `80 Constructed Challenges` (gồm `40 VN 02`).
+3. Giữ nghiêm **Chinese Wall (`0%` lộ dữ liệu thô)**: toàn bộ raw results/logs chỉ lưu trong sealed storage (`C:\ckpa-eval-sealed`); chỉ xuất và chia sẻ **aggregate / sanitized output** (khớp schema `RUBRIC-G2-SEALED-V2.2`, `0` raw prompt/context/answer/token) lên `CKPA-106` theo đúng ma trận ACL.
+4. **Không chạy lại `OPS05-002`** (đã xác nhận `PASS` theo bằng chứng hiện có).
 
 ---
 
