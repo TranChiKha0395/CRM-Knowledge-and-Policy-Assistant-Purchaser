@@ -8,7 +8,7 @@
 - **Người phối hợp (Collaborators):** `[P3] Trần Chí Kha` (Jira: `Kha Trần Chí`), `[S2] Quốc Hưng`, `[S1] Hoàng Tiến` (Jira: `Tiến Hoàng`)
 - **Ngày thực hiện & nghiệm thu:** `2026-12-01` → `2026-12-10` | **Estimate:** `6h`
 - **Baseline hệ thống nghiệm thu:**
-  - Merged Main Baseline: Supplier `CRM-Knowledge-and-Policy-Assistant` @ `f1e5119` (PR #82, CI 13/13 PASS; re-tag `f1e5119` cho `v0.3.7-g2-rc` đồng bộ PR #85)
+  - Merged Main Baseline: Supplier `CRM-Knowledge-and-Policy-Assistant` @ `f1e5119` (PR #82, CI 13/13 PASS — bộ bằng chứng thực địa ngày 10/12 chạy hợp lệ trên `f1e5119`, tại thời điểm chạy mang nhãn `v0.3.7-g2-rc` và sau đó đã được Supplier re-tag thành `v0.3.6.1-g2-rc`; các bản đóng băng kế tiếp là `v0.3.7-g2-rc` @ `ea133c73` và `v0.3.7.1-g2-rc` @ `0a095672`)
   - Automated Verification Log: `715 passed, 2 warnings in 36.42s` (`ckpa95_wp05_rc_verification.log`)
   - UI Final Verification: Release Candidate **`v0.3.7-g2-rc`** (`2026-12-10` — Xác minh thực địa giao diện Policy Owner `/`, `/admin`, `/referrals`, thu hồi khẩn cấp `PV-001` với `stale_answers_marked: 1`, `change_impact_report_id: "IMP-D32E2E389F064A0F"`, xóa cache `0.014391s <= 300s` lúc `2026-12-10T16:37:01.122972+07:00`, xác thực `ANS-9AB2A5CE4E` trả về `stale: true` và đóng phiếu `REF-23743B2D2E` sang `Đã đóng`)
 - **Hồ sơ bằng chứng kiểm thử đính kèm (`policy/g2/`):**
@@ -91,4 +91,4 @@ Tất cả các điều kiện kỹ thuật và nghiệp vụ của gói công v
 
 - **Kết luận nghiệm thu:** **`ACCEPTED FOR G2`**
 - **Policy Owner chủ trì nghiệm thu (`WP 05`):** `[P2] Trương Đình Hữu Tài` (Jira: `Huutai12`, `user_id: p2-huu-tai`) — **`SIGNED OFF (2026-12-10)`**
-- **Policy Owner #2 / QA Audit đối soát:** `[P3] Trần Chí Kha` (Jira: `Kha Trần Chí`) — **`SIGNED OFF`** *(Đã `[P3]` review & phê duyệt `APPROVED` trên PR #85)*
+- **Policy Owner #2 / QA Audit đối soát:** `[P3] Trần Chí Kha` (Jira: `Kha Trần Chí`) — **`VERIFIED / SIGNED OFF — 2026-12-10, PR #85 @ 3793488`** *(Đã `[P3]` review & phê duyệt `APPROVED` trên PR #85)*
