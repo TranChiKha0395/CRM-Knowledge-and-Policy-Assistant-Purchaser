@@ -3,24 +3,25 @@
 - **Mã công việc (Jira):** `CKPA-117` (`RFP Mục 8` — Same Cleaned Corpus, `RFP Mục 9` — Gate G2, `DEL 02`, `DEL 03`)
 - **Lịch sử GitHub:**
   - Bản khởi tạo Readiness Pack (`2026-12-06`): PR #86 (`data/CKPA-117-steward-g2-dossier-readiness`, merge `acd7c7b` vào `develop` & `e2c9505` vào `main`)
-  - Bản cập nhật đồng bộ `v0.3.7-g2-rc` (`2026-12-09`): nhánh `data/CKPA-117-sync-v037-rc-readiness` (`base: develop` @ `88655ee`)
+  - Bản cập nhật precheck `3dd6052` (`2026-12-09`): PR #91 (`data/CKPA-117-sync-v037-rc-readiness`, merge `c4b8417` vào `develop`)
+  - Bản đồng bộ trạng thái Pre-Main & Re-tag `ea133c73` (`2026-12-11`): nhánh `data/CKPA-117-sync-g2-status-v037-ea133c73` (`base: develop` @ `0880e85`)
 - **Người thực hiện (Assignee):** `[P3]` Trần Chí Kha (Jira: `Kha Trần Chí` — Knowledge & Data Steward, Policy Reviewer #2)
 - **Đồng phối hợp (Collaborators):** `[S1]` Hoàng Tiến, `[S4]` Phạm Quý Hải, `[P1]` Vắn Mỹ Vân
 - **Phạm vi:** Base Scope thuần túy (`O1 = OFF`, `0%` PII khách hàng thật, Chinese Wall tách biệt `sealed-eval-repo` khỏi `S1`/`S2`/`S3`/`S5`)
-- **Ngày cập nhật gần nhất:** `2026-12-09`
-- **Trạng thái hồ sơ (No-Mock / Fail-Closed):** **`PARTIAL_READY / PENDING_MAIN_TAG_AND_SEALED_EVAL`** *(Đã xác minh `14/14 MATCH` SHA-256 `same cleaned corpus` và kiểm chứng kỹ thuật bản dựng `v0.3.7-g2-rc` @ `3dd6052`; giữ trạng thái chờ chốt đối với chuỗi kiểm định độc lập `CKPA-106`/`107`/`108`/`110`/`111`/`115`, `CKPA-93`, `CKPA-95` và `CKPA-113`)*
+- **Ngày cập nhật gần nhất:** `2026-12-11`
+- **Trạng thái hồ sơ (No-Mock / Fail-Closed):** **`PARTIAL_READY / PENDING_SEALED_EVAL_AND_FINAL_SIGNOFFS`** *(Đã xác minh `14/14 MATCH` SHA-256 `same cleaned corpus` trên đúng target build đóng băng mới `v0.3.7-g2-rc` @ `ea133c73` và đồng bộ toàn bộ tiến độ `19/30 Done` của Gate G2; tiếp tục giữ `In Progress` chờ Lệnh `GO` -> `CKPA-106`/`107`/`108`/`110A`/`111`/`115` và `15/20` chữ ký vận hành còn lại của `CKPA-113`)*
 
 ---
 
 ## 1. Xác nhận Đồng bộ Corpus Đã Làm Sạch (`RFP Mục 8` — `Same Cleaned Corpus`)
 
-- **Công cụ xác minh:** `g2_metrics_auditor.py verify-corpus-sync` & `scripts/ci_corpus_sync_check.py` (chạy đối soát trực tiếp ngày `2026-12-09`)
+- **Công cụ xác minh:** `g2_metrics_auditor.py verify-corpus-sync` & `scripts/ci_corpus_sync_check.py` (chạy đối soát trực tiếp ngày `2026-12-11` trên bản đóng băng mới nhất)
 - **Kho đối chiếu:**
-  - **Purchaser Baseline Repo:** `TranChiKha0395/CRM-Knowledge-and-Policy-Assistant-Purchaser` (`develop` @ `88655ee`)
-  - **Supplier Assistant Repo:** `Song-Nhat/CRM-Knowledge-and-Policy-Assistant` (`v0.3.7-g2-rc` @ `3dd6052`, `0` thay đổi trong `data/` so với `v0.3.6-g2-rc`)
+  - **Purchaser Baseline Repo:** `TranChiKha0395/CRM-Knowledge-and-Policy-Assistant-Purchaser` (`develop` @ `0880e85`)
+  - **Supplier Assistant Repo:** `Song-Nhat/CRM-Knowledge-and-Policy-Assistant` (**`v0.3.7-g2-rc`** trên `main` @ `ea133c73e796d31b566f33ac320c7f21388188c8`, PR #83/#84/#85, `25/25 CI PASS`; `git diff v0.3.6.1-g2-rc..v0.3.7-g2-rc -- data/` = `0` thay đổi)
 - **Kết quả tổng hợp:** **`14/14 MATCH` (`0` mismatches — `PASS`)** — xác nhận thư viện tìm kiếm cơ sở (Baseline) và Assistant sử dụng chính xác cùng một bộ dữ liệu chính sách đã làm sạch (`same cleaned corpus`) cho G2 và chuẩn bị đo Effort 20 ngày G3.
 
-| STT | Tệp dữ liệu chuẩn (`data/g1/...`) | SHA-256 (Purchaser = Supplier) | Trạng thái |
+| STT | Tệp dữ liệu chuẩn (`data/g1/...`) | SHA-256 (Purchaser = Supplier `ea133c73`) | Trạng thái |
 | :---: | :--- | :--- | :---: |
 | 1 | `data/g1/full/Policy_Corpus_G1_Full.csv` | `8a91c1d44aae7548bdb8b94e319afc0dbf7ad3bc72eb7fdca8de58661377fe16` | **MATCH** |
 | 2 | `data/g1/full/Critical_Fields_G1_Full.csv` | `8d991a48d1c6a040d9b49e02cf973edb84b5737504f65b187ed20e51a5700ebc` | **MATCH** |
@@ -39,48 +40,56 @@
 
 ---
 
-## 2. Kiểm chứng Kỹ thuật Tiền-Sealed của Steward trên `v0.3.7-g2-rc` (`3dd6052`)
+## 2. Bảng Ánh xạ Re-tag Supplier & Truy vết Kiểm chứng Kỹ thuật (`2026-12-09` → `2026-12-11`)
 
-Chi tiết log kiểm chứng lưu tại [`v037_rc_steward_precheck.log`](./v037_rc_steward_precheck.log) (chạy độc lập ngày `2026-12-09`, chỉ dùng dữ liệu công khai `DEV_60` / `VAL_40` / `synthetic_18`, `0%` dữ liệu Sealed):
+Do Supplier cập nhật chuỗi PR #83/#84/#85 lên `main` và thực hiện re-tag vào `2026-12-10T20:10Z` (`2026-12-11 03:10 UTC+7`), bảng sau chốt **nguồn sự thật duy nhất về ánh xạ Tag / Commit SHA** cho toàn bộ hồ sơ Gate G2 trong repo Bên Mua (tránh hiểu nhầm khi đối chiếu các log lịch sử ngày `09/12` và `10/12`):
 
-| Hạng mục kiểm chứng trên `v0.3.7-g2-rc` (`3dd6052`) | Kết quả thực đo (`2026-12-09`) | Kết luận |
-| :--- | :--- | :---: |
-| **Static Quality & Unit Tests (Backend + Worker)** | `ruff check`: `0` lỗi; `mypy src` (`96` files): `0` lỗi; Backend pytest: **`714 passed, 1 skipped`**; Worker pytest: **`35 passed, 3 skipped`**; GitHub CI (`48041853212`): `13/13 PASS` | **PASS** |
-| **Production Router `POST /api/v1/answer` Layers 1–3 (`100` DEV+VAL)** | **`100/100`** vượt qua L1/L2/L3 tới L4 (`0/100` `DAT 05 Hold` — xác nhận đóng triệt để Supplier Issue #78; `0` false-positive out-of-scope / injection) | **PASS** |
-| **Layer A Retrieval Recall@5 (`0` RBAC/lifecycle leaks)** | `real_dev` (`60` ca): **`98.33%`** (`MRR 0.8333`); `real_val` (`40` ca): **`100.0%`** (`MRR 0.8104`); `synthetic_18`: **`100.0%`** (`MRR 1.000`); `critical_control_errors = 0` | **PASS** |
-| **Live HTTP Invariants & New PR #81 Endpoints** | `/health` & `/ready` `200 OK` (`nosniff`, `DENY`, `X-Request-ID`); `O1` import bị chặn **`403`**; G1 Full CSV import (`93` passages accepted / `3` quarantined, `40` CFs accepted); `withdraw PV-001` đủ `10` trường (`0.024s <= 300s`, steward bị chặn `403`); `5/5` nhãn `KNW 07` + `/feedback/curation-export` (`auto_applied=False`, `k=5`); `/audit/cost-meter` trả `total_estimated_cost_vnd` | **PASS** |
-| **Quy trình phát hành Git (`CKPA-101` / `CKPA-100`)** | Tag `v0.3.7-g2-rc` mới là lightweight tag cắt trên **`develop`** (`target_commitish: "develop"`), **`origin/main` vẫn ở `f30cdba` (`v0.3.6-g2-rc`)** (lệch 23 commits) và PR #81 còn thiếu lượt chạy live PG16 + Redis 7 | **BLOCKER_PROCESS** |
+| Mốc Tag hiện hành (Supplier) | Full Commit SHA | Nhánh / PR | Vai trò trong Hồ sơ Nghiệm thu Gate G2 | Trạng thái |
+| :--- | :--- | :--- | :--- | :---: |
+| **`v0.3.7-g2-rc`** *(Latest)* | `ea133c73e796d31b566f33ac320c7f21388188c8` | `main` (PR #83/#84/#85, `25/25 CI PASS`) | **Target build chính thức cho `CKPA-100` / `CKPA-106`** (`100 Sealed` + `80 Challenges`) theo Written Risk Acceptance v2.0 (PR #96); `[S2]` đã bàn giao đủ 6 artifact + SHA-256 + log runner `8/8 PASSED` (`#10515`); Corpus Sync `14/14 MATCH`. | **ACTIVE_G2_TARGET** |
+| **`v0.3.6.1-g2-rc`** *(re-tag từ `v0.3.7-g2-rc` cũ)* | `f1e51191203e9142bf54148af5a2fb0da2d241b1` | `main` (PR #81/#82) | **Baseline thực thi live ngày `10/12`** của `CKPA-95` (PR #85), `CKPA-93` (PR #93), `CKPA-110` Phần B (PR #94 — đã được `[P1]` ghi nhận hợp lệ tại `#10508`), và `CKPA-113` Blocker #2 (PR #95). **KHÔNG** dùng chạy `sealed_100`. | **HISTORICAL_VERIFIED** |
+| *(Precheck trên `develop` ngày `09/12`)* | `3dd60521f796f4cf648d83ab5012b077d3c3554f` | `develop` (PR #81) | Mốc chạy precheck tiền-Sealed độc lập của `[P3]` lưu tại [`v037_rc_steward_precheck.log`](./v037_rc_steward_precheck.log) (`714` backend / `35` worker tests, `100/100` Layers 1–3, `0` DAT 05 Hold, Recall@5 `98.33%` DEV / `100%` VAL). | **SUPERSEDED_BY_MAIN** |
+| **`v0.3.6-g2-rc`** *(cũ)* | `f30cdba45d79d9db5123395f6b4921112fcc39bb` | `main` (cũ) | Bị loại khỏi phạm vi G2 do lỗi P0 `Issue #78` (`80/100` DAT 05 Hold — đã khắc phục từ PR #81). | **DEPRECATED** |
+
+### Tóm tắt kiểm chứng kỹ thuật Steward (`v037_rc_steward_precheck.log` + đối soát `ea133c73`)
+- **Kiểm chứng tiền-Sealed (`2026-12-09`, [`v037_rc_steward_precheck.log`](./v037_rc_steward_precheck.log), `0%` dữ liệu Sealed):** `ruff check` (`0` lỗi), `mypy src` (`96` files, `0` lỗi), `714` backend / `35` worker tests PASS; `100/100` ca DEV+VAL vượt L1–L3 (`0` DAT 05 Hold); Layer A Recall@5 `98.33%` (`real_dev`), `100.0%` (`real_val`), `100.0%` (`synthetic_18`), `0` critical errors; xác minh live `/health`, `/ready`, `O1 -> HTTP 403`, `withdraw PV-001` `0.024s <= 300s`, `5/5` nhãn `KNW 07` (`auto_applied=False`), `/audit/cost-meter`.
+- **Cập nhật đối soát trên `ea133c73` (`2026-12-11`):** Đã giải quyết hoàn toàn Blocker phát hành `develop -> main` (PR #85 đã hợp nhất lên `main` với `25/25 CI PASS`), xác minh lại `verify-corpus-sync` đạt **`14/14 MATCH` (`0` mismatches)**, và kiểm chứng 4 lớp + merge Written Risk Acceptance v2.0 (PR #96, `0880e85`).
 
 ---
 
-## 3. Bảng Kiểm kê 8 Nhóm Bằng chứng Nghiệm thu Cổng G2 (`G2-AC01..G2-AC08`)
+## 3. Bảng Kiểm kê 8 Nhóm Bằng chứng Nghiệm thu Cổng G2 (`G2-AC01..G2-AC08` — Cập nhật `2026-12-11`)
 
-| Tiêu chí G2 | Thẻ Jira liên quan | Hồ sơ / Bằng chứng hiện có trên `develop` (`88655ee`) | Trạng thái kiểm duyệt (`2026-12-09`) |
+Tổng tiến độ Jira `CKPA-85`: **`19/30 Done`**, còn **`11` thẻ mở** (`8 In Progress`: `CKPA-100`, `106`, `107`, `108`, `110`, `111`, `113`, `117`; `3 To Do`: `CKPA-115`, `119`, `120`).
+
+| Tiêu chí G2 | Thẻ Jira liên quan | Hồ sơ / Bằng chứng hiện có trên `develop` (`0880e85`) | Trạng thái kiểm duyệt (`2026-12-11`) |
 | :---: | :--- | :--- | :---: |
-| **G2-AC01** | `CKPA-91` (`Done`), `CKPA-92` (`Done`), `CKPA-93`, `CKPA-102` (`Done`), `CKPA-105` (`Done`) | `uat/g2/ckpa-93/ckpa-93-vn01-workspace-ux-validation-report.md`, `uat/g2/ckpa-93/40_val_workspace_ux_evaluation.csv` (mới dừng bản khung PR #66) | **PENDING_LIVE_VAL** *(`[P4]` chạy ngay `40/40` VAL trên `v0.3.7-g2-rc`)* |
-| **G2-AC02** | `CKPA-94` (`Done`), `CKPA-95`, `CKPA-96` (`Done`) | `data/g2/ckpa-96/CKPA-96_Kich_Ban_Va_Bien_Ban_Dien_Tap_Change_Impact_KNW04_KNW07.md` (`Done`, PR #84); `policy/g2/CKPA-95_Bien_Ban_Nghiem_Thu_Policy_Owner_WP05.md` | **PARTIAL** *(`CKPA-96` Done; `CKPA-95` PR #85 `CHANGES_REQUESTED` 5 lỗi)* |
-| **G2-AC03** | `CKPA-97` (`Done`), `CKPA-98` (`Done`), `CKPA-99` (`Done`), `CKPA-114` (`Done`) | Supplier PR #58, #60 (`OPS 02` p95 <= 25s), #63 (`OPS 06`/`08` cap 1k/2k), #79/#80/#81 đã merge; `OPS05-002` PASS (`1.039s`) trên `CKPA-100` | **VERIFIED_PRE_MAIN** *(4/4 thẻ Jira Done; xác nhận PG16/Redis7 khi promote `main`)* |
-| **G2-AC04** | `CKPA-100`, `CKPA-101`, `CKPA-106`, `CKPA-107`, `CKPA-108` | `100 Sealed V2` (`33180db`) đã khóa; `RUBRIC-G2-SEALED-V2.2` đã đồng ký đủ `[P2]`/`[P3]`/`[P5]` (PR #87, #89); `[P3]` đã pre-stage khung chấm & scorer `CKPA-108` (`5/5` tests PASS, PR #90) | **BLOCKED_GATE_OPEN** *(chờ `v0.3.7` promote `main`, `[P1]` cập nhật Risk Acceptance & `[P5]`/`[S4]` no-egress probe)* |
-| **G2-AC05** | `CKPA-106`, `CKPA-108`, `CKPA-115` | Bộ chấm xác định `data/g2/ckpa-108/rubric_v22_scorer.py` sẵn sàng đo `Retrieval Recall@5 >= 90%` & tách bảng `80 Challenges` | **BLOCKED_BY_CKPA106** *(chờ `sanitized output` từ `[S4]`)* |
-| **G2-AC06** | `CKPA-109` (`Done`), `CKPA-110`, `CKPA-111` | `uat/g2/ckpa-109/` (`Done`); `uat/g2/ckpa-110/` (Readiness Pack); `data/g2/ckpa-111/CKPA-111_Bang_Mau_So_Va_Doi_Chieu_Raw_vs_StaffUsed_G2.md` (PR #90) | **PARTIAL** *(`CKPA-109` Done; `CKPA-110`/`111` chờ `CKPA-106` & Drill Fallback)* |
-| **G2-AC07** | `CKPA-103` (`Done`), `CKPA-104` (`Done`), `CKPA-116` (`Done`), `CKPA-118` | `security/g2/CKPA-103_*`, `CKPA-104_*`, `CKPA-116_*` (`Done`, PR #82); `governance/g2/P1_CKPA118_Phieu_Tien_Tham_Dinh_PO_Gate_G2.md` (PR #81) | **VERIFIED_PRE_G2** *(`P5` chốt 3/3 `Done`; `CKPA-118` chờ `[P1]`/`[S1]` đóng)* |
-| **G2-AC08** | `CKPA-112` (`Done`), `CKPA-113`, `CKPA-117`, `CKPA-119` | `policy/g2/CKPA-112_*` (`Done`, PR #83); `uat/g2/ckpa-113/` (PR #80, còn `19/20` chờ ký thực hành); `CKPA-117` Readiness Pack (PR #86 + bản cập nhật `09/12`) | **PARTIAL** *(`CKPA-112` Done; `CKPA-113` quá hạn chờ `[P4]` ký `20/20`)* |
+| **G2-AC01** | `CKPA-91` (`Done`), `CKPA-92` (`Done`), `CKPA-93` (`Done`), `CKPA-102` (`Done`), `CKPA-105` (`Done`) | `uat/g2/ckpa-93/ckpa-93-vn01-workspace-ux-validation-report.md`, `uat/g2/ckpa-93/40_val_workspace_ux_evaluation.csv`, `ckpa93_live_40_val_execution.log` + 3 JSON + 8 ảnh UI (PR #93, `647fcf7`, `40/40` Val live, `33/40 = 82.5%`, `p95 = 3.15s`) | **DONE (`5/5` thẻ Done)** *(chạy trên `f1e5119`; UX-BUG-01..02 theo dõi vào G3)* |
+| **G2-AC02** | `CKPA-94` (`Done`), `CKPA-95` (`Done`), `CKPA-96` (`Done`) | `data/g2/ckpa-96/CKPA-96_Kich_Ban_Va_Bien_Ban_Dien_Tap_Change_Impact_KNW04_KNW07.md` (`Done`, PR #84); `policy/g2/CKPA-95_Bien_Ban_Nghiem_Thu_Policy_Owner_WP05.md` + `ckpa95_wp05_rc_verification.log` (`715 passed`) + 2 JSON + 4 ảnh UI (`Done`, PR #85 `3793488`) | **DONE (`3/3` thẻ Done)** *(nhờ `[P2]` dọn dòng 94 `PENDING_SIGNOFF` trước khi lên `main`, `#10517`)* |
+| **G2-AC03** | `CKPA-97` (`Done`), `CKPA-98` (`Done`), `CKPA-99` (`Done`), `CKPA-114` (`Done`) | Supplier PR #58, #60 (`OPS 02` p95 <= 25s), #63 (`OPS 06`/`08` cap 1k/2k), #79..#85 (`25/25 CI PASS` trên `main @ ea133c73`); `OPS05-002` PASS (`1.039s`) | **DONE (`4/4` thẻ Done)** |
+| **G2-AC04** | `CKPA-101` (`Done`), `CKPA-100`, `CKPA-106`, `CKPA-107`, `CKPA-108` | `100 Sealed V2` (`33180db`) đã khóa; `RUBRIC-G2-SEALED-V2.2` đồng ký `[P2]`/`[P3]`/`[P5]` (PR #87, #89); `[P3]` pre-stage scorer `CKPA-108` (`5/5` tests PASS, PR #90); `governance/g2/P1_CKPA100_106_Written_Risk_Acceptance_G2_v037.md` (PR #96 `0880e85`, `Lệnh GO: PENDING`); `[S2]` bàn giao 6 artifact + SHA-256 + runner `8/8 PASSED` (`#10515`) | **PENDING_GO_ORDER** *(chờ `[S4]`/`[P5]` xác nhận runner + probe no-egress trên evaluator host → `[P1]` phát Lệnh `GO`)* |
+| **G2-AC05** | `CKPA-106`, `CKPA-108`, `CKPA-115` | Bộ chấm xác định `data/g2/ckpa-108/rubric_v22_scorer.py` (`5/5` tests PASS) sẵn sàng đo `Retrieval Recall@5 >= 90%` & tách bảng `80 Challenges` | **BLOCKED_BY_CKPA106** *(chờ `sanitized output` từ `[S4]` trên `ea133c73`)* |
+| **G2-AC06** | `CKPA-109` (`Done`), `CKPA-110`, `CKPA-111` | `uat/g2/ckpa-109/` (`Done`); `uat/g2/ckpa-110/` Phần B Manual Fallback Drill **PASS 100%** (PR #94 `74c972b`, `[P1]` ký duyệt `#10508`), Phần A (`100/100` dòng `PENDING_S4_OUTPUT`); `data/g2/ckpa-111/CKPA-111_Bang_Mau_So_Va_Doi_Chieu_Raw_vs_StaffUsed_G2.md` (PR #90) | **PARTIAL** *(`CKPA-109` Done & `CKPA-110B` PASS; `CKPA-110A`/`111` chờ `CKPA-106`)* |
+| **G2-AC07** | `CKPA-103` (`Done`), `CKPA-104` (`Done`), `CKPA-116` (`Done`), `CKPA-118` (`Done`) | `security/g2/CKPA-103_*`, `CKPA-104_*`, `CKPA-116_*` (`Done`, PR #82); `governance/g2/P1_CKPA118_Phieu_Tien_Tham_Dinh_PO_Gate_G2.md` (`Done`) | **DONE (`4/4` thẻ Done)** |
+| **G2-AC08** | `CKPA-112` (`Done`), `CKPA-113`, `CKPA-117`, `CKPA-119` | `policy/g2/CKPA-112_*` (`Done`, PR #83); `uat/g2/ckpa-113/` Blocker #2 (`6/6` học phần + `20/20` IAM live) **APPROVED** (PR #95 `5c4bcf9`, `[P1]` `#10509`) + đã đủ **`5/5` Rep Users** ký trên Jira (`P4`, `P3`, `P1`, `P2`, `P5`); `CKPA-117` đang đồng bộ Pre-Main | **PARTIAL** *(`CKPA-112` Done; `CKPA-113` còn `15/20` chữ ký `SN-USR-06..20` & dọn 4 điểm `#10518`)* |
 
 ---
 
-## 4. Sổ Nợ Kiểm Duyệt & Điều kiện Chặn Cổng G2 (Steward Audit Log — `2026-12-09`)
+## 4. Sổ Nợ Kiểm Duyệt & Điều kiện Chặn Cổng G2 (Steward Audit Log — `2026-12-11`)
 
-1. **Blocker Phát hành #1 — Quy trình promote `develop -> main` (`CKPA-101` / `CKPA-100`):** Bản `v0.3.7-g2-rc` (`3dd6052`) đã đạt kiểm thử kỹ thuật (`714` backend / `35` worker tests, `100/100` Layers 1–3, `0` DAT 05 Hold, Recall@5 `98.33%` DEV / `100%` VAL), nhưng mới là lightweight tag trên `develop`, chưa promote lên `main` và chưa cập nhật `CKPA-101` kèm kiểm chứng PG16/Redis 7 & manifest SHA-256.
-2. **Blocker Mở cổng `sealed_100` #2 (`CKPA-100` / `CKPA-106`):** Sau khi có tag bất biến trên `main`, cần `[P1]` cập nhật phạm vi **Written Risk Acceptance** (từ `v0.3.6-g2-rc` sang `v0.3.7-g2-rc`) + chốt quyền Runner, và `[P5]` phối hợp `[S4]` duyệt + lưu bằng chứng **probe no-egress** ngay trên evaluator host.
-3. **Blocker Bên Purchaser #3 — Các thẻ quá hạn không bị chặn bởi `CKPA-106`:**
-   - **`CKPA-93`** (`[P4]`, quá hạn `02/12`): Chưa có PR chạy live `40/40` ca VAL trên `v0.3.7-g2-rc`.
-   - **`CKPA-113`** (`[P4]`, quá hạn `04/12`): Chưa tổ chức phiên thực hành & ký điểm danh `20/20` Named Users.
-   - **`CKPA-95`** (`[P2]`, quá hạn `01/12`): **PR #85** đang `CHANGES_REQUESTED` (5 lỗi ở `3a62d0d`), cần chạy lại 1 lần dứt điểm trên bản chốt cuối.
-   - **`CKPA-118`** (`[P1]`, quá hạn `03/12`): Cần chốt đóng với `[S1]` (Reporter) và cập nhật đối soát mốc `v0.3.7-g2-rc`.
+1. **Blocker Mở cổng `sealed_100` (`CKPA-100` → `CKPA-106` — Đường găng chính):**
+   - Đã hoàn tất: Written Risk Acceptance v2.0 (PR #96 `0880e85`), Blocker #4 PR #82 (`RESOLVED`), bộ 6 artifact + SHA-256 + log runner `8/8 PASSED` trên `ea133c73` (`[S2]` `#10515`).
+   - Còn thiếu để `[P1]` ban hành Lệnh `GO` tách biệt: `[S4]` & `[P5]` xác nhận đối chiếu runner `RUBRIC-G2-SEALED-V2.2` (fixture không sealed) và hoàn tất bằng chứng **xác minh evaluator host + probe chặn egress/telemetry thực tế trên chính evaluator host**.
+2. **Chuỗi chấm điểm & đối chiếu sau `CKPA-106`:**
+   - Ngay khi `[S4]` bàn giao `sanitized output` (tách riêng `100 Sealed` vs `80 Challenges`), kích hoạt song song `CKPA-107` (`[P2]`), `CKPA-108` (`[P3]`), `CKPA-110` Phần A (`[P4]` + 5 Rep Users), tiếp theo `CKPA-111` (`[P3]`), `CKPA-115` (`[S4]`), chốt `CKPA-117` (`[P3]`) và trình `[P1]` ký Gate G2 (`CKPA-119`).
+3. **Blocker không phụ thuộc `CKPA-106` (`CKPA-113` — `G2-AC08`):**
+   - Thu đủ `15/20` chữ ký thật còn lại của nhóm Named Users vận hành (`SN-USR-06..20`) và mở PR cập nhật ma trận `20/20` (đã đủ `5/5` Rep Users ký trên Jira).
+4. **Hạng mục dọn gọn Pre-Main trên `develop` (đã ghi nhận Jira ngày `2026-12-11`):**
+   - `CKPA-95` (`#10517`, `[P2]`): Cập nhật dòng 94 `CKPA-95_Bien_Ban_Nghiem_Thu_Policy_Owner_WP05.md` từ `PENDING_SIGNOFF` sang đã đối soát (`PR #85 @ 3793488`) + chú thích re-tag `f1e5119` (`v0.3.6.1-g2-rc`).
+   - `CKPA-113` (`#10518`, `[P4]`): Đồng bộ `RBAC_Role` của `p1-my-van` (`policy_owner`/`reader`), sửa `5 học phần` → `6 học phần` trên 19 dòng CSV, bổ sung giải trình tách bạch 20 tài khoản seed `G1_NAMED_USERS_DIRECTORY` vs 20 học viên `SN-USR-01..20` (`0% S1–S5`), cập nhật 5/20 chữ ký Rep Users đã có và chú thích `f1e5119` (`v0.3.6.1-g2-rc`).
 
 ---
 
-## 5. Xác nhận Steward (Giai đoạn Readiness Pack)
+## 5. Xác nhận Steward (Giai đoạn Readiness & Pre-Main Sync)
 
-- **Knowledge & Data Steward (`[P3]`):** Trần Chí Kha (Jira: `Kha Trần Chí`) — **`PARTIAL_READY / PENDING_MAIN_TAG_AND_SEALED_EVAL`** (`2026-12-09`)
-- **Điều kiện chuyển sang `FINAL_SUBMITTED_FOR_G2`:** Sau khi `v0.3.7-g2-rc` được promote lên `main` và hoàn tất toàn bộ `CKPA-93`, `CKPA-95`, `CKPA-106`, `CKPA-107`, `CKPA-108`, `CKPA-110`, `CKPA-111`, `CKPA-113`, `CKPA-115`, `[P3]` sẽ chạy lại `verify-corpus-sync` lần cuối, điền số liệu nghiệm thu chính thức vào tài liệu này và bàn giao bộ hồ sơ G2 hoàn chỉnh cho `[P1]` (`CKPA-119`).
+- **Knowledge & Data Steward (`[P3]`):** Trần Chí Kha (Jira: `Kha Trần Chí`) — **`PARTIAL_READY / PENDING_SEALED_EVAL_AND_FINAL_SIGNOFFS`** (`2026-12-11`)
+- **Điều kiện chuyển sang `FINAL_SUBMITTED_FOR_G2`:** Sau khi hoàn tất `CKPA-106`, `CKPA-107`, `CKPA-108`, `CKPA-110` Phần A, `CKPA-111`, `CKPA-113` (`20/20` chữ ký thật) và `CKPA-115`, `[P3]` sẽ chạy lại `verify-corpus-sync` lần cuối, điền số liệu nghiệm thu chính thức vào tài liệu này và bàn giao bộ hồ sơ G2 hoàn chỉnh cho `[P1]` (`CKPA-119`).

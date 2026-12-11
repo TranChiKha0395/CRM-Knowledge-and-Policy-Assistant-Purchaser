@@ -12,7 +12,7 @@ Tuân thủ **RFP SongNhat (28 trang)** và **SCRM Team Onboarding & Workflow Gu
 |---|---|---|---|---|
 | **1** | **`CRM-Knowledge-and-Policy-Assistant-Purchaser`** *(Repo này)* | **Purchaser (`P1–P5`)** | Governance (`P1`), Policy approvals & Authority Matrix (`P2`), Corpus CSV + Manifest SHA-256 + Fixtures (`P3`), `60 DEV + 40 VAL` + Từ điển `VN 01` + `source_uri` log (`P4`), RBAC/Legal/PII audit scripts & logs (`P5`). | **0% PII thật**, **0% O1** (Base Scope), **CẤM lưu plaintext `100 Sealed` & `80 Challenges`**. |
 | **2** | **`Song-Nhat/CRM-Knowledge-and-Policy-Assistant`** *(Repo Build/Code — Private)* | **Supplier (`S1–S5`)** + đồng bộ dữ liệu sạch từ Purchaser | Source code backend/frontend/worker/infra (`S2, S3, S5`), docs kỹ thuật (`S1`), nhận đồng bộ CSV sạch (`P3`) & từ điển `VN 01` (`P4`) qua PR vào `develop`. | `S4` không code & không review PR `feat/`; không chứa `100 Sealed` / `80 Challenges`. |
-| **3** | **`sealed-eval-repo`** *(Repo Niêm phong — `CKPA-48`)* | **`S4` Quý Hải** + Purchaser liên quan (`P1/P2/P3/P5`) | **100 Sealed Acceptance Cases**, **80 Constructed Challenges** (gồm 40 `VN 02`) và đáp án chuẩn đồng ký bởi `P2/P3` (`CKPA-67`, `CKPA-68`). | **Chinese Wall:** chặn tuyệt đối `Read/Clone` đối với `S2` & `S3`. |
+| **3** | **`sealed-eval-repo`** *(Repo Niêm phong — `CKPA-48`)* | **`S4` Quý Hải** *(admin)* + **`P2/P3/P5`** *(read)* | **100 Sealed Acceptance Cases**, **80 Constructed Challenges** (gồm 40 `VN 02`) và đáp án chuẩn đồng ký bởi `P2/P3` (`CKPA-67`, `CKPA-68`). | **Chinese Wall:** `S1/S2/S3/S5` **DENY** tuyệt đối (`0` Read/Clone); `P1/P4` `none/restricted` theo ma trận ACL Written Risk Acceptance v2.0 (PR #96). |
 
 ---
 
