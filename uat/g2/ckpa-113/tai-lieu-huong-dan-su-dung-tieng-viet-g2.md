@@ -2,7 +2,7 @@
 ## DÀNH CHO 5 PURCHASER REPRESENTATIVE USERS & 20 NAMED USERS (`CKPA-113` — `G2-AC08`)
 
 > **Phạm vi áp dụng:** Công ty Cổ phần Thiết bị Công nghiệp Song Nhật (`Base Scope: OPTION_O1_ENABLED=False`, `0% PII`)  
-> **Đối tượng học viên:** 5 Purchaser Rep Users (`[P4], [P1], [P2], [P3], [P5]` — ZERO S1–S5) và 15 Named Users vận hành (`SN-USR-06..SN-USR-20`)  
+> **Đối tượng học viên:** 5 Purchaser Rep Users (`[P4], [P1], [P2], [P3], [P5]` — ZERO S1–S5; phạm vi ký xác nhận Pilot theo RFP Trang 13 Mục 11) và 15 suất định danh dự phòng (`SN-USR-06..SN-USR-20` — `RESERVED_CAPACITY_SLOT` theo trần 20 named users RFP Trang 4 Mục 2 & Scope Clarification `[P1]` `#10589`)  
 > **Phiên bản phần mềm nghiệm thu:** Supplier Workspace G2 **`v0.3.7.3-g2-rc`** *(kiểm chứng live `2026-12-10` trên `f1e5119`, nay Supplier re-tag `v0.3.6.1-g2-rc`; bản target đóng băng đánh giá độc lập mới nhất là **`v0.3.7.3-g2-rc @ 12b80aa`** — `/login`, `/chat`, `/evidence`, `/referrals`, `/admin`)*  
 > **Truy vết RFP:** Mục 8 (Usefulness & Effort 20 ngày), Mục 9 (G2 staff users trained), Mục 11, KNW 01, KNW 02, KNW 05, KNW 07, OPS 05
 
