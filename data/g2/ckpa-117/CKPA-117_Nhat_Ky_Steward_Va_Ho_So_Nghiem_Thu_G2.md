@@ -9,8 +9,8 @@
 - **Người thực hiện (Assignee):** `[P3]` Trần Chí Kha (Jira: `Kha Trần Chí` — Knowledge & Data Steward, Policy Reviewer #2)
 - **Đồng phối hợp (Collaborators):** `[S1]` Hoàng Tiến, `[S4]` Phạm Quý Hải, `[P1]` Vắn Mỹ Vân
 - **Phạm vi:** Base Scope thuần túy (`O1 = OFF`, `0%` PII khách hàng thật, Chinese Wall tách biệt `sealed-eval-repo` khỏi `S1`/`S2`/`S3`/`S5`)
-- **Ngày cập nhật gần nhất:** `2026-12-12`
-- **Trạng thái hồ sơ (No-Mock / Fail-Closed):** **`PARTIAL_READY / HOLD_PENDING_V0372_GO_AND_SEALED_EVAL`** *(Đã xác minh `14/14 MATCH` SHA-256 `same cleaned corpus` trên bản đóng băng khắc phục mới nhất `v0.3.7.2-g2-rc` @ `51951488`; ghi nhận kết quả Layer A trên `v0.3.7.1-g2-rc` ở trạng thái **`INCOMPLETE / NOT G2 PASS`** và lệnh `HOLD` của `[P1]` `#10535`; tiếp tục giữ `In Progress` chờ `[S1]`/`[S4]`/`[P5]` tiền kiểm `v0.3.7.2-g2-rc` -> Lệnh `GO` mới -> `CKPA-106`/`107`/`108`/`110A`/`111`/`115` và `15/20` chữ ký vận hành còn lại của `CKPA-113`)*
+- **Ngày cập nhật gần nhất:** `2026-12-14`
+- **Trạng thái hồ sơ (No-Mock / Fail-Closed):** **`PARTIAL_READY / HOLD_PENDING_V0372_GO_AND_SEALED_EVAL`** *(Đã xác minh `14/14 MATCH` SHA-256 `same cleaned corpus` trên bản đóng băng khắc phục mới nhất `v0.3.7.2-g2-rc` @ `51951488`; ghi nhận kết quả Layer A trên `v0.3.7.1-g2-rc` ở trạng thái **`INCOMPLETE / NOT G2 PASS`** và lệnh `HOLD` của `[P1]` `#10535`; `CKPA-113` đã hoàn tất **`Done`** theo PR #102 `c05863c`; tiếp tục giữ `In Progress` chờ `[S1]`/`[S4]`/`[P5]` tiền kiểm -> Lệnh `GO` mới -> `CKPA-106`/`107`/`108`/`110A`/`111`/`115`)*
 
 ---
 
@@ -62,7 +62,7 @@ Do Supplier cập nhật chuỗi PR #83/#84/#85 (`v0.3.7-g2-rc`), PR #86/#87 (`v
 
 ## 3. Bảng Kiểm kê 8 Nhóm Bằng chứng Nghiệm thu Cổng G2 (`G2-AC01..G2-AC08` — Cập nhật `2026-12-12`)
 
-Tổng tiến độ Jira `CKPA-85`: **`19/30 Done`**, còn **`11` thẻ mở** (`8 In Progress`: `CKPA-100`, `106`, `107`, `108`, `110`, `111`, `113`, `117`; `3 To Do`: `CKPA-115`, `119`, `120`).
+Tổng tiến độ Jira `CKPA-85`: **`20/30 Done`**, còn **`10` thẻ mở** (`7 In Progress`: `CKPA-100`, `106`, `107`, `108`, `110`, `111`, `117`; `3 To Do`: `CKPA-115`, `119`, `120`).
 
 | Tiêu chí G2 | Thẻ Jira liên quan | Hồ sơ / Bằng chứng hiện có trên `develop` (`98ce1a5`) | Trạng thái kiểm duyệt (`2026-12-12`) |
 | :---: | :--- | :--- | :---: |
@@ -73,7 +73,7 @@ Tổng tiến độ Jira `CKPA-85`: **`19/30 Done`**, còn **`11` thẻ mở** (
 | **G2-AC05** | `CKPA-106`, `CKPA-108`, `CKPA-115` | Bộ chấm xác định `data/g2/ckpa-108/rubric_v22_scorer.py` (`5/5` tests PASS) sẵn sàng đo `Retrieval Recall@5 >= 90%` & tách bảng `80 Challenges` | **WAITING_V0372_S4_OUTPUT** *(Layer A `0a095672` đạt `26% < 90%` & `0/80` chal; chờ chạy lại trên `51951488`)* |
 | **G2-AC06** | `CKPA-109` (`Done`), `CKPA-110`, `CKPA-111` | `uat/g2/ckpa-109/` (`Done`); `uat/g2/ckpa-110/` Phần B Manual Fallback Drill **PASS 100%** (PR #94 `74c972b`, `[P1]` ký duyệt `#10508`), Phần A (`100/100` dòng `PENDING_S4_OUTPUT`); `data/g2/ckpa-111/CKPA-111_Bang_Mau_So_Va_Doi_Chieu_Raw_vs_StaffUsed_G2.md` (PR #90) | **PARTIAL** *(`CKPA-109` Done & `CKPA-110B` PASS; `CKPA-110A`/`111` chờ `CKPA-106`)* |
 | **G2-AC07** | `CKPA-103` (`Done`), `CKPA-104` (`Done`), `CKPA-116` (`Done`), `CKPA-118` (`Done`) | `security/g2/CKPA-103_*`, `CKPA-104_*`, `CKPA-116_*` (`Done`, PR #82); `governance/g2/P1_CKPA118_Phieu_Tien_Tham_Dinh_PO_Gate_G2.md` (`Done`) | **DONE (`4/4` thẻ Done)** |
-| **G2-AC08** | `CKPA-112` (`Done`), `CKPA-113`, `CKPA-117`, `CKPA-119` | `policy/g2/CKPA-112_*` (`Done`, PR #83); `uat/g2/ckpa-113/` Blocker #2 **APPROVED** (PR #95 `5c4bcf9`, `[P1]` `#10509`) + đã hợp nhất đủ **`5/5` Rep Users** ký thật & dọn đủ 4/4 điểm Pre-Main `#10518` (PR #98 `28d0dc37`); `CKPA-117` đã merge PR #97 (`98ce1a5`) & đang đồng bộ `v0.3.7.2-g2-rc` | **PARTIAL** *(`CKPA-112` Done; `CKPA-113` chỉ còn `15/20` chữ ký `SN-USR-06..20`)* |
+| **G2-AC08** | `CKPA-112` (`Done`), `CKPA-113` (`Done`), `CKPA-117`, `CKPA-119` | `policy/g2/CKPA-112_*` (`Done`, PR #83); `uat/g2/ckpa-113/` **`Done`** theo Scope Clarification (`#10586`/`#10588`/`#10589`, PR #102 `c05863c`: đủ `5/5` Rep Users ký thật + giáo trình 6 học phần & Blocker #2 APPROVED; nhóm `15` Named Users vận hành chuyển theo dõi tiền-G3); `CKPA-117` đã merge PR #97 (`98ce1a5`) & đang đồng bộ `v0.3.7.2-g2-rc` | **PARTIAL** *(`CKPA-112` & `CKPA-113` Done; còn `CKPA-117` & `CKPA-119`)* |
 
 ---
 
@@ -85,8 +85,8 @@ Tổng tiến độ Jira `CKPA-85`: **`19/30 Done`**, còn **`11` thẻ mở** (
    - **Bước chặn tiếp theo:** `[S1]`/`[S2]` bàn giao lại gói Local Inference offline nguyên vẹn (pin cứng `@sha256`, phù hợp RAM host `HAI`) đáp ứng đủ 5 tiêu chí bảo mật của `[P5]` (`#10542`) → `[S4]` & `[P5]` hoàn tất tiền kiểm + Security Sign-Off → `[P2]` xác nhận bổ sung Reviewer #1 → `[P1]` cập nhật Written Risk Acceptance & cấp Lệnh `GO` mới cho `v0.3.7.2-g2-rc` → `[S4]` chạy lại `CKPA-106`.
 2. **Chuỗi chấm điểm & đối chiếu sau `CKPA-106`:**
    - Ngay khi `[S4]` bàn giao `sanitized output` đạt ngưỡng (tách riêng `100 Sealed` vs `80 Challenges`), kích hoạt song song `CKPA-107` (`[P2]`), `CKPA-108` (`[P3]`), `CKPA-110` Phần A (`[P4]` + 5 Rep Users), tiếp theo `CKPA-111` (`[P3]`), `CKPA-115` (`[S4]`), chốt `CKPA-117` (`[P3]`) và trình `[P1]` ký Gate G2 (`CKPA-119`).
-3. **Blocker không phụ thuộc `CKPA-106` (`CKPA-113` — `G2-AC08`):**
-   - Thu đủ `15/20` chữ ký thật còn lại của nhóm Named Users vận hành (`SN-USR-06..20`) và mở PR cập nhật ma trận `20/20` (đã merge đủ `5/5` Rep Users tại PR #98 `28d0dc37`).
+3. **Hạng mục `CKPA-113` (`G2-AC08`) — ĐÃ HOÀN TẤT (`Done`, `2026-12-13`):**
+   - Đã chốt và chuyển `Done` (`#10597`) sau khi merge **PR #102** (`c05863c`) theo Scope Clarification được `[P1]` phê duyệt (`#10586` / `#10588` / `#10589`): hoàn tất `5/5` Rep Users ký thật + giáo trình 6 học phần; lộ trình thu chữ ký `15` Named Users vận hành (`SN-USR-06..20`) chuyển sang mốc tiền-G3.
 4. **Hạng mục dọn gọn Pre-Main trên `develop` — ĐÃ HOÀN TẤT `100%` (`2026-12-11` → `2026-12-12`):**
    - `CKPA-95` (`#10517`, `[P2]`): **DONE** — PR #100 (`a9055b2f`).
    - `CKPA-113` (`#10518`, `[P4]`): **DONE** — PR #98 (`28d0dc37`).
@@ -98,4 +98,4 @@ Tổng tiến độ Jira `CKPA-85`: **`19/30 Done`**, còn **`11` thẻ mở** (
 ## 5. Xác nhận Steward (Giai đoạn Readiness & Pre-Main Sync)
 
 - **Knowledge & Data Steward (`[P3]`):** Trần Chí Kha (Jira: `Kha Trần Chí`) — **`PARTIAL_READY / HOLD_PENDING_V0372_GO_AND_SEALED_EVAL`** (`2026-12-12`)
-- **Điều kiện chuyển sang `FINAL_SUBMITTED_FOR_G2`:** Sau khi hoàn tất `CKPA-106`, `CKPA-107`, `CKPA-108`, `CKPA-110` Phần A, `CKPA-111`, `CKPA-113` (`20/20` chữ ký thật) và `CKPA-115`, `[P3]` sẽ chạy lại `verify-corpus-sync` lần cuối, điền số liệu nghiệm thu chính thức vào tài liệu này và bàn giao bộ hồ sơ G2 hoàn chỉnh cho `[P1]` (`CKPA-119`).
+- **Điều kiện chuyển sang `FINAL_SUBMITTED_FOR_G2`:** Sau khi hoàn tất `CKPA-106`, `CKPA-107`, `CKPA-108`, `CKPA-110` Phần A, `CKPA-111` và `CKPA-115` (`CKPA-113` đã hoàn tất `Done` tại PR #102 `c05863c`), `[P3]` sẽ chạy lại `verify-corpus-sync` lần cuối, điền số liệu nghiệm thu chính thức vào tài liệu này và bàn giao bộ hồ sơ G2 hoàn chỉnh cho `[P1]` (`CKPA-119`).
