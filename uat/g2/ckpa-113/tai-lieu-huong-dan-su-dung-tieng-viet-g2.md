@@ -2,8 +2,8 @@
 ## DÀNH CHO 5 PURCHASER REPRESENTATIVE USERS & 20 NAMED USERS (`CKPA-113` — `G2-AC08`)
 
 > **Phạm vi áp dụng:** Công ty Cổ phần Thiết bị Công nghiệp Song Nhật (`Base Scope: OPTION_O1_ENABLED=False`, `0% PII`)  
-> **Đối tượng học viên:** 5 Purchaser Rep Users (`[P4], [P1], [P2], [P3], [P5]` — ZERO S1–S5) và 15 Named Users vận hành (`SN-USR-06..SN-USR-20`)  
-> **Phiên bản phần mềm nghiệm thu:** Supplier Workspace G2 **`v0.3.7-g2-rc`** *(kiểm chứng live `2026-12-10` trên `f1e5119`, nay Supplier re-tag `v0.3.6.1-g2-rc`; bản target đánh giá độc lập mới là `v0.3.7-g2-rc @ ea133c73` — `/login`, `/chat`, `/evidence`, `/referrals`, `/admin`)*  
+> **Đối tượng học viên:** 5 Purchaser Rep Users (`[P4], [P1], [P2], [P3], [P5]` — ZERO S1–S5; phạm vi ký xác nhận Pilot theo RFP Trang 13 Mục 11) và 15 suất định danh dự phòng (`SN-USR-06..SN-USR-20` — `RESERVED_CAPACITY_SLOT` theo trần 20 named users RFP Trang 4 Mục 2 & Scope Clarification `[P1]` `#10589`)  
+> **Phiên bản phần mềm nghiệm thu:** Supplier Workspace G2 **`v0.3.7.3-g2-rc`** *(kiểm chứng live `2026-12-10` trên `f1e5119`, nay Supplier re-tag `v0.3.6.1-g2-rc`; bản target đóng băng đánh giá độc lập mới nhất là **`v0.3.7.3-g2-rc @ 12b80aa`** — `/login`, `/chat`, `/evidence`, `/referrals`, `/admin`)*  
 > **Truy vết RFP:** Mục 8 (Usefulness & Effort 20 ngày), Mục 9 (G2 staff users trained), Mục 11, KNW 01, KNW 02, KNW 05, KNW 07, OPS 05
 
 ---
@@ -35,7 +35,7 @@ Mỗi câu trả lời đạt chuẩn (`AnswerPackage` trả về đồng bộ t
    - Xác nhận độ dài tiếng Việt nằm trong khung chuẩn **`100–250 từ`** (hiển thị sẵn badge số từ ngay phía trên hộp hướng dẫn).
 2. **Vùng 2 — Bảng Thông số trọng yếu (`Critical Fields` — `CF-001..CF-040`):**
    - Đối chiếu 4 thông tin bắt buộc: **Thẩm quyền phê duyệt (`approval_role`)**, **Thời hạn SLA (`time_limit`)**, **Điều kiện ngoại lệ (`exception_condition`)** và **Chứng từ bắt buộc (`required_documents`)**.
-   - *Ví dụ kiểm tra thực tế trên `v0.3.7-g2-rc`:* Chiết khấu `> 5%` đến `15%` (`CF-002`) -> `Sales Manager`, `04 giờ làm việc`, `Phiếu đề xuất chiết khấu trên CRM; Bảng tính biên lợi nhuận dự kiến`. Chiết khấu `> 15%` hoặc đơn `>= 1 tỷ VND` (`CF-003`) -> `Sales Director`, **`48 giờ làm việc`**, `Hợp đồng nguyên tắc/Hợp đồng dự thảo; Tờ trình phê duyệt ngoại lệ thương mại`. Động cơ phòng nổ `Ex-d` mọi công suất (`CF-032`) -> bắt buộc `Vendor Chief Engineer` (Tuyến 2), cấm xưởng mở vỏ.
+   - *Ví dụ kiểm tra thực tế trên Workspace G2 (`f1e5119` / `v0.3.6.1-g2-rc`, đồng bộ `v0.3.7.3-g2-rc`):* Chiết khấu `> 5%` đến `15%` (`CF-002`) -> `Sales Manager`, `04 giờ làm việc`, `Phiếu đề xuất chiết khấu trên CRM; Bảng tính biên lợi nhuận dự kiến`. Chiết khấu `> 15%` hoặc đơn `>= 1 tỷ VND` (`CF-003`) -> `Sales Director`, **`48 giờ làm việc`**, `Hợp đồng nguyên tắc/Hợp đồng dự thảo; Tờ trình phê duyệt ngoại lệ thương mại`. Động cơ phòng nổ `Ex-d` mọi công suất (`CF-032`) -> bắt buộc `Vendor Chief Engineer` (Tuyến 2), cấm xưởng mở vỏ.
 3. **Vùng 3 — Trích dẫn nguyên văn liên kết (`Citation Box`) & Lưu ý sử dụng nội bộ:**
    - Nhấp nút **`Xem chứng cứ`** (mở ngăn kéo đối chiếu trực tiếp) hoặc **`Mở toàn trang`** để đối chiếu `document_id`, `clause_ref`, `page_number`, `quoted_text` trước khi chốt giao dịch trên CRM.
 
@@ -57,7 +57,7 @@ Khi phát hiện điểm chưa khớp hoặc thiếu sót trong câu trả lời
 ## HỌC PHẦN 4: TẠO & THEO DÕI CHUYỂN TUYẾN NỘI BỘ (`LOCAL REFERRAL — KNW 05`)
 
 Khi hệ thống trả trạng thái `HOLD` hoặc gặp tình huống vượt thẩm quyền/xung đột (`Conflict Hold DAT 05`, xin nợ ĐKKD VIP `PAS-018`, mất tem Serial/Phiếu BH `PAS-026`, ranh giới `ANS 07`):
-1. Nhấn **`Chuyển Chủ sở hữu chính sách`** tại `/chat` hoặc mở trang **`Chuyển xử lý`** (`/referrals`) → bấm **`Tạo phiếu mới`** *(lưu ý trên bản `v0.3.7-g2-rc`, nếu thẻ `HOLD` có chuỗi lý do dài `> 64` ký tự thì dùng trực tiếp nút `Tạo phiếu mới` trên `/referrals` trong khi chờ Supplier vá `UX-BUG-01`)*.
+1. Nhấn **`Chuyển Chủ sở hữu chính sách`** tại `/chat` hoặc mở trang **`Chuyển xử lý`** (`/referrals`) → bấm **`Tạo phiếu mới`** *(lưu ý ghi nhận khi kiểm chứng trên `f1e5119` / `v0.3.6.1-g2-rc`: nếu thẻ `HOLD` có chuỗi lý do dài `> 64` ký tự thì dùng trực tiếp nút `Tạo phiếu mới` trên `/referrals` nếu chưa có bản vá `UX-BUG-01`)*.
 2. Hệ thống vận hành chuẩn **3 trạng thái vòng đời (`KNW 05`)** hiển thị theo 4 tab lọc (`Tất cả`, `Chờ xử lý`, `Chủ chính sách đã phản hồi`, `Đã đóng`):
    - **Trạng thái 1 — `referred` (*Chờ xử lý*):** Tạo phiếu chuyển tuyến gửi đúng chủ sở hữu (`[P2]` Policy Owner cho POL-001/003, `[P3]` Data Steward cho xung đột dữ liệu CRM POL-002).
    - **Trạng thái 2 — `owner_responded` (*Chủ chính sách đã phản hồi*):** Policy Owner / Steward ghi nhận phản hồi và quyết định xử lý chính thức tại `/referrals`.
