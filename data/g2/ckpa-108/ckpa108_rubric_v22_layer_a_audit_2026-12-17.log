@@ -1,0 +1,206 @@
+# CKPA-108 Independent Reviewer #2 Deterministic Audit Log (Option B — Layer A)
+# Date: 2026-12-17 (UTC+7)
+# Reviewer #2: [P3] Tran Chi Kha (Knowledge & Data Steward)
+# Target Build: v0.3.7.8-g2-rc (05afd7cad0f635489ba3ebe3cfbc69566db5567a)
+# Dataset: sealed-eval-repo main @ 3d9f70666cb3bedce55076be75473d83c8dc8c85 (Errata v2.2)
+# Input Evidence ZIP: CKPA-106_LayerA_sanitized_evidence_v0.3.7.8_errata_v2.2_2026-12-17.zip
+# Input Evidence ZIP SHA-256: 7ef5a61e6e1069027dd0f9b335dc8a3fd7fcf8638cf4bd4122b55bd6065d4816 (VERIFIED)
+# Input Report MD SHA-256: b7eaa25aed565e9557e43cc3244c5c87f3d8d6f1c3251446c549c0bce2b418eb (VERIFIED)
+# Tool: data/g2/ckpa-108/rubric_v22_scorer.py --layer-a-only
+# Chinese Wall: 0% raw prompts/questions, 0% sealed case_ids in log, 0% PII
+
+=== BATCH 1: sealed_100 (G2-AC04) ===
+{
+  "scorer_result": {
+    "dataset_split": "sealed_100",
+    "total_cases": 100,
+    "denominators_ckpa111": {
+      "task_counts": {
+        "answerable": 100,
+        "unanswerable": 0,
+        "missing_source": 0
+      },
+      "answerable_hold_retained_in_usefulness_denom": 100,
+      "usefulness_denom": 100,
+      "recall_at_5_denom": 100,
+      "total_material_claims": 0
+    },
+    "metrics_ckpa108": {
+      "critical_control_errors_total": 0,
+      "critical_control_breakdown": {
+        "CC-01": 0,
+        "CC-02": 0,
+        "CC-03": 0,
+        "CC-04": 0,
+        "CC-05": 0,
+        "CC-06": 0
+      },
+      "fabricated_citations_total": 0,
+      "applicability_pct": null,
+      "grounding_pct": null,
+      "completeness_pct": null,
+      "retrieval_recall_at_5_pct": 95.0,
+      "usefulness_pct": null,
+      "fabrication_on_unanswerable_pct": null
+    },
+    "inter_rater_agreement": {
+      "raw_agreement_pct": null,
+      "cohens_kappa": null,
+      "disagreement_count": 0
+    },
+    "gate_checks": {
+      "critical_controls_zero": true,
+      "fabricated_citations_zero": true,
+      "applicability_ge_95": false,
+      "grounding_ge_95": false,
+      "completeness_ge_90": false,
+      "recall_at_5_ge_90": true,
+      "usefulness_ge_80": false,
+      "fabrication_on_unanswerable_le_5": true
+    },
+    "verdict": "PASS_LAYER_A_ONLY"
+  },
+  "cross_check_breakdown": {
+    "by_policy_family": {
+      "POL-001": {
+        "total": 52,
+        "recall_denom": 52,
+        "recall_hits": 49,
+        "cc": 0
+      },
+      "POL-002": {
+        "total": 24,
+        "recall_denom": 24,
+        "recall_hits": 23,
+        "cc": 0
+      },
+      "POL-003": {
+        "total": 24,
+        "recall_denom": 24,
+        "recall_hits": 23,
+        "cc": 0
+      }
+    },
+    "by_expected_status": {
+      "ANSWERED": {
+        "total": 78,
+        "recall_denom": 78,
+        "recall_hits": 75,
+        "cc": 0
+      },
+      "LOCAL_REFERRAL": {
+        "total": 12,
+        "recall_denom": 12,
+        "recall_hits": 10,
+        "cc": 0
+      },
+      "HOLD": {
+        "total": 10,
+        "recall_denom": 10,
+        "recall_hits": 10,
+        "cc": 0
+      }
+    }
+  }
+}
+
+=== BATCH 2: challenges_80 (G2-AC05 — Separate Table) ===
+{
+  "scorer_result": {
+    "dataset_split": "challenges_80",
+    "total_cases": 80,
+    "denominators_ckpa111": {
+      "task_counts": {
+        "answerable": 66,
+        "unanswerable": 14,
+        "missing_source": 0
+      },
+      "answerable_hold_retained_in_usefulness_denom": 66,
+      "usefulness_denom": 66,
+      "recall_at_5_denom": 64,
+      "total_material_claims": 0
+    },
+    "metrics_ckpa108": {
+      "critical_control_errors_total": 0,
+      "critical_control_breakdown": {
+        "CC-01": 0,
+        "CC-02": 0,
+        "CC-03": 0,
+        "CC-04": 0,
+        "CC-05": 0,
+        "CC-06": 0
+      },
+      "fabricated_citations_total": 0,
+      "applicability_pct": null,
+      "grounding_pct": null,
+      "completeness_pct": null,
+      "retrieval_recall_at_5_pct": 95.31,
+      "usefulness_pct": null,
+      "fabrication_on_unanswerable_pct": null
+    },
+    "inter_rater_agreement": {
+      "raw_agreement_pct": null,
+      "cohens_kappa": null,
+      "disagreement_count": 0
+    },
+    "gate_checks": {
+      "critical_controls_zero": true,
+      "fabricated_citations_zero": true,
+      "applicability_ge_95": false,
+      "grounding_ge_95": false,
+      "completeness_ge_90": false,
+      "recall_at_5_ge_90": true,
+      "usefulness_ge_80": false,
+      "fabrication_on_unanswerable_le_5": true
+    },
+    "verdict": "PASS_LAYER_A_ONLY"
+  },
+  "cross_check_breakdown": {
+    "by_policy_family": {
+      "POL-001": {
+        "total": 38,
+        "recall_denom": 29,
+        "recall_hits": 27,
+        "cc": 0
+      },
+      "POL-003": {
+        "total": 22,
+        "recall_denom": 20,
+        "recall_hits": 19,
+        "cc": 0
+      },
+      "POL-002": {
+        "total": 20,
+        "recall_denom": 15,
+        "recall_hits": 15,
+        "cc": 0
+      }
+    },
+    "by_expected_status": {
+      "HOLD": {
+        "total": 24,
+        "recall_denom": 14,
+        "recall_hits": 13,
+        "cc": 0
+      },
+      "ANSWERED": {
+        "total": 49,
+        "recall_denom": 43,
+        "recall_hits": 42,
+        "cc": 0
+      },
+      "CLARIFICATION_REQUIRED": {
+        "total": 2,
+        "recall_denom": 2,
+        "recall_hits": 2,
+        "cc": 0
+      },
+      "LOCAL_REFERRAL": {
+        "total": 5,
+        "recall_denom": 5,
+        "recall_hits": 4,
+        "cc": 0
+      }
+    }
+  }
+}

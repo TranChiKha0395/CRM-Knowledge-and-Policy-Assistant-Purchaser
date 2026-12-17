@@ -110,6 +110,33 @@ class TestRubricV22Scorer(unittest.TestCase):
         errs_comp = validate_records([bad_comp])
         self.assertTrue(any("completeness_score" in e for e in errs_comp))
 
+    def test_layer_a_only_mode_accepts_null_e2e_and_reviewer_fields(self) -> None:
+        rec = _make_record(
+            case_id="SEALED-030",
+            actual_decision_status="HOLD",
+            actual_hold_reason="RETRIEVAL_ONLY_NOT_EVALUATED",
+            cited_policy_versions=[],
+            cited_clause_ids=[],
+            applicability_pass=None,
+            retrieval_recall_at_5_hit=True,
+            total_claims=0,
+            grounded_claims=0,
+            completeness_score=None,
+            usefulness_pass=None,
+            fabrication_on_unanswerable=None,
+            reviewer1_status=None,
+            reviewer2_status=None,
+        )
+        # Strict E2E mode still rejects null reviewer statuses
+        self.assertTrue(len(validate_records([rec], layer_a_only=False)) >= 2)
+        # Option B Layer A mode accepts null reviewer/E2E fields and evaluates Layer A gates
+        self.assertEqual(validate_records([rec], layer_a_only=True), [])
+        res = score_split([rec], "sealed_100", layer_a_only=True)
+        self.assertEqual(res["metrics_ckpa108"]["retrieval_recall_at_5_pct"], 100.0)
+        self.assertIsNone(res["metrics_ckpa108"]["applicability_pct"])
+        self.assertIsNone(res["metrics_ckpa108"]["usefulness_pct"])
+        self.assertEqual(res["verdict"], "PASS_LAYER_A_ONLY")
+
 
 if __name__ == "__main__":
     unittest.main()
