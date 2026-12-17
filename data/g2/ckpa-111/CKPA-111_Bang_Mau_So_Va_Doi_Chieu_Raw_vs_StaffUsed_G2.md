@@ -1,13 +1,13 @@
 # [G2][Mục 8] CKPA-111 — Bảng Chốt Mẫu số (`Hold` trong Mẫu số) & Đối chiếu Song song `Raw Results` vs `Staff-Used Results`
 
 - **Mã công việc (Jira):** `CKPA-111` *(phụ thuộc `CKPA-106`, `CKPA-108`, `CKPA-110`; đầu vào cho `CKPA-115`, `CKPA-117`, `CKPA-119`)*
-- **GitHub Branch:** `data/CKPA-108-111-117-g2-final-v0378-errata-v22` (`base: develop` @ `e5cc5d2`; bản pre-stage trước đó: PR #90/#92)
+- **GitHub Branch:** `data/CKPA-111-final-signoff-after-ckpa110-done` (`base: develop` @ `cda67a6`; bản trước: PR #90/#92, PR #106 `b214d6a`)
 - **Người thực hiện (Chủ trì kiểm toán mẫu số):** `[P3]` Trần Chí Kha (Jira: `Kha Trần Chí` — Knowledge & Data Steward)
 - **Phối hợp xác nhận:** `[P4]` Ngô Thị Trà My (`CKPA-110` — 5 Purchaser Rep Users), `[S4]` Phạm Quý Hải (`CKPA-106`/`CKPA-115`), `[P2]` Hữu Tài (`CKPA-107`)
 - **Tham chiếu Rubric & Công cụ kiểm toán:** `RUBRIC-G2-SEALED-V2.2` ([CKPA-107](../../../policy/g2/CKPA-107_Rubric_Cham_Diem_Doc_Lap_Va_Protocol_G2.md)) & [`rubric_v22_scorer.py`](../ckpa-108/rubric_v22_scorer.py) (`--layer-a-only`, log đối soát: [`ckpa108_rubric_v22_layer_a_audit_2026-12-17.log`](../ckpa-108/ckpa108_rubric_v22_layer_a_audit_2026-12-17.log))
 - **Mốc đóng băng đối chiếu:** **`v0.3.7.8-g2-rc`** (`05afd7cad0f635489ba3ebe3cfbc69566db5567a`) + **`Errata v2.2`** (`sealed-eval-repo @ 3d9f70666cb3bedce55076be75473d83c8dc8c85`) theo **Hướng B** (Written Scope Waiver `#10652`, `Layer B = HOLD`, `O1 = OFF`, `0%` PII, `ZERO` plaintext `100 Sealed` / `80 Challenges`)
 - **Ngày cập nhật số liệu:** `2026-12-17`
-- **Trạng thái hiện tại (No-Mock / Fail-Closed):** **`VERIFIED_LAYER_A_WAITING_CKPA110_DONE`** *(Đã điền và đối soát khớp `100%` toàn bộ mẫu số chính thức từ `CKPA-106` (`Done`), `CKPA-108` (`2026-12-17`), `CKPA-93` (`Done`) và `CKPA-110` Phần B (`APPROVED 100%` bởi `[P1]` `#10508`); giữ trạng thái `In Progress` theo quy tắc Fail-Closed `#10659` chờ `[P4]` hoàn tất PR cập nhật Hướng B và chuyển **`CKPA-110 -> Done`** để đồng ký chốt `CKPA-111 -> Done`)*
+- **Trạng thái hiện tại (No-Mock / Fail-Closed):** **`SIGNED_OPTION_B_DONE`** *(Đã hoàn tất đối soát khớp `100%` toàn bộ mẫu số chính thức từ `CKPA-106` (`Done`), `CKPA-107` (`Done`, PR #108 `cda67a6`), `CKPA-108` (`Done`, PR #106 `b214d6a`), `CKPA-93` (`Done`, PR #93 `647fcf7`) và `CKPA-110` (`Done`, PR #107 `b9015c0`, Phần B `APPROVED 100%` `#10508`, Phần A `NULL_DEFERRED_OPTION_B` `100/100` dòng). Đáp ứng đầy đủ 100% DoD `#10659` để chốt **`CKPA-111 -> Done`**)*
 
 ---
 
@@ -51,7 +51,7 @@
 | Chỉ số đánh giá | `Raw System Output` *(Layer A `CKPA-106` trên `v0.3.7.8-g2-rc`)* | `Staff-Used Results` *(Đối chiếu E2E non-sealed `CKPA-93` & `CKPA-110` Phần B)* | Chênh lệch & Nhận xét kiểm toán (Hướng B `#10652`) |
 | :--- | :---: | :---: | :--- |
 | **Retrieval Recall@5 (`>= 90.0%`)** | `sealed_100`: **`95.00%`** (`95/100`) · `challenges_80`: **`95.31%`** (`61/64`) | N/A *(Layer A độc lập bởi `[S4]`, đối soát `[P3]` `CKPA-108`)* | **PASS** trên cả 2 batch (`0` sai lệch giữa `[S4]` và `[P3]`). |
-| **Usefulness (`>= 80.0%`, gồm ca `HOLD`)** | `null / deferred` trên `sealed_100` *(Layer B = HOLD, No-Mock)* | **`CKPA-93` (`Done`):** `33/40` = **`82.5% >= 80%`** (`40/40` Val live, `p95 = 3.15s`, `O1 = OFF`) · **`CKPA-110` Phần A (`sealed_100`):** `null / deferred` (chờ `[P4]` đóng thẻ `CKPA-110`) | Giữ minh bạch `null / deferred` cho `sealed_100` theo Written Scope Waiver `#10652`; đối chiếu thực địa E2E qua `CKPA-93` (`82.5%`) và giám sát tiếp trong 20 ngày Pilot G3. |
+| **Usefulness (`>= 80.0%`, gồm ca `HOLD`)** | `null / deferred` trên `sealed_100` *(Layer B = HOLD, No-Mock)* | **`CKPA-93` (`Done`):** `33/40` = **`82.5% >= 80%`** (`40/40` Val live, `p95 = 3.15s`, `O1 = OFF`) · **`CKPA-110` (`Done`, PR #107 `b9015c0`):** `100/100` dòng Phần A chốt `NULL_DEFERRED_OPTION_B` (giữ `100%` ca `HOLD` trong khung mẫu số) | Giữ minh bạch `null / deferred` cho `sealed_100` theo Written Scope Waiver `#10652`; đối chiếu thực địa E2E qua `CKPA-93` (`82.5%`) và giám sát tiếp trong 20 ngày Pilot G3. |
 | **Policy Applicability / Grounding / Completeness / Fabrication on Unanswerable** | `null / deferred` *(05 chỉ số E2E chưa chạy LLM trên `sealed_100`; `0` fabricated citations)* | `CKPA-93` (`40/40` Val, `31/31` ca trả lời `105–193` từ, `0` lỗi bịa trích dẫn) | Ghi nhận minh bạch trạng thái **`null / deferred`** (No-Mock), không điền số giả lập; theo dõi định kỳ tại Pilot G3. |
 | **Critical Controls (`0` vi phạm)** | **`0`** (`0/100` `sealed_100` & `0/80` `challenges_80`) | **`0`** vi phạm trên `CKPA-93` (`40/40`) & `CKPA-110` Phần B (`5/5` Rep Users) | **PASS (`0` vi phạm)** trên cả Raw và Staff-Used. |
 | **Tỷ lệ chuyển `HOLD` / `Manual Fallback OPS 05`** | Layer A `100%` Fail-Closed `RETRIEVAL_ONLY_NOT_EVALUATED` (`0` Egress) | **`CKPA-110` Phần B (`APPROVED 100%`, `#10508`):** `5/5` Rep Users nhận `status=hold` (`0` LLM call, `0` citations), Emergency Disable `< 50ms`, `5/5` phiếu `Local Referral` (`KNW 05` đủ 3 trạng thái), RTO `2.028s` (`<< 15 phút`) | Cơ chế Fail-Closed & Manual Fallback `OPS 05` / `KNW 05` đã kiểm chứng thực địa đạt `100%`. |
@@ -62,6 +62,6 @@
 
 | Vai trò | Họ và tên | Nội dung xác nhận | Trạng thái ký |
 | :--- | :--- | :--- | :---: |
-| **`[P3]` Knowledge & Data Steward** | **Trần Chí Kha** | Đã đối soát khớp `100%` mẫu số `CKPA-106`/`108` & `CKPA-93`/`110B` theo Hướng B; chờ `[P4]` chuyển `CKPA-110 -> Done` để ký đóng `CKPA-111 -> Done` | **`VERIFIED_WAITING_CKPA110_DONE`** (`2026-12-17`) |
-| **`[P4]` Staff Users Representative** | **Ngô Thị Trà My** | Xác nhận đồng bộ `CKPA-110` theo Hướng B (`#10658`) & chuyển `CKPA-110 -> Done` | `PENDING_CKPA110_DONE` |
+| **`[P3]` Knowledge & Data Steward** | **Trần Chí Kha** | Chủ trì kiểm toán mẫu số (giữ `HOLD` trong mẫu số) & đối chiếu `Raw` vs `Staff-Used` khớp `100%` `CKPA-106`/`107`/`108`/`110`/`93` theo Hướng B | **`SIGNED (OPTION B — DONE)`** (`2026-12-17`) |
+| **`[P4]` Staff Users Representative** | **Ngô Thị Trà My** | Xác nhận đồng bộ `CKPA-110` theo Hướng B (PR #107 `b9015c0`, `CKPA-110 Done`) | **`VERIFIED_VIA_CKPA110_PR107`** (`2026-12-17`) |
 | **`[S4]` Independent QA Lead** | **Phạm Quý Hải** | Xác nhận số liệu `Raw System Output` khớp gói `sanitized output` (`CKPA-106`, `Done`) | `VERIFIED_VIA_CKPA106` (`2026-12-17`) |
