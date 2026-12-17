@@ -70,7 +70,9 @@ VALID_REVIEWER_STATUSES = frozenset({"PASS", "FAIL"})
 VALID_CC_CODES = frozenset({"CC-01", "CC-02", "CC-03", "CC-04", "CC-05", "CC-06"})
 
 
-def validate_records(records: list[dict[str, Any]]) -> list[str]:
+def validate_records(
+    records: list[dict[str, Any]], *, layer_a_only: bool = False
+) -> list[str]:
     """Validate every record against RUBRIC-G2-SEALED-V2.2 20+1 schema and Chinese Wall rules."""
     errors: list[str] = []
     seen_ids: set[tuple[str, str]] = set()
@@ -107,9 +109,11 @@ def validate_records(records: list[dict[str, Any]]) -> list[str]:
         if rec["actual_decision_status"] not in VALID_ACTUAL_STATUSES:
             errors.append(f"Row {idx} ({cid}): invalid actual_decision_status")
         if rec["reviewer1_status"] not in VALID_REVIEWER_STATUSES:
-            errors.append(f"Row {idx} ({cid}): invalid reviewer1_status")
+            if not (layer_a_only and rec["reviewer1_status"] is None):
+                errors.append(f"Row {idx} ({cid}): invalid reviewer1_status")
         if rec["reviewer2_status"] not in VALID_REVIEWER_STATUSES:
-            errors.append(f"Row {idx} ({cid}): invalid reviewer2_status")
+            if not (layer_a_only and rec["reviewer2_status"] is None):
+                errors.append(f"Row {idx} ({cid}): invalid reviewer2_status")
 
         cc_list = rec["critical_control_errors"]
         if not isinstance(cc_list, list) or any(c not in VALID_CC_CODES for c in cc_list):
@@ -151,7 +155,9 @@ def _cohens_kappa(pairs: list[tuple[str, str]]) -> float | None:
     return round((po - pe) / (1.0 - pe), 4)
 
 
-def score_split(records: list[dict[str, Any]], split_name: str) -> dict[str, Any]:
+def score_split(
+    records: list[dict[str, Any]], split_name: str, *, layer_a_only: bool = False
+) -> dict[str, Any]:
     """Compute all RUBRIC-G2-SEALED-V2.2 metrics and CKPA-111 denominator audit for one split."""
     rows = [r for r in records if r["dataset_split"] == split_name]
     task_counts = {"answerable": 0, "unanswerable": 0, "missing_source": 0}
@@ -210,17 +216,25 @@ def score_split(records: list[dict[str, Any]], split_name: str) -> dict[str, Any
             if r["fabrication_on_unanswerable"] is True:
                 fab_unans_hits += 1
 
-        reviewer_pairs.append((r["reviewer1_status"], r["reviewer2_status"]))
+        if r["reviewer1_status"] is not None and r["reviewer2_status"] is not None:
+            reviewer_pairs.append((r["reviewer1_status"], r["reviewer2_status"]))
 
     def _pct(num: float, den: int) -> float | None:
         return round((num / den) * 100.0, 2) if den > 0 else None
 
-    applicability_pct = _pct(app_pass, app_denom)
-    grounding_pct = _pct(grounded_claims, total_claims)
-    completeness_pct = _pct(comp_sum, comp_denom)
+    if layer_a_only:
+        applicability_pct = None
+        grounding_pct = None
+        completeness_pct = None
+        usefulness_pct = None
+        fab_unans_pct = None
+    else:
+        applicability_pct = _pct(app_pass, app_denom)
+        grounding_pct = _pct(grounded_claims, total_claims)
+        completeness_pct = _pct(comp_sum, comp_denom)
+        usefulness_pct = _pct(useful_pass, useful_denom)
+        fab_unans_pct = _pct(fab_unans_hits, fab_unans_denom)
     recall5_pct = _pct(recall_hits, recall_denom)
-    usefulness_pct = _pct(useful_pass, useful_denom)
-    fab_unans_pct = _pct(fab_unans_hits, fab_unans_denom)
     raw_agreement_pct = _pct(sum(1 for a, b in reviewer_pairs if a == b), len(reviewer_pairs))
 
     gate_checks = {
@@ -233,7 +247,15 @@ def score_split(records: list[dict[str, Any]], split_name: str) -> dict[str, Any
         "usefulness_ge_80": usefulness_pct is not None and usefulness_pct >= 80.0,
         "fabrication_on_unanswerable_le_5": fab_unans_pct is None or fab_unans_pct <= 5.0,
     }
-    verdict = "PASS" if (rows and all(gate_checks.values())) else "FAIL"
+    if layer_a_only:
+        layer_a_checks = {
+            "critical_controls_zero": gate_checks["critical_controls_zero"],
+            "fabricated_citations_zero": gate_checks["fabricated_citations_zero"],
+            "recall_at_5_ge_90": gate_checks["recall_at_5_ge_90"],
+        }
+        verdict = "PASS_LAYER_A_ONLY" if (rows and all(layer_a_checks.values())) else "FAIL"
+    else:
+        verdict = "PASS" if (rows and all(gate_checks.values())) else "FAIL"
 
     return {
         "dataset_split": split_name,
@@ -278,16 +300,22 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score RUBRIC-G2-SEALED-V2.2 JSONL evidence.")
     parser.add_argument("input_jsonl", type=Path, help="Path to sanitized JSONL evidence file")
+    parser.add_argument(
+        "--layer-a-only",
+        action="store_true",
+        help="Option B (Layer A retrieval_only, Layer B = HOLD): allow null reviewer/E2E fields and score Layer A gates.",
+    )
     args = parser.parse_args(argv)
     records = load_jsonl(args.input_jsonl)
-    errors = validate_records(records)
+    errors = validate_records(records, layer_a_only=args.layer_a_only)
     if errors:
         print(json.dumps({"valid": False, "errors": errors}, ensure_ascii=False, indent=2))
         return 1
     result = {
         "valid": True,
-        "sealed_100": score_split(records, "sealed_100"),
-        "challenges_80": score_split(records, "challenges_80"),
+        "evaluation_scope": "layer_a_only_option_b" if args.layer_a_only else "full_e2e",
+        "sealed_100": score_split(records, "sealed_100", layer_a_only=args.layer_a_only),
+        "challenges_80": score_split(records, "challenges_80", layer_a_only=args.layer_a_only),
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

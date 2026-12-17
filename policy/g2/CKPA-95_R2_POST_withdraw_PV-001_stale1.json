@@ -1,0 +1,12 @@
+{
+    "policy_version_id": "PV-001",
+    "status": "withdrawn",
+    "stale_answers_marked": 1,
+    "cache_purge_deadline_seconds": 300,
+    "change_impact_report_id": "IMP-D32E2E389F064A0F",
+    "cache_purge_duration_seconds": 0.014391,
+    "cache_purge_completed_at": "2026-12-10T16:37:01.122972+07:00",
+    "worker_duration_seconds": 0.014391,
+    "end_to_end_duration_seconds": 0.152161,
+    "cache_purge_source": "celery_worker"
+}

@@ -1,0 +1,253 @@
+{
+  "ticket": "CKPA-113",
+  "criterion": "G2-AC08 (Training 6 Modules & 20 Named Users IAM Readiness)",
+  "baseline_tag": "v0.3.7-g2-rc",
+  "baseline_commit": "f1e51191203e9142bf54148af5a2fb0da2d241b1",
+  "executed_at_vn": "2026-12-10T23:48:51.608026+07:00",
+  "modules": {
+    "HP-01_governing_date": {
+      "future_preview_reader_http": 403,
+      "future_preview_body": {
+        "error_code": "ACCESS_DENIED",
+        "detail": "FUTURE_PREVIEW_FORBIDDEN: Chỉ Policy Owner, Steward hoặc Administrator mới được xem trước chính sách chưa hiệu lực (SEC 01).",
+        "request_id": "1cc3c37b35714a52"
+      },
+      "historical_http": 200,
+      "historical_answer_id": "ANS-647A86C20D",
+      "historical_status": "hold",
+      "historical_is_historical": true,
+      "governing_date": "2026-10-15"
+    },
+    "HP-02_citation_first_and_refresh": {
+      "answer_id": "ANS-3524218586",
+      "status": "answered_with_conditions",
+      "guidance_word_count": 138,
+      "citations_count": 1,
+      "critical_fields_count": 5,
+      "o1_enabled": false,
+      "verify_http": 200,
+      "verify_body": {
+        "is_valid": false,
+        "stale": true,
+        "verified_citations_count": 0,
+        "errors": [
+          "Submitted citations do not match the stored answer package."
+        ],
+        "active_view_refresh_interval_seconds": 60
+      },
+      "o1_import_http": 403
+    },
+    "HP-03_5_knw07_flags": {
+      "submitted_count": 5,
+      "all_auto_applied_false": true,
+      "ids": [
+        "FBK-55A0AA1AF5",
+        "FBK-A1E911EDB6",
+        "FBK-71BEFBFC90",
+        "FBK-261B33CEA6",
+        "FBK-665DB92382"
+      ]
+    },
+    "HP-06_pilot_effort": {
+      "id": "EFF-47965EF3A3",
+      "task_id": "TRAIN-HP06-EFFORT",
+      "answer_package_id": "ANS-3524218586",
+      "actor_id": "p4-tra-my",
+      "pilot_arm": "arm_b_ckpa",
+      "outcome": "resolved",
+      "lookup_seconds": 35,
+      "verify_seconds": 25,
+      "manual_rework_seconds": 0,
+      "total_seconds": 60,
+      "is_lost_effort": false,
+      "note": "Thực hành đào tạo CKPA-113 Học phần 6 ghi nhận Observed Effort (T1..T6).",
+      "created_at": "2026-12-10T23:49:11.934987+07:00"
+    },
+    "HP-04_local_referral_3states": {
+      "referral_id": "REF-5A95A74DBF",
+      "states_verified": [
+        "referred",
+        "owner_responded",
+        "closed"
+      ]
+    },
+    "HP-06_export_csv": {
+      "http_status": 200,
+      "rows_including_header": 2
+    }
+  },
+  "iam_20_named_users": {
+    "verified_count": 20,
+    "users": [
+      {
+        "user_id": "p1-my-van",
+        "email": "my.van@songnhat.vn",
+        "roles": [
+          "policy_owner",
+          "reader"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p2-huu-tai",
+        "email": "huu.tai@songnhat.vn",
+        "roles": [
+          "policy_owner"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p3-chi-kha",
+        "email": "chi.kha@songnhat.vn",
+        "roles": [
+          "steward"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p4-tra-my",
+        "email": "tra.my@songnhat.vn",
+        "roles": [
+          "reader"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p5-anh-khoa",
+        "email": "anh.khoa@songnhat.vn",
+        "roles": [
+          "administrator",
+          "privacy_security_owner"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "s1-hoang-tien",
+        "email": "[REDACTED_SUPPLIER_DOMAIN]",
+        "roles": [
+          "reader"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "s2-quoc-hung",
+        "email": "[REDACTED_SUPPLIER_DOMAIN]",
+        "roles": [
+          "steward"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "s3-yen-nhi",
+        "email": "[REDACTED_SUPPLIER_DOMAIN]",
+        "roles": [
+          "reader"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "s4-quy-hai",
+        "email": "[REDACTED_SUPPLIER_DOMAIN]",
+        "roles": [
+          "independent_evaluator"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "s5-ngoc-duy",
+        "email": "[REDACTED_SUPPLIER_DOMAIN]",
+        "roles": [
+          "administrator"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p2-sub-quoting",
+        "email": "sub.quoting@songnhat.vn",
+        "roles": [
+          "policy_owner"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p2-sub-custinfo",
+        "email": "sub.custinfo@songnhat.vn",
+        "roles": [
+          "policy_owner"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p2-sub-warranty",
+        "email": "sub.warranty@songnhat.vn",
+        "roles": [
+          "policy_owner"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p3-rec-steward-01",
+        "email": "steward.rec01@songnhat.vn",
+        "roles": [
+          "steward"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p3-rec-steward-02",
+        "email": "steward.rec02@songnhat.vn",
+        "roles": [
+          "reader",
+          "steward"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p4-staff-sales-01",
+        "email": "staff.sales01@songnhat.vn",
+        "roles": [
+          "reader"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p4-staff-sales-02",
+        "email": "staff.sales02@songnhat.vn",
+        "roles": [
+          "reader"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p4-staff-cs-01",
+        "email": "staff.cs01@songnhat.vn",
+        "roles": [
+          "reader"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p4-staff-warranty-01",
+        "email": "staff.warranty01@songnhat.vn",
+        "roles": [
+          "reader"
+        ],
+        "http_status": 200
+      },
+      {
+        "user_id": "p4-staff-warranty-02",
+        "email": "staff.warranty02@songnhat.vn",
+        "roles": [
+          "reader"
+        ],
+        "http_status": 200
+      }
+    ]
+  },
+  "s4_effort_sod_check": {
+    "http_status": 403,
+    "body": {
+      "detail": "Independent evaluator cannot submit pilot effort logs (SoD RULE-11-05)."
+    }
+  }
+}

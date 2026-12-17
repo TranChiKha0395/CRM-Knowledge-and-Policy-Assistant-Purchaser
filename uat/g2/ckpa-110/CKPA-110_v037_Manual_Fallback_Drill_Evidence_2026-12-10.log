@@ -1,0 +1,18 @@
+[2026-12-10T21:13:23.780497+07:00] START CKPA-110 Manual Fallback Drill (OPS 05) on v0.3.7-g2-rc (f1e5119)
+[2026-12-10T21:13:24.085251+07:00] PRECHECK PASS: health=200, isolated=True, initial_emergency_disabled=False
+[2026-12-10T21:13:24.101766+07:00] STEP 1 PASS: Emergency Disable enabled in 0.0072s (<5s SLA), verified state=True, s5_logout=200
+[2026-12-10T21:13:24.130443+07:00] 5/5 Purchaser Rep Users logged in concurrently (U1..U5)
+[2026-12-10T21:13:24.287283+07:00] STEP 2 [U1 p4-tra-my]: answer=hold (llm_calls=0), passages_csv=75x21, critical_fields_csv=26x23, PASS=True
+[2026-12-10T21:13:24.296910+07:00] STEP 3 [U1 p4-tra-my]: referral created id=REF-0B47E9E20E status=referred (9.58ms)
+[2026-12-10T21:13:24.408918+07:00] STEP 2 [U2 p1-my-van]: answer=hold (llm_calls=0), passages_csv=96x21, critical_fields_csv=40x23, PASS=True
+[2026-12-10T21:13:24.418099+07:00] STEP 3 [U2 p1-my-van]: referral created id=REF-4454497011 status=referred (9.13ms)
+[2026-12-10T21:13:24.476525+07:00] STEP 2 [U3 p2-huu-tai]: answer=hold (llm_calls=0), passages_csv=96x21, critical_fields_csv=40x23, PASS=True
+[2026-12-10T21:13:24.484703+07:00] STEP 3 [U3 p2-huu-tai]: referral created id=REF-4CD4190E55 status=referred (8.13ms)
+[2026-12-10T21:13:24.544886+07:00] STEP 2 [U4 p3-chi-kha]: answer=hold (llm_calls=0), passages_csv=96x21, critical_fields_csv=40x23, PASS=True
+[2026-12-10T21:13:24.552205+07:00] STEP 3 [U4 p3-chi-kha]: referral created id=REF-73EB55B03B status=referred (7.28ms)
+[2026-12-10T21:13:24.614032+07:00] STEP 2 [U5 p5-anh-khoa]: answer=hold (llm_calls=0), passages_csv=96x21, critical_fields_csv=40x23, PASS=True
+[2026-12-10T21:13:24.620998+07:00] STEP 3 [U5 p5-anh-khoa]: referral created id=REF-9D025881B8 status=referred (6.92ms)
+[2026-12-10T21:13:24.637999+07:00] STEP 3b [P2 p2-huu-tai]: KNW 05 3-state transition on REF-0B47E9E20E -> owner_responded -> closed PASS=True
+[2026-12-10T21:13:24.678142+07:00] 5/5 Rep Users logout HTTP statuses: {'p4-tra-my': 200, 'p1-my-van': 200, 'p2-huu-tai': 200, 'p3-chi-kha': 200, 'p5-anh-khoa': 200}
+[2026-12-10T21:13:25.055190+07:00] STEP 4 PASS: Service restored in 0.0075s (emergency_disabled=False), health=200, audit_events=3, cleanup='DELETE 5', s5_logout=200
+[2026-12-10T21:13:25.062969+07:00] OVERALL VERDICT: PASS

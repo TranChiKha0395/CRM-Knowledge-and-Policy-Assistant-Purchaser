@@ -1,0 +1,296 @@
+{
+  "ticket": "CKPA-110",
+  "criterion": "G2-AC08 / OPS 05 & KNW 05",
+  "baseline_tag": "v0.3.7-g2-rc",
+  "baseline_commit": "f1e51191203e9142bf54148af5a2fb0da2d241b1",
+  "executed_at_vn": "2026-12-10T23:18:12.396662+07:00",
+  "scope": "Base Scope (O1=OFF, 0% Sealed data; Part A 100 Sealed remains PENDING_S4_OUTPUT)",
+  "steps": {
+    "step1_emergency_disable_on": {
+      "http_status": 200,
+      "duration_ms": 44.91,
+      "response": {
+        "disabled": true,
+        "reason": "CKPA-110 G2-AC08 live Manual Fallback Drill (P4 + 5 Rep Users + S5)",
+        "actor_id": "s5-ngoc-duy",
+        "cache_key": "ckpa:emergency_disable",
+        "redis_persisted": true,
+        "fallback_mode": "manual_search_and_referral",
+        "manual_search_endpoint": "/api/v1/retrieval/search",
+        "referral_endpoint": "/api/v1/referral",
+        "elapsed_seconds": 0.019854,
+        "within_5s_sla": true,
+        "updated_at_vn": "2026-12-10T23:18:12.679191+07:00"
+      },
+      "verified_state": {
+        "disabled": true,
+        "reason": "CKPA-110 G2-AC08 live Manual Fallback Drill (P4 + 5 Rep Users + S5)",
+        "actor_id": "s5-ngoc-duy",
+        "updated_at_vn": "2026-12-10T23:18:12.679191+07:00",
+        "fallback_mode": "manual_search_and_referral",
+        "manual_search_endpoint": "/api/v1/retrieval/search",
+        "referral_endpoint": "/api/v1/referral",
+        "source": "redis"
+      }
+    },
+    "step2_step3_5_rep_users": [
+      {
+        "rep_code": "U1",
+        "user_id": "p4-tra-my",
+        "name": "Ngô Thị Trà My",
+        "role": "reader",
+        "answer_fail_closed": {
+          "http_status": 200,
+          "answer_id": "ANS-B4FA67CE7F",
+          "status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "citations_count": 0,
+          "o1_enabled": false,
+          "duration_ms": 62.66
+        },
+        "manual_csv_fallback": {
+          "passages_http": 200,
+          "passages_shape": "75x21",
+          "critical_fields_http": 200,
+          "critical_fields_shape": "26x23"
+        },
+        "local_referral": {
+          "http_status": 201,
+          "referral_id": "REF-5EB9011695",
+          "status": "referred",
+          "duration_ms": 24.96
+        }
+      },
+      {
+        "rep_code": "U2",
+        "user_id": "p1-my-van",
+        "name": "Vắn Mỹ Vân",
+        "role": "policy_owner",
+        "answer_fail_closed": {
+          "http_status": 200,
+          "answer_id": "ANS-7C89DB969D",
+          "status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "citations_count": 0,
+          "o1_enabled": false,
+          "duration_ms": 40.59
+        },
+        "manual_csv_fallback": {
+          "passages_http": 200,
+          "passages_shape": "96x21",
+          "critical_fields_http": 200,
+          "critical_fields_shape": "40x23"
+        },
+        "local_referral": {
+          "http_status": 201,
+          "referral_id": "REF-797102B509",
+          "status": "referred",
+          "duration_ms": 21.58
+        }
+      },
+      {
+        "rep_code": "U3",
+        "user_id": "p2-huu-tai",
+        "name": "Trương Đình Hữu Tài",
+        "role": "policy_owner",
+        "answer_fail_closed": {
+          "http_status": 200,
+          "answer_id": "ANS-BFDEE7B3FC",
+          "status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "citations_count": 0,
+          "o1_enabled": false,
+          "duration_ms": 107.87
+        },
+        "manual_csv_fallback": {
+          "passages_http": 200,
+          "passages_shape": "96x21",
+          "critical_fields_http": 200,
+          "critical_fields_shape": "40x23"
+        },
+        "local_referral": {
+          "http_status": 201,
+          "referral_id": "REF-42D7EA6A55",
+          "status": "referred",
+          "duration_ms": 40.23
+        }
+      },
+      {
+        "rep_code": "U4",
+        "user_id": "p3-chi-kha",
+        "name": "Trần Chí Kha",
+        "role": "steward",
+        "answer_fail_closed": {
+          "http_status": 200,
+          "answer_id": "ANS-910D90300A",
+          "status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "citations_count": 0,
+          "o1_enabled": false,
+          "duration_ms": 92.99
+        },
+        "manual_csv_fallback": {
+          "passages_http": 200,
+          "passages_shape": "96x21",
+          "critical_fields_http": 200,
+          "critical_fields_shape": "40x23"
+        },
+        "local_referral": {
+          "http_status": 201,
+          "referral_id": "REF-BE8929FB2A",
+          "status": "referred",
+          "duration_ms": 20.06
+        }
+      },
+      {
+        "rep_code": "U5",
+        "user_id": "p5-anh-khoa",
+        "name": "Nguyễn Anh Khoa",
+        "role": "administrator",
+        "answer_fail_closed": {
+          "http_status": 200,
+          "answer_id": "ANS-EB10BA610D",
+          "status": "hold",
+          "hold_reason": "OPS 05 Emergency Disable active; fail-closed HOLD enforced.",
+          "citations_count": 0,
+          "o1_enabled": false,
+          "duration_ms": 40.14
+        },
+        "manual_csv_fallback": {
+          "passages_http": 200,
+          "passages_shape": "96x21",
+          "critical_fields_http": 200,
+          "critical_fields_shape": "40x23"
+        },
+        "local_referral": {
+          "http_status": 201,
+          "referral_id": "REF-9B5E93B0B0",
+          "status": "referred",
+          "duration_ms": 24.68
+        }
+      }
+    ],
+    "step3_p2_3state_cycle": {
+      "referral_id": "REF-5EB9011695",
+      "owner_responded": {
+        "id": "REF-5EB9011695",
+        "task_id": "DRILL-CKPA110-U1",
+        "answer_package_id": null,
+        "requester_id": "p4-tra-my",
+        "owner_role": "policy_owner",
+        "target_owner": "Policy Owner",
+        "policy_family": "commercial_quoting_approval",
+        "question_summary": "Khách hàng B2B hỏi chiết khấu 8% trong khi AI tạm khóa — cần đối chiếu bảng giá & chuyển duyệt.",
+        "minimal_context": {},
+        "hold_reason": "OPS05_EMERGENCY_DISABLE_FALLBACK",
+        "status": "owner_responded",
+        "owner_response": "P2 đã tra cứu thủ công Policy_Corpus_G1_Full (POL-001 Điều 2.2): chiết khấu 8% trình Trưởng phòng Kinh doanh kèm bảng tính biên lợi nhuận (SLA 4 giờ làm việc).",
+        "owner_responded_at": "2026-12-10T16:18:14.211022Z",
+        "responded_by": "p2-huu-tai",
+        "resolution_note": null,
+        "closed_at": null,
+        "closed_by": null,
+        "created_at": "2026-12-10T16:18:12.999285Z"
+      },
+      "closed": {
+        "id": "REF-5EB9011695",
+        "task_id": "DRILL-CKPA110-U1",
+        "answer_package_id": null,
+        "requester_id": "p4-tra-my",
+        "owner_role": "policy_owner",
+        "target_owner": "Policy Owner",
+        "policy_family": "commercial_quoting_approval",
+        "question_summary": "Khách hàng B2B hỏi chiết khấu 8% trong khi AI tạm khóa — cần đối chiếu bảng giá & chuyển duyệt.",
+        "minimal_context": {},
+        "hold_reason": "OPS05_EMERGENCY_DISABLE_FALLBACK",
+        "status": "closed",
+        "owner_response": "P2 đã tra cứu thủ công Policy_Corpus_G1_Full (POL-001 Điều 2.2): chiết khấu 8% trình Trưởng phòng Kinh doanh kèm bảng tính biên lợi nhuận (SLA 4 giờ làm việc).",
+        "owner_responded_at": "2026-12-10T16:18:14.211022Z",
+        "responded_by": "p2-huu-tai",
+        "resolution_note": "Hoàn tất diễn tập Manual Fallback KNW 05 3 trạng thái cho U1 p4-tra-my.",
+        "closed_at": "2026-12-10T16:18:14.255765Z",
+        "closed_by": "p2-huu-tai",
+        "created_at": "2026-12-10T16:18:12.999285Z"
+      }
+    },
+    "step4_restore_and_audit": {
+      "http_status": 200,
+      "duration_ms": 11.38,
+      "response": {
+        "disabled": false,
+        "reason": "CKPA-110 G2-AC08 drill completed — restore normal AI workspace",
+        "actor_id": "s5-ngoc-duy",
+        "cache_key": "ckpa:emergency_disable",
+        "redis_persisted": true,
+        "fallback_mode": "normal",
+        "manual_search_endpoint": "/api/v1/retrieval/search",
+        "referral_endpoint": "/api/v1/referral",
+        "elapsed_seconds": 0.005139,
+        "within_5s_sla": true,
+        "updated_at_vn": "2026-12-10T23:18:14.370894+07:00"
+      },
+      "verified_state": {
+        "disabled": false,
+        "reason": "CKPA-110 G2-AC08 drill completed — restore normal AI workspace",
+        "actor_id": "s5-ngoc-duy",
+        "updated_at_vn": "2026-12-10T23:18:14.370894+07:00",
+        "fallback_mode": "normal",
+        "manual_search_endpoint": "/api/v1/retrieval/search",
+        "referral_endpoint": "/api/v1/referral",
+        "source": "redis"
+      },
+      "health_after": {
+        "status": "ok",
+        "version": "0.1.0",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "streaming_enabled": false,
+        "mounted_modules": 13,
+        "dependencies": {
+          "database": "ok",
+          "redis": "ok"
+        }
+      },
+      "recent_audit_count": 10
+    }
+  },
+  "precheck": {
+    "health": {
+      "status": "ok",
+      "version": "0.1.0",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "streaming_enabled": false,
+      "mounted_modules": 13,
+      "dependencies": {
+        "database": "ok",
+        "redis": "ok"
+      }
+    },
+    "iam_status": {
+      "app_env": "development",
+      "isolated_from_production": true,
+      "isolation_layers": {
+        "vpc": true,
+        "db": true,
+        "storage": true,
+        "keys": true
+      },
+      "llm_allow_training": false,
+      "llm_zero_data_retention": true,
+      "llm_telemetry_enabled": false,
+      "core_system_roles": [
+        "administrator",
+        "policy_owner",
+        "reader",
+        "steward"
+      ],
+      "named_users_count": 20,
+      "max_named_users": 20,
+      "active_sessions_count": 2,
+      "max_concurrent_sessions": 5,
+      "audit_events_count": 12
+    }
+  },
+  "total_drill_duration_seconds": 2.028,
+  "rto_target_seconds": 900,
+  "verdict": "PASS_PART_B_FALLBACK_DRILL"
+}

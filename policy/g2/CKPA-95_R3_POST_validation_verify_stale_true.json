@@ -1,0 +1,9 @@
+{
+    "is_valid": false,
+    "stale": true,
+    "verified_citations_count": 0,
+    "errors": [
+        "Answer package was marked stale by a KNW 04 source change."
+    ],
+    "active_view_refresh_interval_seconds": 60
+}

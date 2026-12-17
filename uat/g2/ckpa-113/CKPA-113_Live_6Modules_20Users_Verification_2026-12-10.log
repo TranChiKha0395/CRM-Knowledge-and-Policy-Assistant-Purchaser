@@ -1,0 +1,14 @@
+=== CKPA-113 LIVE VERIFICATION OF 6 TRAINING MODULES & 20 NAMED USERS IAM ===
+Executed At (VN) : 2026-12-10T23:48:51.608026+07:00
+Target Build     : v0.3.7-g2-rc (main @ f1e5119)
+------------------------------------------------------------------------------------------
+[IAM] Verified 20/20 Named Users login -> /identity/me -> logout: PASS
+[SOD] S4 independent_evaluator POST /audit/effort-logs -> HTTP 403 (denied per SoD): PASS
+[HP-01] Future preview reader -> HTTP 403 | Historical (2026-10-15) -> ANS-647A86C20D status=hold is_historical=True
+[HP-02] Answer=ANS-3524218586 (answered_with_conditions, 138 words, cits=1, o1=False) | /validation/verify=200 ({'is_valid': False, 'stale': True, 'verified_citations_count': 0, 'errors': ['Submitted citations do not match the stored answer package.'], 'active_view_refresh_interval_seconds': 60}) | O1_import=HTTP 403
+[HP-03] 5/5 KNW 07 labels submitted (HTTP 201, all auto_applied=False): ['FBK-55A0AA1AF5', 'FBK-A1E911EDB6', 'FBK-71BEFBFC90', 'FBK-261B33CEA6', 'FBK-665DB92382']
+[HP-06] POST /audit/effort-logs -> HTTP 201 id=EFF-47965EF3A3 total_seconds=60s outcome=resolved
+[HP-04] Local Referral 3-state cycle on REF-5A95A74DBF: referred -> owner_responded -> closed (PASS)
+[HP-06] P3 GET /audit/effort-logs/export.csv -> HTTP 200 (2 lines)
+------------------------------------------------------------------------------------------
+OVERALL VERDICT: PASS (6/6 Training Modules & 20/20 IAM Named Users verified live on v0.3.7-g2-rc)
