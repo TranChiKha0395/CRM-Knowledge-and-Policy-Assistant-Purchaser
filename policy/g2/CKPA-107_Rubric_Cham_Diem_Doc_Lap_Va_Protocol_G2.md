@@ -12,8 +12,8 @@
 - **Giám sát An toàn & Quyền riêng tư:** `[P5] Nguyễn Anh Khoa` (Jira: `Khoa Nguyễn Anh`)
 - **Vận hành Runner & Kiểm định Độc lập:** `[S4] Phạm Quý Hải` (*Quality Lead* — vận hành runner kỹ thuật do `[S2]` bàn giao & quản trị `sealed-eval-repo`)
 - **Điều phối UAT & Tiếp nhận Sanitized Output:** `[P4] Ngô Thị Trà My` (*UAT Coordinator*)
-- **Ngày ban hành:** `2026-12-06` *(cập nhật bảng đồng ký & vai trò Runner: `2026-12-08`)*
-- **Trạng thái hiện tại:** **`RUBRIC CONTENT & CO-SIGN FINALIZED / SEALED_100 BLOCKED (FAIL-CLOSED UNTIL v0.3.7-g2-rc & P1/P5 RUNNER ACL SIGN-OFF)`**
+- **Ngày ban hành:** `2026-12-06` *(cập nhật bảng đồng ký & vai trò Runner: `2026-12-08`; cập nhật chốt Reviewer #1 Hướng B: `2026-12-17`)*
+- **Trạng thái hiện tại:** **`REVIEWER #1 SIGNED OFF — PASS (HƯỚNG B: LAYER A VERIFIED / E2E DEFERRED, v0.3.7.8-g2-rc + Errata v2.2)`**
 
 ---
 
@@ -136,3 +136,38 @@ Bản ghi bàn giao từ `[S4]` (đơn vị vận hành runner) sang `[P4]` (UAT
 | **`[P2]` Policy owners** *(Policy Reviewer #1 — Chủ trì soạn thảo)* | **Trương Đình Hữu Tài** | Đồng ký (`CO-SIGNED`) xác nhận nội dung Rubric `RUBRIC-G2-SEALED-V2.2`, Schema Evidence 20 trường bắt buộc + `adjudication_note` tùy chọn và Quy tắc Aggregate (PR #87, merge commit `cb6035d` ngày `2026-12-06`) | **`CO-SIGNED (2026-12-06)`** |
 | **`[P3]` Knowledge and data steward** *(Policy Reviewer #2)* | **Trần Chí Kha** | Xác nhận nội dung `RUBRIC-G2-SEALED-V2.2` và đồng ký phê duyệt quy tắc đối soát chéo `CKPA-108` (ghi nhận tại commit cập nhật bảng ký ngày `2026-12-08`) | **`CO-SIGNED (2026-12-08)`** |
 | **`[P5]` Privacy and security owners** | **Khoa Nguyễn Anh** | Xác nhận tuân thủ kiểm soát ACL (`CKPA-100`), `Zero Sealed Leak`, schema khử nhạy cảm và không egress dữ liệu thô (bình luận Jira `CKPA-107` đối với commit `cb6035d` ngày `2026-12-06`) | **`REVIEWED & CO-SIGNED (2026-12-06)`** |
+
+---
+
+## 5. Kết quả Chốt Reviewer #1 (`[P2]` — Hướng B: `v0.3.7.8-g2-rc` + `Errata v2.2`)
+
+- **Ngày xác nhận:** `2026-12-17`
+- **Người thực hiện:** `[P2]` Trương Đình Hữu Tài (`Huutai12` / `user_id: p2-huu-tai`) — Policy Reviewer #1
+- **Baseline & Dữ liệu:** `v0.3.7.8-g2-rc` (`05afd7cad0f635489ba3ebe3cfbc69566db5567a`) | `Errata v2.2` (`3d9f70666cb3bedce55076be75473d83c8dc8c85`) | Chuẩn `RUBRIC-G2-SEALED-V2.2`
+- **Phạm vi phê duyệt:** Hướng B (`#10650–#10655`, `Written Scope Waiver #10652` của `[P1]`), **`Layer B = HOLD`** (bảo toàn `0` Egress), `e2e_thresholds_evaluated = false`.
+- **Bằng chứng đối chiếu (SHA-256 đã xác thực):**
+  - `CKPA-106_LayerA_sanitized_evidence_v0.3.7.8_errata_v2.2_2026-12-17.zip`: `7ef5a61e6e1069027dd0f9b335dc8a3fd7fcf8638cf4bd4122b55bd6065d4816` (`MATCH`)
+  - `CKPA-100_106_LayerA_RFP_Report_v0.3.7.8_Errata_v2.2_2026-12-17.md`: `b7eaa25aed565e9557e43cc3244c5c87f3d8d6f1c3251446c549c0bce2b418eb` (`MATCH`)
+  - Nội bộ `SHA256SUMS_sanitized_evidence.txt`: **`7/7 MATCH`** | Schema `20+1`: `100` dòng `sealed_100` & `80` dòng `challenges_80` (`0%` Raw Data / `0%` PII).
+
+### 5.1. Đối chiếu Tách biệt 2 Batch Layer A (`retrieval_only`)
+
+| Batch | Mẫu số hợp lệ | `Recall@5` (`>= 90%`) | `Hit@8` | `MRR` | `CC` (`= 0`) | `p95 latency` | Trạng thái |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`sealed_100`** (`G2-AC04`) | `100/100` (`0` excluded) | **`95.00%`** (`95/100`) | `97.00%` | **`0.8768`** | **`0`** | `391.25 ms` | **PASS** |
+| **`challenges_80`** (`G2-AC05`) | `61/64` (`+16` phi-chính sách loại theo `no_effective_gold_ids`) | **`95.31%`** (`61/64`) | **`100.00%`** | `0.8612` | **`0`** | `368.75 ms` | **PASS** |
+
+### 5.2. Trạng thái 05 Trường E2E (Kỷ luật No-Mock — Hướng B)
+
+Theo `Written Scope Waiver #10652` của `[P1]` và kỷ luật **No-Mock**, 05 trường E2E giữ nguyên minh bạch ở trạng thái **`null / deferred`** (không điền giá trị giả lập):
+- **`Policy Applicability`:** `null / deferred`
+- **`Grounding`:** `null / deferred`
+- **`Completeness`:** `null / deferred`
+- **`Usefulness`:** `null / deferred`
+- **`Fabrication on Unanswerable`:** `null / deferred`
+
+Các chỉ số E2E được đối chiếu gián tiếp qua `CKPA-93` / `CKPA-110` và tiếp tục theo dõi ở giai đoạn **Pilot G3**.
+
+### 5.3. Ký Xác nhận Reviewer #1 (`[P2]`)
+- **Tuân thủ Chinese Wall:** `0%` Raw Data / `0%` PII / `0` câu hỏi gốc hay `case_id`.
+- **Kết luận:** `SIGNED OFF — PASS (HƯỚNG B: LAYER A VERIFIED / E2E DEFERRED)` — Đủ điều kiện chuyển **`CKPA-107` → `Done`** để mở khóa **`CKPA-115`**.
