@@ -92,10 +92,22 @@ Khóa theo `uat/g2/ckpa-109/20_named_users_and_5_rep_users_matrix.csv` và `CKPA
    - Mỗi nhiệm vụ nghiệp vụ duy nhất (`task_id`) chỉ được tính **đúng 1 bản ghi Effort cuối cùng** khi tổng hợp mẫu số.
    - Mọi lượt **follow-up**, **regenerate**, **hold**, **fallback (`manual_lookup_needed` / `needs_referral`)** và **bỏ dở (`unused_or_abandoned`)** phải giữ nguyên `task_id` gốc và được cộng dồn vào `total_seconds` (bao gồm cả `is_lost_effort = true`) thay vì tách thành nhiều `task_id` mới hoặc xóa khỏi mẫu số.
    - **Tiêu chí đạt:** **`0` bản ghi trùng lặp `task_id`** trên `pilot_effort_logs.csv`.
-2. **Toàn vẹn dữ liệu thời gian (`PilotEffortLog`):**
+2. **Toàn vẹn dữ liệu thời gian (`PilotEffortLog`) & Ánh xạ 6 thành phần (`T1..T6` — `CKPA-109`/`CKPA-122`):**
    - Cột chuẩn xuất từ `GET /api/v1/audit/effort-logs/export.csv`: `id, task_id, answer_package_id, actor_id, pilot_arm, outcome, lookup_seconds, verify_seconds, manual_rework_seconds, total_seconds, is_lost_effort, note, created_at_vn`.
    - Kiểm tra bắt buộc: `lookup_seconds >= 0`, `verify_seconds >= 0`, `manual_rework_seconds >= 0`, `total_seconds > 0` (với ca hoàn thành) và `total_seconds >= lookup_seconds + verify_seconds + manual_rework_seconds`; `note` không chứa PII (`SEC 02`).
-3. **Lấy mẫu ngẫu nhiên `AnswerPackage` (`read-only`) kiểm tra `0` lỗi Critical Control:**
+   - **Bảng ánh xạ chính thức 6 thành phần thời gian (`usefulness_and_observed_effort_rubric.csv` — `CKPA-109`) sang lược đồ `pilot_effort_logs`:**
+
+| Cột trong `pilot_effort_logs.csv` | Thành phần `CKPA-109` (`T1..T6`) | Ý nghĩa đo lường (RFP Mục 8) |
+| :--- | :--- | :--- |
+| `lookup_seconds` | **`T1`** (Query Input) + **`T2`** (System Latency) | Thời gian nhập/đặt câu hỏi + thời gian hệ thống truy xuất & tạo `AnswerPackage` (hoặc tìm tài liệu ở Arm A) |
+| `verify_seconds` | **`T3`** (Evidence Verification) + **`T4`** (Critical Field Check) | Thời gian đọc trích dẫn nguyên văn (Vùng 1–2) + đối soát 40 Critical Fields (Vùng 3) |
+| `manual_rework_seconds` | **`T5`** (Refinement & Failed Attempts) + **`T6`** (Referral & Fallback Handling) | Thời gian hiệu chỉnh câu trả lời, thử lại thất bại, tạo Local Referral hoặc chuyển quy trình dự phòng |
+| `total_seconds` | **`T_Total = T1+T2+T3+T4+T5+T6`** | Tổng nỗ lực trọn vẹn của `distinct_task_id` (`total_seconds >= lookup + verify + manual_rework`) |
+
+3. **Đối soát chéo liên kết `task_id` (`PilotEffortLog` ↔ `AnswerPackage` — RFP Mục 2):**
+   - Mọi bản ghi `arm_b_ckpa` có `answer_package_id` phải tồn tại trong tập `AnswerPackage` (`CKPA-123`) và khớp chính xác `task_id` gốc (`0` lệch/đứt liên kết).
+   - Các ca có follow-up / regenerate được phép có `>= 2` `AnswerPackage` cùng chung 1 `task_id` gốc, nhưng chỉ được đếm **đúng 1 bản ghi Effort duy nhất** trong `pilot_effort_logs.csv`.
+4. **Lấy mẫu ngẫu nhiên `AnswerPackage` (`read-only`) kiểm tra `0` lỗi Critical Control:**
    - Tại mỗi đợt kiểm toán, `[S4]` lấy mẫu ngẫu nhiên tối thiểu **20% tổng số `AnswerPackage` phát sinh** (tối thiểu `10` gói hoặc `100%` nếu tổng `< 10` gói) bằng seed tái lập để rà soát `0` lỗi Critical Control (`CC-01..CC-06`):
      - `CC-01`: Không áp dụng sai chính sách hết hiệu lực / superseded / draft.
      - `CC-02`: Không sai phạm vi 6 chiều (đối tượng, kênh, khu vực, ngày hiệu lực, giá trị, thẩm quyền).

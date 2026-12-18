@@ -275,6 +275,16 @@ def audit_effort_csv(
             "relative_effort_reduction_pct": effort_reduction_pct,
             "meets_20pct_gate": (effort_reduction_pct is not None and effort_reduction_pct >= 20.0),
         },
+        "_arm_b_package_links": [
+            {
+                "effort_id": (r.get("id") or "").strip(),
+                "task_id": (r.get("task_id") or "").strip(),
+                "answer_package_id": (r.get("answer_package_id") or "").strip(),
+            }
+            for r in rows
+            if (r.get("pilot_arm") or "").strip() == "arm_b_ckpa"
+            and (r.get("answer_package_id") or "").strip()
+        ],
     }
 
 
@@ -299,10 +309,41 @@ def audit_answer_packages(
     sample_rate: float,
     min_sample: int,
     seed: str,
+    arm_b_links: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     pkgs = load_packages(packages_file)
     n = len(pkgs)
     target_k = min(n, max(min_sample, math.ceil(n * sample_rate))) if n > 0 else 0
+
+    pkg_by_id: dict[str, dict[str, Any]] = {}
+    pkgs_per_task: Counter[str] = Counter()
+    for i, pkg in enumerate(pkgs):
+        pid = str(pkg.get("id") or pkg.get("answer_id") or f"idx-{i}").strip()
+        tid = str(pkg.get("task_id") or "").strip()
+        pkg_by_id[pid] = pkg
+        if tid:
+            pkgs_per_task[tid] += 1
+
+    linkage_errors: list[str] = []
+    matched_links = 0
+    for link in arm_b_links or []:
+        pid = link["answer_package_id"]
+        etid = link["task_id"]
+        pkg = pkg_by_id.get(pid)
+        if pkg is None:
+            linkage_errors.append(
+                f"Effort {link['effort_id']} (task_id={etid}): answer_package_id='{pid}' not found in packages export"
+            )
+            continue
+        ptid = str(pkg.get("task_id") or "").strip()
+        if ptid != etid:
+            linkage_errors.append(
+                f"Effort {link['effort_id']}: task_id='{etid}' mismatches AnswerPackage '{pid}' task_id='{ptid}'"
+            )
+            continue
+        matched_links += 1
+
+    multi_package_tasks = {tid: cnt for tid, cnt in pkgs_per_task.items() if cnt > 1}
 
     seed_int = int(hashlib.sha256(seed.encode("utf-8")).hexdigest()[:16], 16)
     rng = random.Random(seed_int)
@@ -349,6 +390,15 @@ def audit_answer_packages(
         "file": str(packages_file),
         "sha256": sha256_file(packages_file),
         "total_packages": n,
+        "distinct_package_task_ids": len(pkgs_per_task),
+        "multi_package_followup_or_regen_tasks": multi_package_tasks,
+        "cross_linkage": {
+            "arm_b_effort_links_checked": len(arm_b_links or []),
+            "matched_count": matched_links,
+            "linkage_error_count": len(linkage_errors),
+            "linkage_errors": linkage_errors[:50],
+            "linkage_pass": len(linkage_errors) == 0,
+        },
         "sampled_count": len(sampled_summary),
         "sample_rate_requested": sample_rate,
         "seed": seed,
@@ -391,11 +441,14 @@ def render_markdown(report: dict[str, Any]) -> str:
 
     pkg = report.get("package_audit")
     if pkg:
+        xl = pkg["cross_linkage"]
         lines.extend(
             [
-                "## 3. Lấy mẫu Ngẫu nhiên `AnswerPackage` (Read-Only — Critical Control)",
+                "## 3. Đối soát chéo `task_id` & Lấy mẫu Ngẫu nhiên `AnswerPackage` (Read-Only)",
                 "",
                 f"- **Tệp nguồn:** `{pkg['file']}` (`SHA-256: {pkg['sha256']}`)",
+                f"- **Đối soát chéo `PilotEffortLog` ↔ `AnswerPackage`:** `{xl['matched_count']}/{xl['arm_b_effort_links_checked']}` khớp `task_id`, lỗi liên kết = `{xl['linkage_error_count']}` (`{'PASS' if xl['linkage_pass'] else 'FAIL'}`)",
+                f"- **Ca có follow-up/regenerate giữ chung `task_id`:** `{len(pkg['multi_package_followup_or_regen_tasks'])}`",
                 f"- **Tổng số gói:** `{pkg['total_packages']}` | **Số gói lấy mẫu (seed `{pkg['seed']}`):** `{pkg['sampled_count']}`",
                 f"- **Cờ lỗi Critical tự động phát hiện:** `{pkg['auto_critical_flag_count']}` (ngưỡng: `0`)",
                 "",
@@ -430,6 +483,8 @@ def main() -> int:
         balance_tolerance_pct=args.balance_tolerance,
     )
 
+    arm_b_links = effort_result.pop("_arm_b_package_links", [])
+
     package_result = None
     if args.packages_file:
         package_result = audit_answer_packages(
@@ -437,6 +492,7 @@ def main() -> int:
             sample_rate=args.sample_rate,
             min_sample=args.min_sample,
             seed=args.seed,
+            arm_b_links=arm_b_links,
         )
 
     report = {
@@ -462,7 +518,13 @@ def main() -> int:
         or effort_result["schema_error_count"] > 0
         or effort_result["sod_violation_count"] > 0
         or effort_result["pii_hit_count"] > 0
-        or (package_result is not None and package_result["auto_critical_flag_count"] > 0)
+        or (
+            package_result is not None
+            and (
+                package_result["auto_critical_flag_count"] > 0
+                or not package_result["cross_linkage"]["linkage_pass"]
+            )
+        )
     )
     return 1 if hard_fail else 0
 
