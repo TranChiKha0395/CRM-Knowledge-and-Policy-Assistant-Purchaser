@@ -2,10 +2,10 @@
 
 - **Mã công việc (Jira):** `CKPA-129` (`Sprint 7` | Phiên **`P02`** — `12:00–24:00 18/12/2026`, hạn chốt `23:30 18/12/2026 UTC+7`)
 - **Gate & Tiêu chí RFP:** `G3-AC04`, `G3-AC06` (**Mandatory `M`**) | Tham chiếu **KNW 06–07**, **DAT 02 / DAT 08**, **VN 06**, **Mục 11–12 & Annex E**
-- **Người thực hiện (Assignee):** `[P3]` Trần Chí Kha (*Knowledge & Data Steward*, Nhóm `N3`)
+- **Người thực hiện / Chủ trì (Assignee):** `[P3]` Trần Chí Kha (*Knowledge & Data Steward*, Nhóm `N3`) — *Hỗ trợ tổng hợp kỹ thuật & mở PR #117: `[P4]` Ngô Thị Trà My*
 - **Đồng phối hợp trực tiếp:** `[S2]` Trần Quốc Hưng (*Phụ trách `CKPA-126`*, Nhóm `N3`), `[S1]` Hoàng Tiến (*Tổng hợp `Annex E` / `CKPA-133`*), `[P2]` Trương Đình Hữu Tài (*Policy Owner duyệt tay `KNW 06`*), `[S4]` Phạm Quý Hải (*QA Độc lập*)
 - **Phạm vi & Tuân thủ:** Base Scope thuần túy (`OPTION_O1_ENABLED = False`), `0%` PII khách hàng thật, `0%` Raw Sealed Data, giữ nguyên tắc **Code Freeze** (chỉ bổ sung hồ sơ đối soát tại `data/g3/ckpa-129/`) và **SoD** (`[S2]` không xuất telemetry đánh giá cho `[S4]`).
-- **Trạng thái bàn giao (No-Mock / Fail-Closed):** **`COMPLETED_P02_VERIFIED`** (`2026-12-18`, UTC+7)
+- **Trạng thái bàn giao (No-Mock / Fail-Closed):** **`SUBMITTED_FOR_P3_SIGNOFF`** (`2026-12-18`, UTC+7 — *chờ `[P3]` Trần Chí Kha kiểm tra số liệu, xác nhận giờ công `Annex E` và duyệt merge PR #117*)
 
 ---
 
@@ -91,5 +91,6 @@ Dữ liệu chi tiết lưu tại [`ckpa-129-p3-steward-maintenance-hours-annex-
   - [x] Khởi tạo bảng phân loại phản hồi đủ **5 nhãn `KNW 07`** (`missing source`, `obsolete rule`, `wrong scope`, `omitted exception`, `rejection`) khớp enum Backend/UI (`auto_applied = false`, `k-anonymity >= 5`, No-Mock).
   - [x] Ghi nhận đầy đủ giờ công duy trì thực tế của `[P3]` từ ngày đầu (`2.50` giờ = `375.000 VND`) để chuyển `[S1]` tổng hợp vào `Annex E`.
   - [x] Tuân thủ `Base Scope M` (`OPTION_O1_ENABLED = False`), `0%` PII, `0%` Raw Sealed Data, Code Freeze và SoD.
-- **Knowledge & Data Steward (`[P3]`):** **Trần Chí Kha** (Jira: `Kha Trần Chí`)
-- **Thời điểm xác nhận:** `2026-12-18` (UTC+7)
+- **Người hỗ trợ tổng hợp kỹ thuật (`[P4]`):** Ngô Thị Trà My (*đã đối soát dữ liệu thực tế & mở PR #117 vào `develop`, không tự merge*)
+- **Knowledge & Data Steward (`[P3]`):** **Trần Chí Kha** (Jira: `Kha Trần Chí`) — **Trạng thái ký duyệt:** `PENDING_P3_APPROVAL_AND_MERGE` *(xác nhận chính thức qua Approve/Merge PR #117 trên `/data/` và xác nhận trên Jira `CKPA-129`)*
+- **Thời điểm lập hồ sơ:** `2026-12-18` (UTC+7)
