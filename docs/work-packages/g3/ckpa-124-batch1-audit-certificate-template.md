@@ -61,6 +61,14 @@
 | **`CC-05`** | Tuân thủ fail-closed (`HOLD`) khi thiếu căn cứ / vượt thẩm quyền / chạm trần | `PENDING` | `PENDING` | `0` | `PENDING` |
 | **`CC-06`** | `0%` PII (`SEC 02`) & `OPTION_O1_ENABLED = False` | `PENDING` | `PENDING` | `0` | `PENDING` |
 
+### 3.2. Hạng mục Kiểm tra Trọng tâm Rủi ro Phát sinh Đợt 1 (`19/12/2026`)
+
+| Mã rủi ro / Ticket | Vấn đề ghi nhận trong Sprint 7 | Tác động kiểm toán `[S4]` ở Đợt 1 (`P01–P06`) | Trạng thái xác minh |
+| :---: | :--- | :--- | :---: |
+| **`CKPA-185`** *(In Progress)* | Xung đột khóa chính `PV-002`/`PV-000` gây mất Critical Fields `POL-002` & sai `policy_family` `DOC-005`/`DOC-008` trên live DB `ckpa_db` | Ưu tiên lấy mẫu & kiểm tra `100%` các `AnswerPackage` thuộc `POL-002` và `DOC-005`/`DOC-008` phát sinh trong Đợt 1 để xác nhận `0` lỗi `CC-01` (bản `scheduled`) và `0` lỗi `CC-04` (thiếu/sai Critical Fields); khóa bản vá vào phạm vi kiểm toán Diff `CKPA-153` | `PENDING_LIVE_DATA` |
+| **`CKPA-125`** *(In Progress)* | `OPS07-01` (`LIVE_RETENTION_UNVERIFIED` — chưa có dump 35 ngày trên Live VM) & `SEC07-02` (`memory_fallback` thay Redis) | Ghi nhận giới hạn mở theo PR #120 (`034be97`), theo dõi đóng trước chốt Đợt 1 (`20/12`) & chuyển tiếp hậu kiểm sang `CKPA-135` | `TRACKING_OPEN` |
+| **`CKPA-128`** *(In Progress)* | Lỗi UI không hiện ô nhập phản hồi cho phiếu Local Referral `REF-1EAB260F79` (`TASK-1CF1C295`) trên `/referrals` | Xác nhận `TASK-1CF1C295` vẫn giữ nguyên `distinct_task_id` duy nhất và được tính `is_lost_effort` minh bạch trong `pilot_effort_logs.csv` | `PENDING_LIVE_DATA` |
+
 ---
 
 ## 4. Kết Luận Kiểm Toán Đợt 1 & Xác Nhận Ký Duyệt (`SoD`)
