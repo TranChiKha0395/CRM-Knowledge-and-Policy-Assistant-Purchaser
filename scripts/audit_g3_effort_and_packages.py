@@ -84,10 +84,20 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+LIVE_SERVER_REP_USER_SLUGS: set[str] = {
+    "p1-my-van",
+    "p2-huu-tai",
+    "p3-chi-kha",
+    "p4-tra-my",
+    "p5-anh-khoa",
+}
+
+
 def load_allowed_rep_users(rep_users_csv: Path | None) -> set[str]:
+    allowed: set[str] = set(LIVE_SERVER_REP_USER_SLUGS)
     if not rep_users_csv or not rep_users_csv.exists():
-        return {"SN-USR-01", "SN-USR-02", "SN-USR-03", "SN-USR-04", "SN-USR-05"}
-    allowed: set[str] = set()
+        allowed.update({"SN-USR-01", "SN-USR-02", "SN-USR-03", "SN-USR-04", "SN-USR-05"})
+        return allowed
     with rep_users_csv.open("r", encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             is_rep = str(row.get("Is_Purchaser_Rep_User", "")).strip().upper() == "TRUE"
