@@ -1,0 +1,17 @@
+id,task_id,answer_package_id,actor_id,pilot_arm,outcome,lookup_seconds,verify_seconds,manual_rework_seconds,total_seconds,is_lost_effort,note,created_at_vn
+EFF-D7DE9FA969,TASK-G3-ARMA-P03-U05-003,,p5-anh-khoa,arm_a_manual,resolved,180,120,0,300,false,prep=0.38m; offtab=0.0m; ref=DOC-003 (Doi moi bao hanh loi 7 ngay dau),2026-12-19T11:26:07.066328+07:00
+EFF-4E7A62C2ED,TASK-G3-ARMA-P03-U05-002,,p5-anh-khoa,arm_a_manual,resolved,120,60,0,180,false,prep=0.47m; offtab=0.0m; ref=DOC-002 (Ngoai le thoi han thanh toan KH VIP),2026-12-19T11:26:06.970018+07:00
+EFF-E70F8E8F3C,TASK-G3-ARMA-P03-U05-001,,p5-anh-khoa,arm_a_manual,resolved,150,90,0,240,false,prep=0.57m; offtab=0.0m; ref=DOC-002 (Chiet khau 12% B2B),2026-12-19T11:26:06.873195+07:00
+EFF-69A3B1607A,TASK-G3-ARMA-P03-U03-002,,p2-huu-tai,arm_a_manual,resolved,28,33,0,61,false,prep=1.0m; offtab=0.5m; ref=DOC-006 PAS-055 (HDNT-04-02),2026-12-19T11:22:53.377155+07:00
+EFF-9724E76A0C,TASK-G3-ARMA-P03-U03-001,,p2-huu-tai,arm_a_manual,resolved,25,50,0,75,false,prep=1.0m; offtab=0.5m; ref=DOC-007 PAS-058 (NOTE-SYN-001),2026-12-19T11:22:53.287906+07:00
+EFF-CDE43FC48A,TASK-6E28CF89,ANS-F486159580,p2-huu-tai,arm_b_ckpa,resolved,7,63,120,190,true,offtab=0.5m,2026-12-19T10:22:48.052861+07:00
+EFF-C2BE4766BF,TASK-D85E6E18,ANS-1A7B823ACE,p2-huu-tai,arm_b_ckpa,resolved,7,69,0,76,false,prep=1.0m,2026-12-19T10:20:10.593199+07:00
+EFF-3FF52C50E6,TASK-369BC867,ANS-19FB3E01F8,p2-huu-tai,arm_b_ckpa,resolved,10,74,0,84,false,,2026-12-19T10:17:16.605257+07:00
+EFF-7161CA0CD5,TASK-1CF1C295,ANS-EEF9B02AF4,p2-huu-tai,arm_b_ckpa,manual_lookup_needed,9,111,0,120,true,,2026-12-19T10:10:13.444887+07:00
+EFF-3CD9460B90,TASK-5A10032C,ANS-84E1AA9E2A,p5-anh-khoa,arm_b_ckpa,resolved,8,104,0,112,false,,2026-12-19T09:48:35.439091+07:00
+EFF-9496A12059,TASK-3DC92C97,ANS-99CF4D3A00,p5-anh-khoa,arm_b_ckpa,resolved,6,80,0,86,false,,2026-12-19T09:45:30.281216+07:00
+EFF-ED88500D53,TASK-C8891A43,ANS-C82DD63400,p5-anh-khoa,arm_b_ckpa,manual_lookup_needed,8,260,0,268,true,,2026-12-19T09:42:16.497827+07:00
+EFF-105C8D2738,TASK-G3-ARMA-P03-U01-002,,p4-tra-my,arm_a_manual,resolved,150,80,0,230,false,prep=1.0m; offtab=0.5m; ref=DOC-003 PAS-023 CF-009,2026-12-19T09:29:04.089380+07:00
+EFF-65D1ED4458,TASK-G3-ARMA-P03-U01-001,,p4-tra-my,arm_a_manual,resolved,185,95,0,280,false,prep=1.5m; offtab=0.5m; ref=DOC-003 PAS-021/022 CF-009,2026-12-19T09:29:03.902711+07:00
+EFF-117B6CEA82,TASK-B88B0E01,ANS-13430D4950,p4-tra-my,arm_b_ckpa,needs_referral,6,20,60,86,true,prep=1.0m; offtab=0.5m,2026-12-19T09:27:58.876854+07:00
+EFF-A45858A69B,TASK-59DAB348,ANS-2D3BDCD596,p4-tra-my,arm_b_ckpa,resolved,8,30,0,38,false,prep=1.0m; offtab=0.5m,2026-12-19T09:27:11.741509+07:00
