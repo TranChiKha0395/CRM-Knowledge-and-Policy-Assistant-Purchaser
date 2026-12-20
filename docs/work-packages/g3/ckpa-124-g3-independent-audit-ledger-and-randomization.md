@@ -8,7 +8,7 @@
 > **Hạn chốt Đợt 1 (Sprint 7):** `23:30 20/12/2026 (UTC+7)` | **Ngày lập sổ kiểm toán:** `18/12/2026 (UTC+7)`  
 > **Tiêu chí Cổng G3:** `G3-AC01`, `G3-AC02` *(Mandatory `M`, No Metric Dilution)*  
 > **Tham chiếu RFP:** Mục 2 (*Pilot boundaries & follow-up/regeneration task linkage*), Mục 8 (*Effort gate & Critical gates*), Mục 11 (*SoD*), Waiver `CKPA-G3-WAIVER-2026-12-18`  
-> **Trạng thái văn kiện (Fail-Closed & No-Mock):** **`SETUP_READY_PRE_EXECUTION — PENDING_CKPA133_WAIVER_SYNC_AND_BATCH1_LIVE_DATA`**
+> **Trạng thái văn kiện (Fail-Closed & No-Mock):** **`BATCH1_AUDITED_PASS — ACTIVE_THROUGH_P20`** *(Đã hoàn tất & ký [Phiếu Kiểm toán Đợt 1 (`P01–P06`)](./ckpa-124-batch1-audit-certificate.md) ngày `20/12/2026`; giữ `PENDING_EXECUTION` cho các phiên `P07–P20` chưa diễn ra)*
 
 ---
 
@@ -122,10 +122,8 @@ Khóa theo `uat/g2/ckpa-109/20_named_users_and_5_rep_users_matrix.csv` và `CKPA
 
 | Đợt / Sprint | Phiên | Ngày (`UTC+7`) | Trạng thái vận hành | `distinct_task_id` trùng | Cân bằng Arm A / B | Mẫu `AnswerPackage` kiểm toán | Lỗi Critical Control | Ghi chú `[S4]` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Đợt 1 (Sprint 7 — `CKPA-124`)** | `P01–P02` | `18/12/2026` | `PENDING_EXECUTION` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | Chờ `CKPA-133` chốt Waiver 20 phiên & mở P01 |
-| **Đợt 1 (Sprint 7 — `CKPA-124`)** | `P03–P04` | `19/12/2026` | `PENDING_EXECUTION` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | Chờ dữ liệu `CKPA-122` & `CKPA-123` |
-| **Đợt 1 (Sprint 7 — `CKPA-124`)** | `P05–P06` | `20/12/2026` | `PENDING_EXECUTION` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | Chốt Phiếu Kiểm toán Đợt 1 trước `23:30 20/12` |
-| **Đợt 2 (Sprint 8 — `CKPA-135`)** | `P07–P10` | `21–22/12/2026` | `PENDING_EXECUTION` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | Mốc Kiểm toán Giữa kỳ 10/20 phiên (`23:30 22/12`) |
+| **Đợt 1 (Sprint 7 — `CKPA-124`)** | `P01–P06` | `18–20/12/2026` | **`AUDITED_PASS`** | **`0`** *(`31/31` & `44/44` & `47/47`)* | **`15A / 16B` (`48.39% / 51.61%`)** | **`10/16` mẫu (`62.5%`) + `23/23` `CKPA-123` + `4/4` `CKPA-128`** | **`0`** | Đã ký [Phiếu Kiểm toán Đợt 1](./ckpa-124-batch1-audit-certificate.md) (`20/12/2026`); tách minh bạch `16` ca test/P06 (`13` `[P5]` + `3` `[P1]`); `CKPA-185`/`128` đã đóng |
+| **Đợt 2 (Sprint 8 — `CKPA-135`)** | `P07–P10` | `21–22/12/2026` | `PENDING_EXECUTION` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | Mốc Kiểm toán Giữa kỳ 10/20 phiên (`23:30 22/12`); hậu kiểm nguyên JSON DB `4` ca P06 từ gói `[S5]` |
 | **Đợt 2 (Sprint 8)** | `P11–P14` | `23–24/12/2026` | `PENDING_EXECUTION` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | Sau Mid-Pilot Review P11 (`23/12`) |
 | **Đợt 3 (Sprint 9 — `CKPA-149`)** | `P15–P20` | `25–27/12/2026` | `PENDING_EXECUTION` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | Chốt Chứng nhận Độc lập `DEL 03` (`12:00 28/12`) |
 
