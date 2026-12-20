@@ -27,8 +27,9 @@
 | 1 | `effort-logs/export.csv` (20 phiên) | `CKPA-144` (`[P4]`) | `PENDING_CKPA144` | `PENDING` | `PENDING` |
 | 2 | Gói log bất biến 20 phiên & SLA `>= 99.5%` / Backup `35d` | `CKPA-147` (`[S5]`) | `PENDING_CKPA147` | `PENDING` | `PENDING` |
 | 3 | Telemetry Hold, Failure, `ANS 04` & Token 20 phiên | `CKPA-146` (`[S3]`) | `PENDING_CKPA146` | `PENDING` | `PENDING` |
-| 4 | Đối soát CSV Đợt 2 & Change Impact / Purge `<= 5p` | `CKPA-143` (`[P3]`) | `PENDING_CKPA143` | `PENDING` | `PENDING` |
-| 5 | Kiểm toán RBAC 20 Users, Audit Log & `SEC 08` | `CKPA-142` (`[P5]`) | `PENDING_CKPA142` | `PENDING` | `PENDING` |
+| 4 | Đối soát CSV Đợt 2 & Change Impact / Purge `<= 5p` | `CKPA-143` (`[S2]`) | `PENDING_CKPA143` | `PENDING` | `PENDING` |
+| 5 | Chốt 5 Nhãn `KNW 07`, Chủ đề lặp ẩn danh & Giờ `[P3]` (`P12`) | `CKPA-137` (`[P3]`) | `PENDING_CKPA137` | `PENDING` | `PENDING` |
+| 6 | Kiểm toán RBAC 20 Users, Audit Log & `SEC 08` | `CKPA-142` (`[P5]`) | `PENDING_CKPA142` | `PENDING` | `PENDING` |
 
 - **Lệnh chạy kiểm toán chính thức (`--stage final-del03`) sáng `28/12/2026`:**
   ```bash
