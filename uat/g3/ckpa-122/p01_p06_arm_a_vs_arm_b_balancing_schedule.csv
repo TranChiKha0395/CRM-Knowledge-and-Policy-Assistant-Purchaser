@@ -1,0 +1,21 @@
+pilot_session,date_vn,session_window_vn,rsu_user_id,live_account_id,full_name,role_code,first_half_arm,second_half_arm,primary_policy_family,secondary_policy_family,target_min_tasks_session,execution_status,exception_note
+P03,2026-12-19,00:00-12:00,SN-USR-01,p4-tra-my,Ngô Thị Trà My,[P4],arm_b_ckpa,arm_a_manual,POL-001,POL-003,4,COMPLETED_4_OF_4_LIVE,2 arm_b_ckpa (TASK-59DAB348; TASK-B88B0E01) + 2 arm_a_manual (TASK-G3-ARMA-P03-U01-001..002)
+P03,2026-12-19,00:00-12:00,SN-USR-02,p1-my-van,Vắn Mỹ Vân,[P1],arm_a_manual,arm_b_ckpa,POL-001,POL-002,2,COMPLETED_6_OF_2_LIVE,3 arm_a_manual (TASK-G3-ARMA-P03-U02-001..003; EFF-0EE1015FAE; EFF-5790621B23; EFF-F5B2B394E2) + 3 arm_b_ckpa (TASK-9C5780D3; TASK-BAB6E8FE; TASK-7C0B9D53; EFF-307BF547A3; EFF-9023928A40; EFF-153F6E7012) - da doi soat /admin CSV (#10713)
+P03,2026-12-19,00:00-12:00,SN-USR-03,p2-huu-tai,Trương Đình Hữu Tài,[P2],arm_b_ckpa,arm_a_manual,POL-001,POL-002,4,COMPLETED_6_OF_4_LIVE,4 arm_b_ckpa (TASK-1CF1C295; TASK-369BC867; TASK-D85E6E18; TASK-6E28CF89) + 2 arm_a_manual (TASK-G3-ARMA-P03-U03-001..002; EFF-9724E76A0C; EFF-69A3B1607A) - da doi soat /admin CSV
+P03,2026-12-19,00:00-12:00,SN-USR-04,p3-chi-kha,Trần Chí Kha,[P3],arm_a_manual,arm_b_ckpa,POL-002,POL-003,4,DEFERRED_TO_P06_COMPLETED,Hoan tat du 6/6 slot Dot 1 (3 arm_a_manual + 3 arm_b_ckpa) tai Phien P06 20/12 va xuat /admin CSV (#10730)
+P03,2026-12-19,00:00-12:00,SN-USR-05,p5-anh-khoa,Nguyễn Anh Khoa,[P5],arm_b_ckpa,arm_a_manual,POL-002,POL-003,3,COMPLETED_6_OF_3_LIVE,3 arm_b_ckpa (TASK-C8891A43 HOLD; TASK-3DC92C97; TASK-5A10032C) + 3 arm_a_manual (TASK-G3-ARMA-P03-U05-001..003; EFF-E70F8E8F3C; EFF-4E7A62C2ED; EFF-D7DE9FA969) - da doi soat /admin CSV
+P04,2026-12-19,12:00-24:00,SN-USR-01,p4-tra-my,Ngô Thị Trà My,[P4],arm_a_manual,arm_b_ckpa,POL-002,POL-001,4,PENDING_P04_EXECUTION,
+P04,2026-12-19,12:00-24:00,SN-USR-02,p1-my-van,Vắn Mỹ Vân,[P1],arm_b_ckpa,arm_a_manual,POL-003,POL-001,2,PENDING_P04_EXECUTION,
+P04,2026-12-19,12:00-24:00,SN-USR-03,p2-huu-tai,Trương Đình Hữu Tài,[P2],arm_a_manual,arm_b_ckpa,POL-002,POL-001,4,PENDING_P04_EXECUTION,
+P04,2026-12-19,12:00-24:00,SN-USR-04,p3-chi-kha,Trần Chí Kha,[P3],arm_b_ckpa,arm_a_manual,POL-003,POL-002,4,PENDING_P04_EXECUTION,
+P04,2026-12-19,12:00-24:00,SN-USR-05,p5-anh-khoa,Nguyễn Anh Khoa,[P5],arm_a_manual,arm_b_ckpa,POL-003,POL-002,3,PENDING_P04_EXECUTION,
+P05,2026-12-20,00:00-12:00,SN-USR-01,p4-tra-my,Ngô Thị Trà My,[P4],arm_b_ckpa,arm_a_manual,POL-003,POL-001,4,PENDING_P05_EXECUTION,
+P05,2026-12-20,00:00-12:00,SN-USR-02,p1-my-van,Vắn Mỹ Vân,[P1],arm_a_manual,arm_b_ckpa,POL-002,POL-003,2,PENDING_P05_EXECUTION,
+P05,2026-12-20,00:00-12:00,SN-USR-03,p2-huu-tai,Trương Đình Hữu Tài,[P2],arm_b_ckpa,arm_a_manual,POL-001,POL-002,4,PENDING_P05_EXECUTION,
+P05,2026-12-20,00:00-12:00,SN-USR-04,p3-chi-kha,Trần Chí Kha,[P3],arm_a_manual,arm_b_ckpa,POL-001,POL-003,4,PENDING_P05_EXECUTION,
+P05,2026-12-20,00:00-12:00,SN-USR-05,p5-anh-khoa,Nguyễn Anh Khoa,[P5],arm_b_ckpa,arm_a_manual,POL-001,POL-003,3,PENDING_P05_EXECUTION,
+P06,2026-12-20,12:00-24:00,SN-USR-01,p4-tra-my,Ngô Thị Trà My,[P4],arm_a_manual,arm_b_ckpa,POL-001,POL-002,2,COMPLETED_6_OF_6_BATCH1_LIVE,Bo sung du 2 ca con lai Dot 1 (EFF-79DF1552D8 arm_b_ckpa + EFF-7CB2031F0B arm_a_manual) dat 6/6 (3A/3B = 50%/50%)
+P06,2026-12-20,12:00-24:00,SN-USR-02,p1-my-van,Vắn Mỹ Vân,[P1],arm_b_ckpa,arm_a_manual,POL-001,POL-003,2,COMPLETED_6_OF_6_BATCH1_LIVE,Da du 6/6 slot chuan tu 19/12; bo sung 3 ca daily P06 check chieu 20/12 (cho giai trinh 2 ca lookup=0s)
+P06,2026-12-20,12:00-24:00,SN-USR-03,p2-huu-tai,Trương Đình Hữu Tài,[P2],arm_a_manual,arm_b_ckpa,POL-002,POL-001,4,COMPLETED_6_OF_6_BATCH1_LIVE,Da du 6/6 slot Dot 1 tu 19/12 (2 arm_a_manual + 4 arm_b_ckpa); da dong 3/3 Local Referrals (CKPA-128 PR #119)
+P06,2026-12-20,12:00-24:00,SN-USR-04,p3-chi-kha,Trần Chí Kha,[P3],arm_b_ckpa,arm_a_manual,POL-002,POL-003,6,COMPLETED_6_OF_6_BATCH1_LIVE,3 arm_a_manual (EFF-0910640FC3; EFF-1915D44D50; EFF-D15F9F209A) + 3 arm_b_ckpa (EFF-345D10B75C; EFF-7374984A61; EFF-B3DB35062B) - dat 50%/50% (#10730)
+P06,2026-12-20,12:00-24:00,SN-USR-05,p5-anh-khoa,Nguyễn Anh Khoa,[P5],arm_a_manual,arm_b_ckpa,POL-003,POL-002,3,COMPLETED_6_OF_6_BATCH1_LIVE,Da du 6/6 slot chuan tu 19/12 (3A/3B); phat sinh them 13 ca kiem thu arm_b_ckpa sang 20/12 (tach rieng khoi 30 slot chuan de S4 doi soat CKPA-124)
