@@ -19,7 +19,7 @@
 | 2 | Nhật ký `PilotEffortLog` Đợt 1 (`export.csv`) | `CKPA-122` (`[P4]`) | `PENDING_CKPA122` | `PENDING` | `PENDING` |
 | 3 | Telemetry linkage `distinct_task_id` & tập `AnswerPackage` Đợt 1 | `CKPA-123` (`[S3]`) | `PENDING_CKPA123` | `PENDING` | `PENDING` |
 | 4 | Baseline Corpus 14/14 tệp (`Same Cleaned Corpus`) | `CKPA-117` / `CKPA-124` | `data/g1/*` (14/14 tệp) | `LOCKED_G3_ENTRY` | **VERIFIED_LOCKED** |
-| 5 | Lịch phân bổ ngẫu nhiên hóa chuẩn (`P01–P20`) | `CKPA-124` (`[S4]`) | `ckpa-124-randomization-schedule-p01-p20.csv` | `08d2dc117aa83c72f628f5f431d5b7c3aa179b2fb9bf09bab5895d11302ed180` | **VERIFIED_LOCKED** |
+| 5 | Lịch phân bổ ngẫu nhiên hóa chuẩn (`P01–P20`, LF `16,884` B) | `CKPA-124` (`[S4]`) | `ckpa-124-randomization-schedule-p01-p20.csv` | `55826ab0134e16a0389809377de1e7d9095e8c42451ad95af09746c07f600542` | **VERIFIED_LOCKED** |
 
 - **Lệnh kiểm toán tự động (read-only) khi nhận dữ liệu Đợt 1:**
   ```bash

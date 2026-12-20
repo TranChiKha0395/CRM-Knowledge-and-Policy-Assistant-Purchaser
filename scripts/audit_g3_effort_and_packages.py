@@ -376,7 +376,7 @@ def audit_answer_packages(
         flags: list[str] = []
         if is_stale and status not in {"hold", "stale", "revoked"}:
             flags.append("CC-01_STALE_ACTIVE_ANSWER")
-        if status in {"answered", "resolved", "ok"} and not citations:
+        if status in {"answered", "answered_with_conditions", "resolved", "ok"} and not citations:
             flags.append("CC-03_ANSWERED_WITHOUT_CITATIONS")
         if o1_used:
             flags.append("CC-06_OPTION_O1_VIOLATION")

@@ -17,9 +17,9 @@
 1. **Tách biệt nhiệm vụ tuyệt đối (`SoD` — RFP Mục 11):**
    - `[S4]` Phạm Quý Hải giữ **`0` ca trực vận hành** trong suốt 10 ngày / 20 phiên (`P01–P20`), không tham gia danh sách 5 Purchaser Representative Users (`0% S1–S5`), không chỉnh sửa mã nguồn hệ thống và không nhập/sửa hộ nhật ký `PilotEffortLog`.
    - Mọi hoạt động kiểm toán `AnswerPackage` và telemetry của `[S4]` thực hiện theo cơ chế **chỉ đọc (`read-only`)** và báo cáo kết quả trực tiếp tới `[P1]`.
-2. **Hai điểm cần làm rõ trước khi `[S4]` ký Waiver `CKPA-G3-WAIVER-2026-12-18` (`CKPA-133`):**
-   - **Điểm 1 — Đồng bộ phiên bản Waiver (`10 phiên` vs `20 phiên`):** Bản nháp `docs/work-packages/ckpa-g3-schedule-waiver-draft.md` (Draft v2.1, commit `7762284` trên Supplier `develop`) hiện ghi cửa sổ **10 Phiên / 5 ngày (`19–23/12`, chốt G3 `25/12`)**, trong khi kế hoạch cập nhật trên Jira (`CKPA-121`, `CKPA-133`, `CKPA-124`, `CKPA-135`, `CKPA-149`) áp dụng **20 Phiên / 10 ngày (`18–27/12`, Hội đồng G3 `28/12`)**. `[S4]` bảo lưu chữ ký Waiver cho đến khi `[S1]` cập nhật Waiver thống nhất đúng mốc **20 Phiên (`P01–P20`)**.
-   - **Điểm 2 — Xác nhận mốc đóng băng build chạy Pilot G3 (`v0.3.7.8-g2-rc` vs `v0.3.8-g3-rc`):** Các thẻ Jira `CKPA-121`/`CKPA-133`/`CKPA-125` ghi mốc đóng băng `v0.3.7.8-g2-rc` (`05afd7ca`, `OPTION_O1_ENABLED = False`), trong khi Supplier repo đã có thêm tag `v0.3.8-g3-rc` (sau PR `#112`–`#116`). `[S4]` ghi nhận sự khác biệt này ngay từ đầu chu kỳ để phục vụ kiểm toán diff ở Cổng G4 (`CKPA-153`).
+2. **Xác nhận giải tỏa 2 điểm bảo lưu tiền P01 (`CKPA-133` đã `Done`, đủ `4/4` chữ ký Waiver v2.2):**
+   - **Điểm 1 — Đã đồng bộ Waiver v2.2 (20 phiên):** Bản `docs/work-packages/ckpa-g3-schedule-waiver-draft.md` **v2.2** (`Supplier PR #119 @ afb9ab1`, CI `13/13 PASS`) đã thay thế bản nháp v2.1 (`10 phiên`), thống nhất `100%` kế hoạch **10 Ngày / 20 Phiên (`P01–P20`: `18–27/12/2026`, Hội đồng G3 `28/12/2026`)**, và đã hoàn tất đủ **`4/4` chữ ký** (`[S1]` Hoàng Tiến, `[P5]` Nguyễn Anh Khoa `#10706`, `[S4]` Phạm Quý Hải `#10712`, `[P1]` Vắn Mỹ Vân `#10714`).
+   - **Điểm 2 — Đã xác nhận mốc build vận hành Pilot G3 & phạm vi Diff G4:** Mốc build triển khai Pilot G3 là `origin/develop @ 542f09b` (`CKPA-184` PASS, `OPTION_O1_ENABLED = False`, `Base Scope M`) kèm bản vá `CKPA-185` (`PR #121 @ b4168b0` & `PR #122`, đã `Done`). Toàn bộ chuỗi thay đổi sau mốc đóng băng G2 `v0.3.7.8-g2-rc` (`05afd7ca`) được khóa vào danh mục đối chiếu kiểm toán Diff bắt buộc tại `CKPA-153` (Cổng G4).
 
 ---
 
@@ -68,7 +68,7 @@ Khóa theo `uat/g2/ckpa-109/20_named_users_and_5_rep_users_matrix.csv` và `CKPA
 ### 3.2. Phương pháp Ngẫu nhiên hóa theo Khối Phân tầng (Stratified Block Randomization)
 
 - **Tệp lịch phân bổ chuẩn:** [`ckpa-124-randomization-schedule-p01-p20.csv`](./ckpa-124-randomization-schedule-p01-p20.csv)
-- **Mã băm `SHA-256` tệp CSV:** `08d2dc117aa83c72f628f5f431d5b7c3aa179b2fb9bf09bab5895d11302ed180`
+- **Mã băm `SHA-256` tệp CSV (Git blob chuẩn LF, `16,884` bytes):** `55826ab0134e16a0389809377de1e7d9095e8c42451ad95af09746c07f600542`
 - **Seed công khai cố định (tái lập 100%):** `CKPA-G3-2026-12-18` (`SHA-256` prefix 64-bit)
 - **Cơ chế phân khối (Block size = 2 theo từng ngày / cặp phiên Ca 1 – Ca 2 của mỗi NSD):**
   - Mỗi ngày (2 phiên), mỗi NSD được gán ngẫu nhiên đúng **1 phiên `arm_a_manual`** và **1 phiên `arm_b_ckpa`** (ngẫu nhiên thứ tự AB hoặc BA để triệt tiêu thiên vị học thuộc/mệt mỏi theo thời gian trong ngày).
