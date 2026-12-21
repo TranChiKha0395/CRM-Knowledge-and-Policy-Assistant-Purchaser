@@ -75,13 +75,22 @@
 | **`CC-05`** | Tuân thủ fail-closed (`HOLD`) khi thiếu căn cứ / chạm trần | `PENDING` | `PENDING` | **`0`** | `PENDING` |
 | **`CC-06`** | `0%` PII (`SEC 02`) & `OPTION_O1_ENABLED = False` | `PENDING` | `PENDING` | **`0`** | `PENDING` |
 
+### 3.2. Theo dõi Đóng các Rủi ro & Giới hạn Mở Từ Đợt 1 (`P01–P06` → `P10`)
+
+| Mã theo dõi | Nội dung tồn đọng ghi nhận từ Sprint 7 | Điều kiện đóng tại mốc Giữa kỳ (`P10` — `22/12`) | Trạng thái (`P10`) |
+| :---: | :--- | :--- | :---: |
+| **`CKPA-185`** | Xung đột PK `PV-002`/`PV-000` (`POL-002` Critical Fields) & `policy_family` `DOC-005`/`DOC-008` trên `ckpa_db` | Xác minh bản vá hoàn tất, `0` lỗi `CC-01`/`CC-04` trên các ca `POL-002` nửa đầu Pilot (`P01–P10`), và ghi nhận commit vào sổ Diff `CKPA-153` | `PENDING_P10_CHECK` |
+| **`CKPA-125`** | `OPS07-01` (bằng chứng backup 35 ngày trên Live VM) & `SEC07-02` (`memory_fallback` cho emergency-disable) | Đối chiếu bằng chứng Live VM backup `35d` từ `[S5]` và trạng thái theo dõi Redis backend | `PENDING_P10_CHECK` |
+| **`CKPA-128`** | Phiếu Local Referral `REF-1EAB260F79` (`TASK-1CF1C295`) chờ xử lý UI `/referrals` | Xác nhận phiếu đã xử lý trọn vòng đời `KNW 05` và không làm trùng/mất `distinct_task_id` | `PENDING_P10_CHECK` |
+
 ---
 
 ## 4. Tóm Tắt Trình Bày Họp Mid-Pilot Review `P11` (Sáng `23/12/2026` — `CKPA-136`)
 
 1. **Điểm đạt giữa kỳ (`P01–P10`):** `PENDING_LIVE_DATA`
-2. **Rủi ro / Độ lệch mật độ mẫu cần điều chỉnh cho nửa sau (`P11–P20`):** `PENDING_LIVE_DATA`
-3. **Khuyến nghị độc lập của `[S4]` gửi `[P1]` tại P11:** `PENDING_LIVE_DATA` *(Tiếp tục chạy `P11–P20` giữ nguyên Code Freeze `542f09b`, hay kích hoạt hành động khắc phục có kiểm soát).*
+2. **Tình trạng xử lý rủi ro phát sinh (`CKPA-185`, `CKPA-125` `OPS07-01`/`SEC07-02`, `CKPA-128`):** `PENDING_LIVE_DATA`
+3. **Rủi ro / Độ lệch mật độ mẫu cần điều chỉnh cho nửa sau (`P11–P20`):** `PENDING_LIVE_DATA`
+4. **Khuyến nghị độc lập của `[S4]` gửi `[P1]` tại P11:** `PENDING_LIVE_DATA` *(Tiếp tục chạy `P11–P20` giữ nguyên Code Freeze, hay kích hoạt hành động khắc phục có kiểm soát).*
 
 ---
 
