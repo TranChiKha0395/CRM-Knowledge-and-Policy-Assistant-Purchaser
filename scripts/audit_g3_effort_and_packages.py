@@ -239,6 +239,7 @@ def audit_effort_csv(
     outcome_by_arm: dict[str, Counter[str]] = defaultdict(Counter)
     lost_by_arm: Counter[str] = Counter()
     actor_arms: dict[str, Counter[str]] = defaultdict(Counter)
+    valid_rep_actor_arms: dict[str, Counter[str]] = defaultdict(Counter)
     date_arms: dict[str, Counter[str]] = defaultdict(Counter)
     arm_totals: dict[str, list[int]] = defaultdict(list)
 
@@ -309,14 +310,19 @@ def audit_effort_csv(
                     f"Row {idx} ({row_id}): is_lost_effort={is_lost} mismatches expected={expected_lost}"
                 )
 
+        is_valid_rep_actor = True
         if any(rx.search(actor_id) for rx in deny_regexes):
+            is_valid_rep_actor = False
             sod_violations.append(f"Row {idx} ({row_id}): forbidden supplier actor_id='{actor_id}'")
         elif allowed_actors and actor_id not in allowed_actors and actor_id.lower() not in allowed_actors:
+            is_valid_rep_actor = False
             sod_violations.append(
                 f"Row {idx} ({row_id}): actor_id='{actor_id}' not in confirmed 5 Purchaser Rep Users"
             )
         if actor_id and arm in VALID_ARMS:
             actor_arms[actor_id][arm] += 1
+            if is_valid_rep_actor:
+                valid_rep_actor_arms[actor_id][arm] += 1
 
         for label, rx in PII_PATTERNS.items():
             if rx.search(note):
@@ -365,7 +371,7 @@ def audit_effort_csv(
     )
 
     both_arms_actors = sum(
-        1 for counts in actor_arms.values() if counts["arm_a_manual"] > 0 and counts["arm_b_ckpa"] > 0
+        1 for counts in valid_rep_actor_arms.values() if counts["arm_a_manual"] > 0 and counts["arm_b_ckpa"] > 0
     )
 
     return {
@@ -393,7 +399,7 @@ def audit_effort_csv(
             "per_actor": {k: dict(v) for k, v in sorted(actor_arms.items())},
         },
         "coverage_and_density": {
-            "active_rep_users_count": len(actor_arms),
+            "active_rep_users_count": len(valid_rep_actor_arms),
             "rep_users_with_both_arms": both_arms_actors,
             "active_dates_count": len([d for d in date_arms if d != "unknown"]),
             "per_date_vn": {d: dict(v) for d, v in sorted(date_arms.items())},
@@ -427,20 +433,45 @@ def audit_effort_csv(
     }
 
 
+def _canonical_effort_row(row: dict[str, Any]) -> tuple[str, ...]:
+    return tuple((row.get(col) or "").strip() for col in EXPECTED_CSV_HEADERS)
+
+
 def cross_check_s5_immutable(
     p4_csv: Path,
     p4_task_ids: set[str],
     p4_row_count: int,
     s5_csv: Path,
 ) -> dict[str, Any]:
+    with p4_csv.open("r", encoding="utf-8-sig", newline="") as f:
+        p4_rows = list(csv.DictReader(f))
     with s5_csv.open("r", encoding="utf-8-sig", newline="") as f:
         s5_rows = list(csv.DictReader(f))
+
     s5_task_ids = {(r.get("task_id") or "").strip() for r in s5_rows if (r.get("task_id") or "").strip()}
     only_in_p4 = sorted(p4_task_ids - s5_task_ids)
     only_in_s5 = sorted(s5_task_ids - p4_task_ids)
+
+    p4_by_tid: dict[str, list[tuple[str, ...]]] = defaultdict(list)
+    for r in p4_rows:
+        p4_by_tid[(r.get("task_id") or "").strip()].append(_canonical_effort_row(r))
+    s5_by_tid: dict[str, list[tuple[str, ...]]] = defaultdict(list)
+    for r in s5_rows:
+        s5_by_tid[(r.get("task_id") or "").strip()].append(_canonical_effort_row(r))
+
+    field_mismatches: list[str] = []
+    for tid in sorted(p4_task_ids & s5_task_ids):
+        if sorted(p4_by_tid[tid]) != sorted(s5_by_tid[tid]):
+            field_mismatches.append(tid)
+
     p4_sha = sha256_file(p4_csv)
     s5_sha = sha256_file(s5_csv)
-    match = (len(s5_rows) == p4_row_count) and not only_in_p4 and not only_in_s5
+    match = (
+        len(s5_rows) == p4_row_count
+        and not only_in_p4
+        and not only_in_s5
+        and not field_mismatches
+    )
     return {
         "s5_file": str(s5_csv),
         "s5_sha256": s5_sha,
@@ -450,8 +481,10 @@ def cross_check_s5_immutable(
         "s5_row_count": len(s5_rows),
         "only_in_p4_count": len(only_in_p4),
         "only_in_s5_count": len(only_in_s5),
+        "field_mismatch_count": len(field_mismatches),
         "only_in_p4_sample": only_in_p4[:20],
         "only_in_s5_sample": only_in_s5[:20],
+        "field_mismatch_sample": field_mismatches[:20],
         "provenance_match_pass": match,
     }
 
