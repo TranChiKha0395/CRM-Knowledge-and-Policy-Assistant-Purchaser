@@ -320,9 +320,10 @@ def audit_effort_csv(
                 f"Row {idx} ({row_id}): actor_id='{actor_id}' not in confirmed 5 Purchaser Rep Users"
             )
         if actor_id and arm in VALID_ARMS:
-            actor_arms[actor_id][arm] += 1
+            actor_key = actor_id.lower()
+            actor_arms[actor_key][arm] += 1
             if is_valid_rep_actor:
-                valid_rep_actor_arms[actor_id][arm] += 1
+                valid_rep_actor_arms[actor_key][arm] += 1
 
         for label, rx in PII_PATTERNS.items():
             if rx.search(note):
@@ -443,6 +444,7 @@ def cross_check_s5_immutable(
     p4_row_count: int,
     s5_csv: Path,
 ) -> dict[str, Any]:
+    same_file_path = p4_csv.resolve() == s5_csv.resolve()
     with p4_csv.open("r", encoding="utf-8-sig", newline="") as f:
         p4_rows = list(csv.DictReader(f))
     with s5_csv.open("r", encoding="utf-8-sig", newline="") as f:
@@ -464,19 +466,27 @@ def cross_check_s5_immutable(
         if sorted(p4_by_tid[tid]) != sorted(s5_by_tid[tid]):
             field_mismatches.append(tid)
 
+    all_p4_canonical = sorted(_canonical_effort_row(r) for r in p4_rows)
+    all_s5_canonical = sorted(_canonical_effort_row(r) for r in s5_rows)
+    full_multiset_match = all_p4_canonical == all_s5_canonical
+
     p4_sha = sha256_file(p4_csv)
     s5_sha = sha256_file(s5_csv)
     match = (
-        len(s5_rows) == p4_row_count
+        not same_file_path
+        and len(s5_rows) == p4_row_count
         and not only_in_p4
         and not only_in_s5
         and not field_mismatches
+        and full_multiset_match
     )
     return {
         "s5_file": str(s5_csv),
         "s5_sha256": s5_sha,
         "p4_sha256": p4_sha,
+        "same_file_path_rejected": same_file_path,
         "exact_byte_match": p4_sha == s5_sha,
+        "full_multiset_match": full_multiset_match,
         "p4_row_count": p4_row_count,
         "s5_row_count": len(s5_rows),
         "only_in_p4_count": len(only_in_p4),
