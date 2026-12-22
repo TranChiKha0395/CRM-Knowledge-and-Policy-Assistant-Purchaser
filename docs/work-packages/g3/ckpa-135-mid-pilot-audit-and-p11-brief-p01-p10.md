@@ -7,7 +7,7 @@
 > **Báo cáo trực tiếp (SoD):** `[P1]` Vắn Mỹ Vân *(Purchaser Sponsor / Product Owner)*  
 > **Tiêu chí Cổng G3:** `G3-AC01`, `G3-AC03` *(Mandatory `M`, No Metric Dilution, No-Mock, Chinese Wall)*  
 > **Tham chiếu:** Waiver v2.2 `CKPA-G3-WAIVER-2026-12-18` (`PR #119 @ afb9ab1`, `SIGNED_BY_S4 #10712`), Build `origin/develop @ 542f09b`, Sổ kiểm toán Đợt 1 `CKPA-124` (`PR #116 @ c090ce8`), Script kiểm toán `scripts/audit_g3_effort_and_packages.py` (`PR #118 @ 2ffbabc`)  
-> **Trạng thái văn kiện:** **`MID_PILOT_AUDIT_COMPLETED_FOR_P11 — PENDING_FINAL_SIGN_OFF (chờ xác nhận SoD [S5], CKPA-127 [P5] & biên bản P09 [S3]/[P2] trước khi [P1]/[S1] duyệt Done)`**
+> **Trạng thái văn kiện:** **`MID_PILOT_AUDIT_COMPLETED_FOR_P11 — 2/3 CONFIRMATIONS VERIFIED ([S5] SoD ZIP 11/11 PASS & CKPA-127 Done; chỉ còn chờ biên bản P09 [S3]/[P2] & [P1]/[S1] duyệt Done)`**
 
 ---
 
@@ -18,13 +18,13 @@ Toàn bộ `11/11` tệp đính kèm trên Jira `CKPA-135` (từ `[P4]` lúc `15
 | STT | Nguồn đầu vào kiểm toán (`P01–P10`) | Phụ trách bàn giao | Tệp / Mốc tham chiếu | Mã băm `SHA-256` (LF / nguyên bản) | Trạng thái |
 | :---: | :--- | :---: | :--- | :--- | :---: |
 | 1 | Nhật ký `PilotEffortLog` tích lũy `P01–P10` (`63` dòng) | `[P4]` Ngô Thị Trà My | `ckpa-pilot-effort-2026-12-22.csv` (`#10527`, `10,851` B) | `6ff975f3de0e64389c73b84b4746913c0ae97b3f53f695349946b0bf251fe8bb` | **VERIFIED_100PCT** |
-| 2 | Bản chụp Live DB `pilot_effort_logs.csv` (`63` dòng) | Snapshot Live (`#10784`, chờ `[S5]` xác nhận SoD) | `DEL03_Evidence/G3_Pilot/Daily_Snapshots/2026-12-22_live/pilot_effort_logs.csv` (`#10568`, `10,851` B) | `6ff975f3de0e64389c73b84b4746913c0ae97b3f53f695349946b0bf251fe8bb` | **BYTE_MATCH_100PCT (chờ [S5] ack SoD)** |
+| 2 | Gói telemetry & log bất biến `P01–P10` (`CKPA-135_S5_P01_P10_Immutable_Evidence.zip`, `11/11` LF `SHA256SUMS.txt` PASS) + Live DB `pilot_effort_logs.csv` (`63` dòng) | `[S5]` Nguyễn Ngọc Duy *(bàn giao trực tiếp SoD, `#10793`/`#10615`)* | `CKPA-135_S5_P01_P10_Immutable_Evidence.zip` (`12,450` B) & `pilot_effort_logs.csv` (`#10568`) | `32a5afda9bee3dcd0f0d7c6f78d5227af4d9c65b648501b2316e98b7a910c903` (ZIP) / `6ff975f3...` (CSV) | **VERIFIED_SOD_11_OF_11** |
 | 3 | Nhật ký kiểm toán hệ thống (`642` dòng, `360` pipeline) | Snapshot Live (`#10784`) | `audit_logs.jsonl` (`#10570`, `275,062` B) | `dac96e54375149a7b35d3bed21f17d3d50ab0c59869c7300a43a29bdeb51042a` | **VERIFIED_SHA256** |
 | 4 | Nhật ký phiếu chuyển tuyến (`6/6` `closed`) | Snapshot Live (`#10784`) | `referrals.jsonl` (`#10569`, `9,274` B) | `91671fa09330405397bd935fe5496b40b5b16dd220183da758dc82069fbef247` | **VERIFIED_6_OF_6** |
 | 5 | Đồng hồ hạn mức & chi phí (`2026-12`) | Snapshot Live (`#10784`) | `cost_meter.json` (`#10567`, `273` B) | `848b13ee1831801c77d069394822764d1f161df53befeedf000307fd9aba8913` | **VERIFIED_SHA256** |
 | 6 | Tổng hợp `P05–P10` & Sổ chi phí thực tế | Snapshot Live (`#10784`) | `P05_P10_SUMMARY.json` (`#10562`) & `ckpa-133-pilot-n-and-actual-cost-ledger.csv` (`#10564`) | `8cc336be...` / `f69972c1...` | **VERIFIED_SHA256** |
 | 7 | Nền hạ tầng `P01–P06` (`CKPA-125`), `SEC07-02` (`CKPA-186`), Đợt 1 (`CKPA-124`) | `CKPA-125` / `186` / `124` (`Done`) | Supplier PR `#123 @ e2e4c04`, PR `#124`, Purchaser PR `#116 @ c090ce8` | `103438f2d6068b784b802cfd659aff7dfae880351084f57d2e657ca97e005048` | **VERIFIED_DONE** |
-| 8 | Báo cáo PII (`SEC 02`), Sự cố `<= 4h` & `Annex C` (`CKPA-127`) | `[P5]` Nguyễn Anh Khoa | Đang `In Progress` (`#10781`/`#10783`, dự kiến chốt trước `23:30 22/12`) | `PENDING_CKPA127_FINAL` | **TRACKING_BEFORE_2330** |
+| 8 | Báo cáo PII (`SEC 02`), Sự cố `<= 4h` & `Annex C` (`CKPA-127`, **`Done`** `#10794`/`#10795`) | `[P5]` Nguyễn Anh Khoa | `bien_ban_kiem_toan_giua_ky_ckpa_127.md` (`#10613`, `0% PII` trên `648` audit logs + `6/6` referrals + `63` effort rows, Annex C `5/5 PASS`) | `VERIFIED_CKPA127_DONE` | **VERIFIED_DONE** |
 | 9 | Biên bản chấm chất lượng nửa đầu Pilot (`P09`) & tập `AnswerPackage` JSON `P07–P10` | `[S3]` Nhi / `[P2]` Tài / `[S5]` Duy | Đang bổ sung theo `#10784` trước `23:30 22/12` | `PENDING_P09_N4_BRIEF` | **TRACKING_BEFORE_2330** |
 
 - **Lệnh kiểm toán độc lập đã chạy (`2026-12-22T15:49:26+07:00`, exit code `0`):**
@@ -84,7 +84,7 @@ Toàn bộ `11/11` tệp đính kèm trên Jira `CKPA-135` (từ `[P4]` lúc `15
 | **`CC-03`** | `0` trích dẫn bịa đặt (`0` fabricated citations) | `CKPA-124` (`10/10` mẫu) + `CKPA-185` E2E (`POL-002`: `cfs = 8`, `citations = 1`); tiếp tục hậu kiểm `AnswerPackage` JSON `P07–P10` khi `[S5]`/`[S3]` giao đủ | **`0`** | **`0`** | **PASS_ON_AVAILABLE_EVIDENCE** |
 | **`CC-04`** | `0` trường định lượng bịa đặt (`ANS 04` deterministic) | `CKPA-124` (`10/10` mẫu) + `CKPA-185` (khôi phục đủ `10/10` trường effective `POL-002`, `cf_pv_mismatches = 0`) | **`0`** | **`0`** | **PASS (`0` vi phạm ghi nhận)** |
 | **`CC-05`** | Tuân thủ fail-closed (`HOLD`) khi thiếu căn cứ / chạm trần | `158` `hold` + `30` `refused_out_of_scope` trên `360` lượt pipeline; `0` lỗi xử lý (`error_count = 0`); `6/6` referrals closed | **`0`** | **`0`** | **PASS** |
-| **`CC-06`** | `0%` PII (`SEC 02`) & `OPTION_O1_ENABLED = False` | `0` PII trên `63` dòng Effort CSV (`audit_g3_effort_and_packages.py`); chờ xác nhận cuối `CKPA-127` (`[P5]`) trước `23:30 22/12` | **`0`** | **`0`** | **PASS_EFFORT / TRACKING_CKPA127** |
+| **`CC-06`** | `0%` PII (`SEC 02`) & `OPTION_O1_ENABLED = False` | `0` PII trên `63` dòng Effort CSV + `CKPA-127` (`Done` `#10795`: `0% PII` trên `648` audit logs + `6/6` referrals, `o1_customer_records_excluded = true`) + `[S5]` ZIP (`500` audit logs `0` sự cố ngoài kế hoạch) | **`0`** | **`0`** | **PASS (`CKPA-127 Done`)** |
 
 ### 3.2. Theo dõi Đóng các Rủi ro & Giới hạn Mở Từ Đợt 1 (`P01–P06` → `P10`)
 
@@ -107,7 +107,7 @@ Toàn bộ `11/11` tệp đính kèm trên Jira `CKPA-135` (từ `[P4]` lúc `15
 3. **Rủi ro / Độ lệch cần điều chỉnh cho nửa sau (`P11–P20`):**
    - **Cân bằng mẫu:** Tổng raw đang ở `41.27% Arm A / 58.73% Arm B` (lệch do 16 ca P06 ngày 20/12). Cần giữ nhịp bổ sung thêm `Arm A` (`>= 24–29` ca `Arm A` và `~13–18` ca `Arm B` ở nửa sau) để kéo tổng kết P20 vào dải `45%–55%`.
    - **Gắn thẻ phiên & vòng đời:** Nhắc Rep Users ghi rõ mã phiên `P11..P20` trong `note` khi log `Arm B`, và thực hiện các ca kiểm chứng có kiểm soát đối với `feedback_candidates` & `policy_lifecycle_events` (hiện đang bằng `0`) nếu nằm trong kịch bản nửa sau.
-   - **Đóng dứt điểm 3 xác nhận phụ của mốc `P10`:** `[S5]` xác nhận bàn giao trực tiếp SoD, `[P5]` hoàn tất bản bổ sung `CKPA-127`, và `[S3]`/`[P2]` nộp biên bản chấm chất lượng `P09`.
+   - **Còn lại duy nhất 1 xác nhận phụ của mốc `P10`:** `[S5]` đã hoàn tất bàn giao trực tiếp SoD (`#10793`, `OPS 06 = 482/482 = 100.0% SLA`, `SEC07-02 = READY_VERIFIED`, `OPS07-01` Backup 35d `LIVE_VERIFIED + DRILL_PASS`) và `CKPA-127` (`[P5]`) đã đóng `Done` (`#10795`); chỉ còn chờ `[S3]`/`[P2]` nộp biên bản chấm chất lượng `P09`.
 4. **Khuyến nghị độc lập của `[S4]` gửi `[P1]` tại `P11` (`CKPA-136`):**
    - **GO — TIẾP TỤC VẬN HÀNH NỬA SAU PILOT (`P11–P20`, `23/12 – 28/12`)** và **GIỮ CỨNG G3 CODE FREEZE** (tuyệt đối không merge `chore/ckpa-191-g4-cleanup` hay thay đổi chạm lõi `SEC 08` lên `develop`/Live VM trước khi ký Gate G3 `28/12`).
 
