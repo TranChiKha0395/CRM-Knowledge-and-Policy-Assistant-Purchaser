@@ -1,0 +1,218 @@
+{
+  "audit": {
+    "verdict": "PASS",
+    "total_candidates": 6,
+    "reason_breakdown": {
+      "missing_source": 2,
+      "outdated_rule": 1,
+      "wrong_scope": 1,
+      "missing_exception": 1,
+      "rejected": 1
+    },
+    "all_5_reasons_present": true,
+    "auto_applied_violations": [],
+    "unanswered_topics_count": 1,
+    "k_anonymity_violations": [],
+    "quarantine_count": 3,
+    "pii_violations": [],
+    "errors": [],
+    "logout_http_status": 200
+  },
+  "snapshot": {
+    "candidates": [
+      {
+        "id": "FBK-6C34277208",
+        "task_id": "TASK-G3-KNW07-P12-006",
+        "answer_package_id": null,
+        "reporter_id": "p3-chi-kha",
+        "reason": "missing_source",
+        "unanswered_topic": "Quy định khấu trừ công nợ đối tác nước ngoài theo quý",
+        "comment": "[CKPA-137][KNW07-K5-CHECK] Chủ đề đơn lẻ (count=1 < 5) dùng để kiểm chứng cơ chế ẩn danh k-anonymity >= 5 trên endpoint unanswered-topics.",
+        "candidate_status": "feedback_candidate",
+        "auto_applied": false,
+        "created_at": "2026-12-23T03:37:19.914796Z"
+      },
+      {
+        "id": "FBK-723C1B41F4",
+        "task_id": "TASK-G3-KNW07-P12-005",
+        "answer_package_id": "ANS-2EC148B2AE",
+        "reporter_id": "p3-chi-kha",
+        "reason": "rejected",
+        "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+        "comment": "[CKPA-137][KNW07-05] Nhân viên đánh dấu chưa đủ căn cứ sử dụng trực tiếp do thiếu bảng phí bảo hành mở rộng; chuyển hàng đợi curation thủ công.",
+        "candidate_status": "feedback_candidate",
+        "auto_applied": false,
+        "created_at": "2026-12-23T03:37:19.597861Z"
+      },
+      {
+        "id": "FBK-CA17948ABF",
+        "task_id": "TASK-G3-KNW07-P12-004",
+        "answer_package_id": "ANS-2EC148B2AE",
+        "reporter_id": "p3-chi-kha",
+        "reason": "missing_exception",
+        "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+        "comment": "[CKPA-137][KNW07-04] Thiếu ghi chú ngoại lệ loại trừ linh kiện hao mòn tự nhiên khi tính gói bảo hành mở rộng sau 24 tháng (VN 06, chờ P2 duyệt tay).",
+        "candidate_status": "feedback_candidate",
+        "auto_applied": false,
+        "created_at": "2026-12-23T03:37:19.273221Z"
+      },
+      {
+        "id": "FBK-7B7FFC16E4",
+        "task_id": "TASK-G3-KNW07-P12-003",
+        "answer_package_id": "ANS-2EC148B2AE",
+        "reporter_id": "p3-chi-kha",
+        "reason": "wrong_scope",
+        "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+        "comment": "[CKPA-137][KNW07-03] Phạm vi áp dụng gói bảo hành mở rộng giữa đại lý cấp 1 và khách hàng B2B trực tiếp cần tách rõ 6 chiều scope (chờ duyệt tay KNW 06).",
+        "candidate_status": "feedback_candidate",
+        "auto_applied": false,
+        "created_at": "2026-12-23T03:37:18.967736Z"
+      },
+      {
+        "id": "FBK-72F2744229",
+        "task_id": "TASK-G3-KNW07-P12-002",
+        "answer_package_id": "ANS-2EC148B2AE",
+        "reporter_id": "p3-chi-kha",
+        "reason": "outdated_rule",
+        "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+        "comment": "[CKPA-137][KNW07-02] Cần đối soát lại điều khoản mốc thời gian bảo hành mở rộng so với thông báo cập nhật nội bộ mới nhất (chờ Policy Owner P2 duyệt tay).",
+        "candidate_status": "feedback_candidate",
+        "auto_applied": false,
+        "created_at": "2026-12-23T03:37:18.665283Z"
+      },
+      {
+        "id": "FBK-B6C9520F76",
+        "task_id": "TASK-G3-KNW07-P12-001",
+        "answer_package_id": "ANS-2EC148B2AE",
+        "reporter_id": "p3-chi-kha",
+        "reason": "missing_source",
+        "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+        "comment": "[CKPA-137][KNW07-01] Thiếu tài liệu nguồn quy định khung gia hạn bảo hành sau 24 tháng cho thiết bị công nghiệp (đưa hàng đợi duyệt tay KNW 06, 0% PII).",
+        "candidate_status": "feedback_candidate",
+        "auto_applied": false,
+        "created_at": "2026-12-23T03:37:18.346010Z"
+      }
+    ],
+    "unanswered_topics": [
+      {
+        "topic": "chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+        "count": 5
+      }
+    ],
+    "curation_export": {
+      "exported_at_vn": "2026-12-23T10:37:34.358200+07:00",
+      "auto_applied": false,
+      "total_candidates": 6,
+      "k_anonymity_threshold": 5,
+      "candidates": [
+        {
+          "id": "FBK-6C34277208",
+          "task_id": "TASK-G3-KNW07-P12-006",
+          "answer_package_id": null,
+          "reporter_id": "p3-chi-kha",
+          "reason": "missing_source",
+          "unanswered_topic": "Quy định khấu trừ công nợ đối tác nước ngoài theo quý",
+          "comment": "[CKPA-137][KNW07-K5-CHECK] Chủ đề đơn lẻ (count=1 < 5) dùng để kiểm chứng cơ chế ẩn danh k-anonymity >= 5 trên endpoint unanswered-topics.",
+          "candidate_status": "feedback_candidate",
+          "auto_applied": false,
+          "created_at": "2026-12-23T03:37:19.914796Z"
+        },
+        {
+          "id": "FBK-723C1B41F4",
+          "task_id": "TASK-G3-KNW07-P12-005",
+          "answer_package_id": "ANS-2EC148B2AE",
+          "reporter_id": "p3-chi-kha",
+          "reason": "rejected",
+          "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+          "comment": "[CKPA-137][KNW07-05] Nhân viên đánh dấu chưa đủ căn cứ sử dụng trực tiếp do thiếu bảng phí bảo hành mở rộng; chuyển hàng đợi curation thủ công.",
+          "candidate_status": "feedback_candidate",
+          "auto_applied": false,
+          "created_at": "2026-12-23T03:37:19.597861Z"
+        },
+        {
+          "id": "FBK-CA17948ABF",
+          "task_id": "TASK-G3-KNW07-P12-004",
+          "answer_package_id": "ANS-2EC148B2AE",
+          "reporter_id": "p3-chi-kha",
+          "reason": "missing_exception",
+          "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+          "comment": "[CKPA-137][KNW07-04] Thiếu ghi chú ngoại lệ loại trừ linh kiện hao mòn tự nhiên khi tính gói bảo hành mở rộng sau 24 tháng (VN 06, chờ P2 duyệt tay).",
+          "candidate_status": "feedback_candidate",
+          "auto_applied": false,
+          "created_at": "2026-12-23T03:37:19.273221Z"
+        },
+        {
+          "id": "FBK-7B7FFC16E4",
+          "task_id": "TASK-G3-KNW07-P12-003",
+          "answer_package_id": "ANS-2EC148B2AE",
+          "reporter_id": "p3-chi-kha",
+          "reason": "wrong_scope",
+          "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+          "comment": "[CKPA-137][KNW07-03] Phạm vi áp dụng gói bảo hành mở rộng giữa đại lý cấp 1 và khách hàng B2B trực tiếp cần tách rõ 6 chiều scope (chờ duyệt tay KNW 06).",
+          "candidate_status": "feedback_candidate",
+          "auto_applied": false,
+          "created_at": "2026-12-23T03:37:18.967736Z"
+        },
+        {
+          "id": "FBK-72F2744229",
+          "task_id": "TASK-G3-KNW07-P12-002",
+          "answer_package_id": "ANS-2EC148B2AE",
+          "reporter_id": "p3-chi-kha",
+          "reason": "outdated_rule",
+          "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+          "comment": "[CKPA-137][KNW07-02] Cần đối soát lại điều khoản mốc thời gian bảo hành mở rộng so với thông báo cập nhật nội bộ mới nhất (chờ Policy Owner P2 duyệt tay).",
+          "candidate_status": "feedback_candidate",
+          "auto_applied": false,
+          "created_at": "2026-12-23T03:37:18.665283Z"
+        },
+        {
+          "id": "FBK-B6C9520F76",
+          "task_id": "TASK-G3-KNW07-P12-001",
+          "answer_package_id": "ANS-2EC148B2AE",
+          "reporter_id": "p3-chi-kha",
+          "reason": "missing_source",
+          "unanswered_topic": "Chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+          "comment": "[CKPA-137][KNW07-01] Thiếu tài liệu nguồn quy định khung gia hạn bảo hành sau 24 tháng cho thiết bị công nghiệp (đưa hàng đợi duyệt tay KNW 06, 0% PII).",
+          "candidate_status": "feedback_candidate",
+          "auto_applied": false,
+          "created_at": "2026-12-23T03:37:18.346010Z"
+        }
+      ],
+      "unanswered_topics": [
+        {
+          "topic": "chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng",
+          "count": 5
+        }
+      ]
+    },
+    "quarantine": [
+      {
+        "id": 12,
+        "batch_id": "f6dd63700d6d46a792121a82abeb2790",
+        "row_number": 83,
+        "record_id": "PAS-082",
+        "reason_code": "MISSING_ESSENTIAL_ATTACHMENTS",
+        "reason_detail": "DAT 08 Quarantine: missing essential table, diagram, or footnote.",
+        "resolved": false
+      },
+      {
+        "id": 11,
+        "batch_id": "f6dd63700d6d46a792121a82abeb2790",
+        "row_number": 67,
+        "record_id": "PAS-066",
+        "reason_code": "MISSING_ESSENTIAL_ATTACHMENTS",
+        "reason_detail": "DAT 08 Quarantine: missing essential table, diagram, or footnote.",
+        "resolved": false
+      },
+      {
+        "id": 10,
+        "batch_id": "f6dd63700d6d46a792121a82abeb2790",
+        "row_number": 41,
+        "record_id": "PAS-040",
+        "reason_code": "MISSING_ESSENTIAL_ATTACHMENTS",
+        "reason_detail": "DAT 08 Quarantine: missing essential table, diagram, or footnote.",
+        "resolved": false
+      }
+    ]
+  }
+}

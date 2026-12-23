@@ -1,0 +1,2 @@
+exported_at_vn,endpoint,topic_normalized,occurrence_count,k_anonymity_threshold,meets_k_anonymity,contains_customer_or_reporter_id,customer_context_leakage_pct,steward_next_action
+2026-12-23T10:37:20+07:00,GET /api/v1/feedback/unanswered-topics,chính sách bảo hành mở rộng thiết bị công nghiệp sau 24 tháng,5,5,true,false,0.0,"Đưa vào danh sách đề xuất bổ sung nguồn chính sách trình [P2] Policy Owner duyệt tay (KNW 06), không tự động cập nhật (auto_applied=false)"
