@@ -1,0 +1,6 @@
+label_id,rfp_jira_label,backend_enum_feedback_reason,ui_label_vi,auto_applied,k_anonymity_threshold,p01_p12_live_count,sample_candidate_ids,pii_leakage_count,status
+KNW07-01,missing source,missing_source,Thiếu nguồn chính sách,false,5,2,FBK-B6C9520F76;FBK-6C34277208,0,LIVE_VERIFIED_MANUAL_QUEUE
+KNW07-02,obsolete rule,outdated_rule,Quy định đã lỗi thời,false,5,1,FBK-72F2744229,0,LIVE_VERIFIED_MANUAL_QUEUE
+KNW07-03,wrong scope,wrong_scope,Áp dụng sai phạm vi,false,5,1,FBK-7B7FFC16E4,0,LIVE_VERIFIED_MANUAL_QUEUE
+KNW07-04,omitted exception,missing_exception,Thiếu trường hợp ngoại lệ,false,5,1,FBK-CA17948ABF,0,LIVE_VERIFIED_MANUAL_QUEUE
+KNW07-05,rejection,rejected,Nội dung chưa chính xác,false,5,1,FBK-723C1B41F4,0,LIVE_VERIFIED_MANUAL_QUEUE
