@@ -89,6 +89,7 @@ class TestPrMetadataGuard(unittest.TestCase):
         self.assertIn("rec.state === 'APPROVED' && rec.commitId === headSha", text)
         self.assertIn("rec.state === 'CHANGES_REQUESTED'", text)
         self.assertIn("github.rest.pulls.get", text)
+        self.assertIn("${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}", text)
 
 
 class TestRepoGuard(unittest.TestCase):
