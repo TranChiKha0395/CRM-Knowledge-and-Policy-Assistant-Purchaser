@@ -4,8 +4,11 @@ on:
   pull_request:
     branches: [develop, main]
     types: [opened, synchronize, reopened, edited]
+  pull_request_review:
+    types: [submitted, dismissed]
   push:
     branches: [develop, main]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -13,25 +16,33 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   pr-governance-gate:
-    name: PR Branch & SoD Template Gate
+    name: PR Branch, Role-Scope & SoD Checklist Gate
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (full history for diff scope)
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Validate Target Branch, Prefix & 5/5 SoD Checklist
+      - name: Validate Target Branch, Prefix, Role-to-Path Scope & 5/5 SoD Checklist
         id: pr_gate
-        run: python scripts/ci_pr_metadata_guard.py --report-md pr_gate_report.md
+        env:
+          PR_BASE_REF: ${{ github.base_ref }}
+        run: |
+          CHANGED_FILES=$(git diff --name-only "origin/$PR_BASE_REF...HEAD")
+          python scripts/ci_pr_metadata_guard.py --changed-files "$CHANGED_FILES" --report-md pr_gate_report.md
 
       - name: Post or Update PR Governance Comment
         if: always() && github.event.pull_request.head.repo.full_name == github.repository
@@ -51,7 +62,7 @@ jobs:
             });
             const existing = comments.find(c => c.body && c.body.includes(marker));
             if (!failed && !existing) return;
-            const body = `${marker}\n${report}\n_Updated by Purchaser CI (\`${context.sha.slice(0, 7)}\`)_`;
+            const body = `${marker}\n${report}\n_Updated by Purchaser CI v2 (\`${context.sha.slice(0, 7)}\`)_`;
             if (existing) {
               await github.rest.issues.updateComment({
                 owner: context.repo.owner,
@@ -68,9 +79,80 @@ jobs:
               });
             }
 
-  purchaser-guardrails:
-    name: Repo Hygiene, Domain, No-Mock & Corpus Guardrails
+  independent-review-gate:
+    name: Independent Review Gate (>= 1 APPROVED, No Self-Merge)
+    if: github.event_name == 'pull_request' || github.event_name == 'pull_request_review'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Require >= 1 independent APPROVED review & 0 blocking CHANGES_REQUESTED
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.setFailed('Missing pull_request payload.');
+              return;
+            }
+            const author = (pr.user && pr.user.login || '').toLowerCase();
+            const reviews = await github.paginate(github.rest.pulls.listReviews, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+            const latestByUser = new Map();
+            for (const r of reviews) {
+              const login = (r.user && r.user.login || '').toLowerCase();
+              if (!login || login === author) continue;
+              if (['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'].includes(r.state)) {
+                latestByUser.set(login, r.state);
+              }
+            }
+            const approved = [...latestByUser.entries()].filter(([, s]) => s === 'APPROVED').map(([u]) => u);
+            const blocking = [...latestByUser.entries()].filter(([, s]) => s === 'CHANGES_REQUESTED').map(([u]) => u);
+
+            const verdict = blocking.length > 0
+              ? `FAIL — Blocking CHANGES_REQUESTED (${blocking.join(', ')})`
+              : approved.length >= 1
+                ? `PASS — Approved by ${approved.join(', ')}`
+                : 'WAITING — Needs >= 1 independent APPROVED review (no self-merge)';
+
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              const md = [
+                '## Independent Review Gate (SoD RULE-11-05)',
+                '',
+                '| Metric | Value |',
+                '| :--- | :--- |',
+                `| **PR Author** | \`@${author}\` |`,
+                `| **Independent Approvals** | ${approved.length ? approved.map(u => `\`@${u}\``).join(', ') : '_None yet_'} |`,
+                `| **Blocking Reviews** | ${blocking.length ? blocking.map(u => `\`@${u}\``).join(', ') : '`0`'} |`,
+                `| **Verdict** | **${verdict}** |`,
+                '',
+              ].join('\n');
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+            }
+
+            if (blocking.length > 0) {
+              core.setFailed(`Blocking CHANGES_REQUESTED review(s) from: ${blocking.join(', ')}`);
+              return;
+            }
+            if (approved.length < 1) {
+              core.setFailed('Independent review gate requires >= 1 APPROVED review from a reviewer other than the PR author.');
+              return;
+            }
+            core.info(`Independent review gate PASS — approved by: ${approved.join(', ')}`);
+
+  purchaser-guardrails:
+    name: Repo Hygiene, Domain, No-Mock, Effort CSV & SHA-256 Guardrails
+    if: github.event_name != 'pull_request_review'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -80,7 +162,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Purchaser Guardrails (0% PII, Secrets, O1=OFF, No-Mock, Domain, Links, CSV & SHA-256)
+      - name: Run Purchaser Guardrails (0% PII, Secrets, Live-IP, O1=OFF, MD Tables/Links, Effort CSV & SHA-256)
         id: repo_guard
         run: python scripts/ci_purchaser_guard.py --report-md repo_guard_report.md
 
@@ -99,6 +181,9 @@ jobs:
           else
             echo "No data/g2 unit tests yet; skipping."
           fi
+
+      - name: Verify Independent G3 Effort Auditor CLI Integrity
+        run: python scripts/audit_g3_effort_and_packages.py --help > /dev/null
 
       - name: Run G1 Corpus & Manifest Self-Validator (PowerShell Core)
         run: pwsh -NoProfile -File data/g1/scripts/validate_g1_repo.ps1
@@ -121,7 +206,7 @@ jobs:
             });
             const existing = comments.find(c => c.body && c.body.includes(marker));
             if (!failed && !existing) return;
-            const body = `${marker}\n${report}\n_Updated by Purchaser CI (\`${context.sha.slice(0, 7)}\`)_`;
+            const body = `${marker}\n${report}\n_Updated by Purchaser CI v2 (\`${context.sha.slice(0, 7)}\`)_`;
             if (existing) {
               await github.rest.issues.updateComment({
                 owner: context.repo.owner,

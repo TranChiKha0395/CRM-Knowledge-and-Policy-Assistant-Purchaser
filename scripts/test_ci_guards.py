@@ -47,6 +47,35 @@ class TestPrMetadataGuard(unittest.TestCase):
         errs = pr_guard.validate_pr_metadata("develop", "sec/CKPA-104-doc", "[CKPA-104] docs", VALID_PR_BODY)
         self.assertEqual(errs, [])
 
+    def test_role_to_path_scope_allows_valid_and_blocks_cross_role(self):
+        ok_data = pr_guard.validate_pr_metadata(
+            "develop", "data/CKPA-137-p12", "[CKPA-137] data", VALID_PR_BODY, ["data/g3/report.md"]
+        )
+        self.assertEqual(ok_data, [])
+
+        ok_docs_qa = pr_guard.validate_pr_metadata(
+            "develop",
+            "docs/CKPA-149-qa",
+            "[CKPA-149] qa",
+            VALID_PR_BODY,
+            ["governance/g4/cert.md", "scripts/audit_g3_effort_and_packages.py"],
+        )
+        self.assertEqual(ok_docs_qa, [])
+
+        bad_cross = pr_guard.validate_pr_metadata(
+            "develop", "policy/CKPA-128-audit", "[CKPA-128] policy", VALID_PR_BODY, ["security/g3/leak.md"]
+        )
+        self.assertTrue(any("[ROLE_SCOPE_VIOLATION]" in e for e in bad_cross))
+
+        bad_docs_ci = pr_guard.validate_pr_metadata(
+            "develop",
+            "docs/CKPA-195-qa",
+            "[CKPA-195] qa",
+            VALID_PR_BODY,
+            [".github/workflows/purchaser-ci.yml"],
+        )
+        self.assertTrue(any("[ROLE_SCOPE_VIOLATION]" in e for e in bad_docs_ci))
+
 
 class TestRepoGuard(unittest.TestCase):
     def test_detects_binary_bom_latex_localpath_and_broken_link(self):
@@ -95,6 +124,70 @@ class TestRepoGuard(unittest.TestCase):
             self.assertIn("[O1_SCOPE_VIOLATION]", joined)
             ann = repo_guard.format_github_annotation("[O1_SCOPE_VIOLATION] leak.md:2 O1 must be OFF")
             self.assertEqual(ann, "::error file=leak.md,line=2::[O1_SCOPE_VIOLATION] leak.md:2 O1 must be OFF")
+
+    def test_detects_live_ip_and_malformed_markdown_table_with_escaped_pipe_safe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "bad_table.md").write_text(
+                "VM: https://20.46.119.178.sslip.io\n\n"
+                "| A | B | C |\n"
+                "| --- | --- | --- |\n"
+                "| ok `x \\| y` | ok | ok |\n"
+                "| truncated | only2 |\n",
+                encoding="utf-8",
+            )
+            _, errs = repo_guard.run_all_checks(root)
+            joined = "\n".join(errs)
+            self.assertIn("[LIVE_IP_LEAK]", joined)
+            self.assertIn("[MD_TABLE_COLUMNS]", joined)
+            # Only line 6 (truncated row) should fail, not line 5 (escaped pipe)
+            table_errs = [e for e in errs if "[MD_TABLE_COLUMNS]" in e]
+            self.assertEqual(len(table_errs), 1)
+            self.assertIn(":6 ", table_errs[0])
+
+    def test_verifies_sha256sums_manifest_pass_and_mismatch(self):
+        import hashlib
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "report.md"
+            content = b"# Clean LF Report\nLine 2\n"
+            target.write_bytes(content)
+            good_hash = hashlib.sha256(content).hexdigest()
+            (root / "SHA256SUMS.txt").write_text(f"{good_hash}  report.md\n", encoding="utf-8")
+            _, errs = repo_guard.run_all_checks(root)
+            self.assertEqual(errs, [])
+
+            # Tamper file -> must fail SHA256_MANIFEST
+            target.write_bytes(content + b"tampered\n")
+            _, errs2 = repo_guard.run_all_checks(root)
+            self.assertTrue(any("[SHA256_MANIFEST]" in e for e in errs2))
+
+    def test_audits_g3_pilot_effort_csv_valid_and_violations(self):
+        header = ",".join(repo_guard.PILOT_EFFORT_EXPECTED_HEADERS)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            good_csv = root / "effort_ok.csv"
+            good_csv.write_text(
+                f"{header}\n"
+                "EFF-1,TASK-01,ANS-1,p3-chi-kha,arm_b_ckpa,resolved,10,5,0,15,false,slot=P14,2026-12-24T12:00:00+07:00\n",
+                encoding="utf-8",
+            )
+            _, errs_ok = repo_guard.run_all_checks(root)
+            self.assertEqual(errs_ok, [])
+
+            bad_csv = root / "effort_bad.csv"
+            bad_csv.write_text(
+                f"{header}\n"
+                "EFF-1,TASK-DUP,ANS-1,s4-quyhai,arm_b_ckpa,resolved,10,5,0,99,false,note,2026-12-24T12:00:00+07:00\n"
+                "EFF-2,TASK-DUP,ANS-2,p3-chi-kha,arm_b_ckpa,resolved,10,5,0,15,false,note,2026-12-24T12:01:00+07:00\n",
+                encoding="utf-8",
+            )
+            _, errs_bad = repo_guard.run_all_checks(root)
+            joined = "\n".join(errs_bad)
+            self.assertIn("Supplier actor_id", joined)
+            self.assertIn("duplicate task_id", joined)
+            self.assertIn("total_seconds (99) != lookup+verify+rework (15)", joined)
 
 
 if __name__ == "__main__":
