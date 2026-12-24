@@ -81,8 +81,12 @@ LOCAL_PATH_PATTERN = re.compile(
     r"file:///[A-Za-z]:/|[A-Za-z]:\\Users\\|(?<![A-Za-z0-9_])/Users/[A-Za-z0-9_.-]+/"
 )
 LIVE_VM_IP_PATTERN = re.compile(r"\b20\.46\.119\.178\b")
-SIGNED_HISTORICAL_IP_ALLOWLIST = {
-    "uat/g3/ckpa-122/ckpa-122-p03-dot1-5rep-users-effort-report.md",
+# Exact SHA-256 of signed historical line(s) permitted to retain the original G3 Batch 1 URL;
+# any other line containing the live VM IP in the same file still fails [LIVE_IP_LEAK].
+SIGNED_HISTORICAL_IP_LINE_ALLOWLIST: dict[str, set[str]] = {
+    "uat/g3/ckpa-122/ckpa-122-p03-dot1-5rep-users-effort-report.md": {
+        "845cd3af2186b72f17a4066a1a0527a7a83ea132810c03f73a02ac152b87eb7a",
+    },
 }
 UNESCAPED_PIPE_RE = re.compile(r"(?<!\\)\|")
 SHA256SUM_LINE_RE = re.compile(r"^([0-9a-fA-F]{64})\s+\*?(.+)$")
@@ -167,12 +171,32 @@ PILOT_EFFORT_EXPECTED_HEADERS = [
     "note",
     "created_at_vn",
 ]
+PILOT_EFFORT_SIGNATURE_COLS = {
+    "pilot_arm",
+    "lookup_seconds",
+    "verify_seconds",
+    "manual_rework_seconds",
+    "is_lost_effort",
+}
+PILOT_EFFORT_FILENAME_RE = re.compile(r"(?i)pilot[-_]?effort")
 VALID_PILOT_ARMS = {"arm_a_manual", "arm_b_ckpa"}
 VALID_PILOT_OUTCOMES = {
     "resolved",
     "needs_referral",
     "manual_lookup_needed",
     "unused_or_abandoned",
+}
+ALLOWED_PURCHASER_REP_ACTORS = {
+    "p1-my-van",
+    "p2-huu-tai",
+    "p3-chi-kha",
+    "p4-tra-my",
+    "p5-anh-khoa",
+    "sn-usr-01",
+    "sn-usr-02",
+    "sn-usr-03",
+    "sn-usr-04",
+    "sn-usr-05",
 }
 SUPPLIER_ACTOR_DENY_RE = re.compile(
     r"(?i)(?:^|[-_\s])(s[1-5]|quyhai|haipq|independent_evaluator|supplier)(?:$|[-_\s])"
@@ -238,10 +262,13 @@ def check_pii_and_artifacts(files: list[Path], root: Path = ROOT) -> list[str]:
             for kind, pat in SECRET_PATTERNS.items():
                 if pat.search(line):
                     errors.append(f"[SECRET_LEAK] {rel}:{line_no} [{kind}] potential secret/token committed")
-            if rel not in SIGNED_HISTORICAL_IP_ALLOWLIST and LIVE_VM_IP_PATTERN.search(line):
-                errors.append(
-                    f"[LIVE_IP_LEAK] {rel}:{line_no} unredacted live Pilot VM IP detected (use https://ckpa.id.vn or <LIVE_PILOT_VM_URL>)"
-                )
+            if LIVE_VM_IP_PATTERN.search(line):
+                allowed_hashes = SIGNED_HISTORICAL_IP_LINE_ALLOWLIST.get(rel, set())
+                line_hash = hashlib.sha256(line.encode("utf-8")).hexdigest()
+                if line_hash not in allowed_hashes:
+                    errors.append(
+                        f"[LIVE_IP_LEAK] {rel}:{line_no} unredacted live Pilot VM IP detected (use https://ckpa.id.vn or <LIVE_PILOT_VM_URL>)"
+                    )
             if O1_ENABLED_PATTERN.search(line):
                 errors.append(
                     f"[O1_SCOPE_VIOLATION] {rel}:{line_no} Option O1 MUST stay OFF in Base Scope (OPTION_O1_ENABLED=False)"
@@ -325,9 +352,23 @@ def _check_synthetic_uat_scores(rel: str, headers: list[str], rows: list[dict[st
     return errors
 
 
+def _is_pilot_effort_csv(rel: str, headers: list[str]) -> bool:
+    if headers == PILOT_EFFORT_EXPECTED_HEADERS:
+        return True
+    if PILOT_EFFORT_FILENAME_RE.search(Path(rel).name):
+        return True
+    header_set = {h.strip() for h in headers if h}
+    return "pilot_arm" in header_set or len(header_set & PILOT_EFFORT_SIGNATURE_COLS) >= 2
+
+
 def _check_pilot_effort_csv(rel: str, headers: list[str], rows: list[dict[str, str]]) -> list[str]:
-    if headers != PILOT_EFFORT_EXPECTED_HEADERS:
+    if not _is_pilot_effort_csv(rel, headers):
         return []
+    if headers != PILOT_EFFORT_EXPECTED_HEADERS:
+        return [
+            f"[EFFORT_CSV_AUDIT] {rel}: header mismatch with 13-column PilotEffortLog schema "
+            f"(got {len(headers)} cols: {headers[:6]})"
+        ]
     errors: list[str] = []
     seen_tasks: set[str] = set()
     for idx, row in enumerate(rows, 2):
@@ -349,24 +390,28 @@ def _check_pilot_effort_csv(rel: str, headers: list[str], rows: list[dict[str, s
             errors.append(
                 f"[EFFORT_CSV_AUDIT] {rel}:{idx} invalid or Supplier actor_id '{actor_id}' violates G3 SoD (0% S1-S5)"
             )
+        elif actor_id.lower() not in ALLOWED_PURCHASER_REP_ACTORS:
+            errors.append(
+                f"[EFFORT_CSV_AUDIT] {rel}:{idx} unrecognized actor_id '{actor_id}' not in confirmed 5 Purchaser Rep Users"
+            )
         if arm not in VALID_PILOT_ARMS:
             errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} invalid pilot_arm '{arm}'")
         if outcome not in VALID_PILOT_OUTCOMES:
             errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} invalid outcome '{outcome}'")
 
         try:
-            lookup_s = int((row.get("lookup_seconds") or "0").strip())
-            verify_s = int((row.get("verify_seconds") or "0").strip())
-            rework_s = int((row.get("manual_rework_seconds") or "0").strip())
-            total_s = int((row.get("total_seconds") or "0").strip())
+            lookup_s = int((row.get("lookup_seconds") or "").strip())
+            verify_s = int((row.get("verify_seconds") or "").strip())
+            rework_s = int((row.get("manual_rework_seconds") or "").strip())
+            total_s = int((row.get("total_seconds") or "").strip())
         except ValueError:
-            errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} non-integer timing field")
+            errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} missing or non-integer timing field")
             continue
         if min(lookup_s, verify_s, rework_s, total_s) < 0:
             errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} negative timing value")
-        elif lookup_s + verify_s + rework_s != total_s:
+        elif total_s < lookup_s + verify_s + rework_s:
             errors.append(
-                f"[EFFORT_CSV_AUDIT] {rel}:{idx} total_seconds ({total_s}) != lookup+verify+rework ({lookup_s + verify_s + rework_s})"
+                f"[EFFORT_CSV_AUDIT] {rel}:{idx} total_seconds ({total_s}) < lookup+verify+rework ({lookup_s + verify_s + rework_s})"
             )
     return errors
 

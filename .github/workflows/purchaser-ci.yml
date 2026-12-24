@@ -41,6 +41,7 @@ jobs:
         env:
           PR_BASE_REF: ${{ github.base_ref }}
         run: |
+          set -euo pipefail
           CHANGED_FILES=$(git diff --name-only "origin/$PR_BASE_REF...HEAD")
           python scripts/ci_pr_metadata_guard.py --changed-files "$CHANGED_FILES" --report-md pr_gate_report.md
 
@@ -97,7 +98,17 @@ jobs:
               core.setFailed('Missing pull_request payload.');
               return;
             }
-            const author = (pr.user && pr.user.login || '').toLowerCase();
+            const { data: freshPr } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+            });
+            const headSha = freshPr.head && freshPr.head.sha;
+            if (!headSha) {
+              core.setFailed('Unable to determine current PR head commit SHA.');
+              return;
+            }
+            const author = (freshPr.user && freshPr.user.login || '').toLowerCase();
             const reviews = await github.paginate(github.rest.pulls.listReviews, {
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -109,17 +120,26 @@ jobs:
               const login = (r.user && r.user.login || '').toLowerCase();
               if (!login || login === author) continue;
               if (['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'].includes(r.state)) {
-                latestByUser.set(login, r.state);
+                latestByUser.set(login, { state: r.state, commitId: r.commit_id || '' });
               }
             }
-            const approved = [...latestByUser.entries()].filter(([, s]) => s === 'APPROVED').map(([u]) => u);
-            const blocking = [...latestByUser.entries()].filter(([, s]) => s === 'CHANGES_REQUESTED').map(([u]) => u);
+            const approved = [...latestByUser.entries()]
+              .filter(([, rec]) => rec.state === 'APPROVED' && rec.commitId === headSha)
+              .map(([u]) => u);
+            const staleApproved = [...latestByUser.entries()]
+              .filter(([, rec]) => rec.state === 'APPROVED' && rec.commitId !== headSha)
+              .map(([u]) => u);
+            const blocking = [...latestByUser.entries()]
+              .filter(([, rec]) => rec.state === 'CHANGES_REQUESTED')
+              .map(([u]) => u);
 
             const verdict = blocking.length > 0
               ? `FAIL — Blocking CHANGES_REQUESTED (${blocking.join(', ')})`
               : approved.length >= 1
-                ? `PASS — Approved by ${approved.join(', ')}`
-                : 'WAITING — Needs >= 1 independent APPROVED review (no self-merge)';
+                ? `PASS — Approved on \`${headSha.slice(0, 7)}\` by ${approved.join(', ')}`
+                : staleApproved.length > 0
+                  ? `WAITING — Stale approval(s) from ${staleApproved.join(', ')} predate head \`${headSha.slice(0, 7)}\`; re-approval required`
+                  : 'WAITING — Needs >= 1 independent APPROVED review on current HEAD (no self-merge)';
 
             if (process.env.GITHUB_STEP_SUMMARY) {
               const md = [
@@ -128,7 +148,9 @@ jobs:
                 '| Metric | Value |',
                 '| :--- | :--- |',
                 `| **PR Author** | \`@${author}\` |`,
-                `| **Independent Approvals** | ${approved.length ? approved.map(u => `\`@${u}\``).join(', ') : '_None yet_'} |`,
+                `| **Current Head SHA** | \`${headSha.slice(0, 7)}\` |`,
+                `| **Independent Approvals (Current HEAD)** | ${approved.length ? approved.map(u => `\`@${u}\``).join(', ') : '_None yet_'} |`,
+                `| **Stale Approvals (Older Commits)** | ${staleApproved.length ? staleApproved.map(u => `\`@${u}\``).join(', ') : '`0`'} |`,
                 `| **Blocking Reviews** | ${blocking.length ? blocking.map(u => `\`@${u}\``).join(', ') : '`0`'} |`,
                 `| **Verdict** | **${verdict}** |`,
                 '',
@@ -141,10 +163,14 @@ jobs:
               return;
             }
             if (approved.length < 1) {
-              core.setFailed('Independent review gate requires >= 1 APPROVED review from a reviewer other than the PR author.');
+              core.setFailed(
+                staleApproved.length > 0
+                  ? `Stale APPROVED review(s) (${staleApproved.join(', ')}) do not match current head ${headSha.slice(0, 7)}; fresh independent APPROVED review required.`
+                  : 'Independent review gate requires >= 1 APPROVED review on the current HEAD commit from a reviewer other than the PR author.'
+              );
               return;
             }
-            core.info(`Independent review gate PASS — approved by: ${approved.join(', ')}`);
+            core.info(`Independent review gate PASS on ${headSha.slice(0, 7)} — approved by: ${approved.join(', ')}`);
 
   purchaser-guardrails:
     name: Repo Hygiene, Domain, No-Mock, Effort CSV & SHA-256 Guardrails

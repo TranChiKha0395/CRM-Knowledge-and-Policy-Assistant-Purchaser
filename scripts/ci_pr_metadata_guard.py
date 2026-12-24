@@ -58,12 +58,16 @@ UNCHECKED_BOX_RE = re.compile(r"^\s*-\s*\[\s\]\s+\S+", re.MULTILINE)
 
 def validate_role_scope(head_ref: str, changed_files: list[str] | None) -> list[str]:
     if not changed_files:
-        return []
+        return [
+            "[ROLE_SCOPE_VIOLATION] Danh sách tệp thay đổi (`changed_files`) bị thiếu hoặc rỗng — fail-closed."
+        ]
     head = (head_ref or "").strip()
     errors: list[str] = []
     cleaned = [f.strip().replace("\\", "/") for f in changed_files if f and f.strip()]
     if not cleaned:
-        return []
+        return [
+            "[ROLE_SCOPE_VIOLATION] Danh sách tệp thay đổi (`changed_files`) bị thiếu hoặc rỗng — fail-closed."
+        ]
 
     for prefix, allowed_paths in ROLE_PATH_ALLOWLIST.items():
         if head.startswith(prefix):
@@ -141,7 +145,8 @@ def validate_pr_metadata(
                     f"[SOD_CHECKLIST] Mục `## SoD & Compliance Checklist` cần tích đủ tối thiểu `5/5` mục `[x]` (hiện có `{checked}`)."
                 )
 
-        errors.extend(validate_role_scope(head, changed_files))
+        if changed_files is not None:
+            errors.extend(validate_role_scope(head, changed_files))
 
     return errors
 
@@ -209,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
     changed_files = [line.strip() for line in (args.changed_files or "").splitlines() if line.strip()]
 
     errors = validate_pr_metadata(base_ref, head_ref, title, body, changed_files=changed_files)
-    changed_count = len(changed_files) if args.changed_files else None
+    changed_count = len(changed_files) if base_ref == "develop" or changed_files else None
     _write_summary(base_ref, head_ref, errors, changed_count)
     if args.report_md:
         with open(args.report_md, "w", encoding="utf-8") as fp:
