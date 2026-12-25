@@ -80,6 +80,16 @@ INLINE_LATEX_PATTERN = re.compile(
 LOCAL_PATH_PATTERN = re.compile(
     r"file:///[A-Za-z]:/|[A-Za-z]:\\Users\\|(?<![A-Za-z0-9_])/Users/[A-Za-z0-9_.-]+/"
 )
+LIVE_VM_IP_PATTERN = re.compile(r"\b20\.46\.119\.178\b")
+# Exact SHA-256 of signed historical line(s) permitted to retain the original G3 Batch 1 URL;
+# any other line containing the live VM IP in the same file still fails [LIVE_IP_LEAK].
+SIGNED_HISTORICAL_IP_LINE_ALLOWLIST: dict[str, set[str]] = {
+    "uat/g3/ckpa-122/ckpa-122-p03-dot1-5rep-users-effort-report.md": {
+        "845cd3af2186b72f17a4066a1a0527a7a83ea132810c03f73a02ac152b87eb7a",
+    },
+}
+UNESCAPED_PIPE_RE = re.compile(r"(?<!\\)\|")
+SHA256SUM_LINE_RE = re.compile(r"^([0-9a-fA-F]{64})\s+\*?(.+)$")
 HALLUCINATED_DOMAIN_TEXT_PATTERN = re.compile(
     r"(?i)chính\s+sách\s+vận\s+chuyển|chính\s+sách\s+đổi\s+trả\s*(?:&|và)\s*hoàn\s+tiền|họ\s*1\s*\(\s*đổi\s+trả\s*\)|họ\s*3\s*\(\s*vận\s+chuyển\s*\)"
 )
@@ -146,6 +156,52 @@ CRITICAL_FIELDS_EXPECTED_HEADERS = [
 
 MAX_PASSAGE_CHARS = 6000
 
+PILOT_EFFORT_EXPECTED_HEADERS = [
+    "id",
+    "task_id",
+    "answer_package_id",
+    "actor_id",
+    "pilot_arm",
+    "outcome",
+    "lookup_seconds",
+    "verify_seconds",
+    "manual_rework_seconds",
+    "total_seconds",
+    "is_lost_effort",
+    "note",
+    "created_at_vn",
+]
+PILOT_EFFORT_SIGNATURE_COLS = {
+    "pilot_arm",
+    "lookup_seconds",
+    "verify_seconds",
+    "manual_rework_seconds",
+    "is_lost_effort",
+}
+PILOT_EFFORT_FILENAME_RE = re.compile(r"(?i)pilot[-_]?effort")
+VALID_PILOT_ARMS = {"arm_a_manual", "arm_b_ckpa"}
+VALID_PILOT_OUTCOMES = {
+    "resolved",
+    "needs_referral",
+    "manual_lookup_needed",
+    "unused_or_abandoned",
+}
+ALLOWED_PURCHASER_REP_ACTORS = {
+    "p1-my-van",
+    "p2-huu-tai",
+    "p3-chi-kha",
+    "p4-tra-my",
+    "p5-anh-khoa",
+    "sn-usr-01",
+    "sn-usr-02",
+    "sn-usr-03",
+    "sn-usr-04",
+    "sn-usr-05",
+}
+SUPPLIER_ACTOR_DENY_RE = re.compile(
+    r"(?i)(?:^|[-_\s])(s[1-5]|quyhai|haipq|independent_evaluator|supplier)(?:$|[-_\s])"
+)
+
 
 def iter_repo_files(root: Path) -> list[Path]:
     result: list[Path] = []
@@ -194,16 +250,25 @@ def check_pii_and_artifacts(files: list[Path], root: Path = ROOT) -> list[str]:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         in_code_fence = False
+        table_expected_cols: int | None = None
         for line_no, line in enumerate(text.splitlines(), 1):
             stripped = line.strip()
             if stripped.startswith("```"):
                 in_code_fence = not in_code_fence
+                table_expected_cols = None
             for kind, pat in PII_PATTERNS.items():
                 for match in pat.findall(line):
                     errors.append(f"[PII_HIT] {rel}:{line_no} [{kind}] -> {match}")
             for kind, pat in SECRET_PATTERNS.items():
                 if pat.search(line):
                     errors.append(f"[SECRET_LEAK] {rel}:{line_no} [{kind}] potential secret/token committed")
+            if LIVE_VM_IP_PATTERN.search(line):
+                allowed_hashes = SIGNED_HISTORICAL_IP_LINE_ALLOWLIST.get(rel, set())
+                line_hash = hashlib.sha256(line.encode("utf-8")).hexdigest()
+                if line_hash not in allowed_hashes:
+                    errors.append(
+                        f"[LIVE_IP_LEAK] {rel}:{line_no} unredacted live Pilot VM IP detected (use https://ckpa.id.vn or <LIVE_PILOT_VM_URL>)"
+                    )
             if O1_ENABLED_PATTERN.search(line):
                 errors.append(
                     f"[O1_SCOPE_VIOLATION] {rel}:{line_no} Option O1 MUST stay OFF in Base Scope (OPTION_O1_ENABLED=False)"
@@ -224,6 +289,17 @@ def check_pii_and_artifacts(files: list[Path], root: Path = ROOT) -> list[str]:
                 )
 
             if path.suffix.lower() == ".md" and not in_code_fence:
+                if stripped.startswith("|") and stripped.endswith("|") and len(stripped) >= 2:
+                    cols = len(UNESCAPED_PIPE_RE.split(stripped[1:-1]))
+                    if table_expected_cols is None:
+                        table_expected_cols = cols
+                    elif cols != table_expected_cols:
+                        errors.append(
+                            f"[MD_TABLE_COLUMNS] {rel}:{line_no} Markdown table has {cols} column(s), expected {table_expected_cols}"
+                        )
+                else:
+                    table_expected_cols = None
+
                 for m in MD_LINK_PATTERN.finditer(line):
                     raw_target = m.group(1).strip().split()[0].strip("<>")
                     if not raw_target or raw_target.startswith(
@@ -273,6 +349,70 @@ def _check_synthetic_uat_scores(rel: str, headers: list[str], rows: list[dict[st
             f"[NO_MOCK_VIOLATION] {rel}: {top3_total}/{len(rows)} rows repeat only {len(counts)} identical "
             f"score/comment templates — synthetic/mock UAT data is strictly prohibited!"
         )
+    return errors
+
+
+def _is_pilot_effort_csv(rel: str, headers: list[str]) -> bool:
+    if headers == PILOT_EFFORT_EXPECTED_HEADERS:
+        return True
+    if PILOT_EFFORT_FILENAME_RE.search(Path(rel).name):
+        return True
+    header_set = {h.strip() for h in headers if h}
+    return "pilot_arm" in header_set or len(header_set & PILOT_EFFORT_SIGNATURE_COLS) >= 2
+
+
+def _check_pilot_effort_csv(rel: str, headers: list[str], rows: list[dict[str, str]]) -> list[str]:
+    if not _is_pilot_effort_csv(rel, headers):
+        return []
+    if headers != PILOT_EFFORT_EXPECTED_HEADERS:
+        return [
+            f"[EFFORT_CSV_AUDIT] {rel}: header mismatch with 13-column PilotEffortLog schema "
+            f"(got {len(headers)} cols: {headers[:6]})"
+        ]
+    errors: list[str] = []
+    seen_tasks: set[str] = set()
+    for idx, row in enumerate(rows, 2):
+        task_id = (row.get("task_id") or "").strip()
+        actor_id = (row.get("actor_id") or "").strip()
+        arm = (row.get("pilot_arm") or "").strip()
+        outcome = (row.get("outcome") or "").strip()
+
+        if not task_id:
+            errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} missing task_id")
+        elif task_id in seen_tasks:
+            errors.append(
+                f"[EFFORT_CSV_AUDIT] {rel}:{idx} duplicate task_id '{task_id}' violates once-only counting"
+            )
+        else:
+            seen_tasks.add(task_id)
+
+        if not actor_id or SUPPLIER_ACTOR_DENY_RE.search(actor_id):
+            errors.append(
+                f"[EFFORT_CSV_AUDIT] {rel}:{idx} invalid or Supplier actor_id '{actor_id}' violates G3 SoD (0% S1-S5)"
+            )
+        elif actor_id.lower() not in ALLOWED_PURCHASER_REP_ACTORS:
+            errors.append(
+                f"[EFFORT_CSV_AUDIT] {rel}:{idx} unrecognized actor_id '{actor_id}' not in confirmed 5 Purchaser Rep Users"
+            )
+        if arm not in VALID_PILOT_ARMS:
+            errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} invalid pilot_arm '{arm}'")
+        if outcome not in VALID_PILOT_OUTCOMES:
+            errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} invalid outcome '{outcome}'")
+
+        try:
+            lookup_s = int((row.get("lookup_seconds") or "").strip())
+            verify_s = int((row.get("verify_seconds") or "").strip())
+            rework_s = int((row.get("manual_rework_seconds") or "").strip())
+            total_s = int((row.get("total_seconds") or "").strip())
+        except ValueError:
+            errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} missing or non-integer timing field")
+            continue
+        if min(lookup_s, verify_s, rework_s, total_s) < 0:
+            errors.append(f"[EFFORT_CSV_AUDIT] {rel}:{idx} negative timing value")
+        elif total_s < lookup_s + verify_s + rework_s:
+            errors.append(
+                f"[EFFORT_CSV_AUDIT] {rel}:{idx} total_seconds ({total_s}) < lookup+verify+rework ({lookup_s + verify_s + rework_s})"
+            )
     return errors
 
 
@@ -333,6 +473,7 @@ def check_csv_contracts(files: list[Path], root: Path = ROOT) -> list[str]:
 
         if not is_fixture:
             errors.extend(_check_policy_family_mapping(rel, headers, rows))
+            errors.extend(_check_pilot_effort_csv(rel, headers, rows))
             if rel.startswith("uat/"):
                 errors.extend(_check_synthetic_uat_scores(rel, headers, rows))
 
@@ -396,6 +537,42 @@ def check_g1_manifests(root: Path = ROOT) -> list[str]:
     return errors
 
 
+def check_sha256sums_manifests(files: list[Path], root: Path = ROOT) -> list[str]:
+    """Verify every SHA256SUMS.txt manifest (G1/G2/G3/G4) using LF-normalized bytes."""
+    errors: list[str] = []
+    for path in files:
+        if path.name != "SHA256SUMS.txt":
+            continue
+        rel = path.relative_to(root).as_posix()
+        entries = 0
+        for line_no, raw_line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            stripped = raw_line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            m = SHA256SUM_LINE_RE.match(stripped)
+            if not m:
+                errors.append(f"[SHA256_MANIFEST] {rel}:{line_no} malformed SHA256SUMS entry -> {stripped[:80]}")
+                continue
+            entries += 1
+            expected = m.group(1).lower()
+            target_name = m.group(2).strip().replace("\\", "/")
+            if target_name.startswith("./"):
+                target_name = target_name[2:]
+            target_path = path.parent / target_name
+            if not target_path.exists():
+                errors.append(f"[SHA256_MANIFEST] {rel}:{line_no} missing referenced file -> {target_name}")
+                continue
+            actual_lf = hashlib.sha256(target_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            if actual_lf != expected:
+                errors.append(
+                    f"[SHA256_MANIFEST] {rel}:{line_no} SHA-256 mismatch for {target_name} "
+                    f"(expected {expected[:12]}, got {actual_lf[:12]})"
+                )
+        if entries == 0:
+            errors.append(f"[SHA256_MANIFEST] {rel}: manifest contains 0 entries")
+    return errors
+
+
 ERROR_LOC_RE = re.compile(r"^\[[A-Z0-9_]+\]\s+([^\s:]+)(?::(\d+))?(.*)$")
 
 
@@ -409,13 +586,27 @@ def format_github_annotation(err: str) -> str:
     return f"::error file={rel}::{err}"
 
 
-def build_markdown_report(scanned_count: int, errors: list[str]) -> str:
-    lines = ["## Purchaser Repo Guardrails Summary\n"]
+def build_markdown_report(
+    scanned_count: int,
+    errors: list[str],
+    category_counts: dict[str, int] | None = None,
+) -> str:
+    lines = ["## Purchaser Repo Guardrails Summary (CI v2)\n"]
     lines.append(f"- **Files scanned:** `{scanned_count}`")
     if not errors:
         lines.append("- **Verdict:** **PASS (0 violations)**\n")
     else:
         lines.append(f"- **Verdict:** **FAIL ({len(errors)} violation(s) — cần sửa trước khi merge)**\n")
+
+    if category_counts:
+        lines.append("| Guardrail Layer | Violations | Status |")
+        lines.append("| :--- | :---: | :---: |")
+        for label, cnt in category_counts.items():
+            status = "PASS" if cnt == 0 else "FAIL"
+            lines.append(f"| {label} | `{cnt}` | **{status}** |")
+        lines.append("")
+
+    if errors:
         lines.append("### Danh sách lỗi cần khắc phục")
         for err in errors[:50]:
             lines.append(f"- `{err}`")
@@ -424,23 +615,42 @@ def build_markdown_report(scanned_count: int, errors: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _write_step_summary(scanned_count: int, errors: list[str]) -> None:
+def _write_step_summary(
+    scanned_count: int,
+    errors: list[str],
+    category_counts: dict[str, int] | None = None,
+) -> None:
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not summary_path:
         return
     with open(summary_path, "a", encoding="utf-8") as fp:
-        fp.write(build_markdown_report(scanned_count, errors))
+        fp.write(build_markdown_report(scanned_count, errors, category_counts))
+
+
+def run_all_checks_detailed(root: Path = ROOT) -> tuple[int, list[str], dict[str, int]]:
+    files = iter_repo_files(root)
+    c_forbidden = check_forbidden_files(files, root)
+    c_bom = check_utf8_bom(files, root)
+    c_content = check_pii_and_artifacts(files, root)
+    c_csv = check_csv_contracts(files, root)
+    c_g1 = check_g1_manifests(root)
+    c_sha = check_sha256sums_manifests(files, root)
+
+    category_counts = {
+        "Chinese Wall & Binary Ban": len(c_forbidden),
+        "UTF-8 No-BOM Hygiene": len(c_bom),
+        "PII / Secrets / Live-IP / O1 / MD Links & Tables": len(c_content),
+        "CSV Schemas (21/23), No-Mock & G3 Effort Audit": len(c_csv),
+        "G1 Corpus Manifests": len(c_g1),
+        "Repo SHA256SUMS.txt Manifests (G1-G4)": len(c_sha),
+    }
+    errors = c_forbidden + c_bom + c_content + c_csv + c_g1 + c_sha
+    return len(files), errors, category_counts
 
 
 def run_all_checks(root: Path = ROOT) -> tuple[int, list[str]]:
-    files = iter_repo_files(root)
-    errors: list[str] = []
-    errors.extend(check_forbidden_files(files, root))
-    errors.extend(check_utf8_bom(files, root))
-    errors.extend(check_pii_and_artifacts(files, root))
-    errors.extend(check_csv_contracts(files, root))
-    errors.extend(check_g1_manifests(root))
-    return len(files), errors
+    scanned_count, errors, _ = run_all_checks_detailed(root)
+    return scanned_count, errors
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -448,10 +658,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--report-md", help="Optional path to write Markdown summary report")
     args = parser.parse_args(argv)
 
-    scanned_count, errors = run_all_checks(ROOT)
-    _write_step_summary(scanned_count, errors)
+    scanned_count, errors, category_counts = run_all_checks_detailed(ROOT)
+    _write_step_summary(scanned_count, errors, category_counts)
     if args.report_md:
-        Path(args.report_md).write_text(build_markdown_report(scanned_count, errors), encoding="utf-8")
+        Path(args.report_md).write_text(
+            build_markdown_report(scanned_count, errors, category_counts), encoding="utf-8"
+        )
 
     print(f"Purchaser CI Guard scanned {scanned_count} file(s).")
     if errors:
@@ -464,8 +676,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print(
-        "PASSED: 0 forbidden/BOM files, 0 PII/secret/AI/LaTeX/legacy/local-path/O1 hits, "
-        "SongNhat domain & No-Mock OK, exact 21/23 CSV schemas & G1 SHA-256 manifests verified."
+        "PASSED: 0 forbidden/BOM files, 0 PII/secret/live-IP/AI/LaTeX/legacy/local-path/O1 hits, "
+        "MD links & tables OK, SongNhat domain, No-Mock, 21/23 CSV, G3 Effort & all SHA-256 manifests verified."
     )
     return 0
 

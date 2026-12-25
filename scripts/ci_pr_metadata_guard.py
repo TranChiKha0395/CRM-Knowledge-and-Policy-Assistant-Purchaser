@@ -32,6 +32,19 @@ ALLOWED_DEV_PREFIXES = (
     "ci/",
 )
 
+# Role-based directory boundaries (RFP Muc 11 / SoD)
+ROLE_PATH_ALLOWLIST: dict[str, tuple[str, ...]] = {
+    "gov/": ("governance/", "docs/", "README.md"),
+    "policy/": ("policy/", "docs/"),
+    "data/": ("data/", "docs/"),
+    "uat/": ("uat/", "docs/"),
+    "sec/": ("security/", "docs/"),
+    "ci/": (".github/", "scripts/", ".gitattributes", "docs/", "README.md"),
+}
+
+# `docs/` (used by [S4] & cross-role documentation) must not alter CI workflows or CI guardrails
+DOCS_FORBIDDEN_PREFIXES = (".github/", "scripts/ci_", ".gitattributes")
+
 REQUIRED_PR_SECTIONS = (
     "## Related Jira Issue",
     "## Evidence",
@@ -43,7 +56,45 @@ CHECKED_BOX_RE = re.compile(r"^\s*-\s*\[[xX]\]\s+\S+", re.MULTILINE)
 UNCHECKED_BOX_RE = re.compile(r"^\s*-\s*\[\s\]\s+\S+", re.MULTILINE)
 
 
-def validate_pr_metadata(base_ref: str, head_ref: str, title: str, body: str) -> list[str]:
+def validate_role_scope(head_ref: str, changed_files: list[str] | None) -> list[str]:
+    if not changed_files:
+        return [
+            "[ROLE_SCOPE_VIOLATION] Danh sách tệp thay đổi (`changed_files`) bị thiếu hoặc rỗng — fail-closed."
+        ]
+    head = (head_ref or "").strip()
+    errors: list[str] = []
+    cleaned = [f.strip().replace("\\", "/") for f in changed_files if f and f.strip()]
+    if not cleaned:
+        return [
+            "[ROLE_SCOPE_VIOLATION] Danh sách tệp thay đổi (`changed_files`) bị thiếu hoặc rỗng — fail-closed."
+        ]
+
+    for prefix, allowed_paths in ROLE_PATH_ALLOWLIST.items():
+        if head.startswith(prefix):
+            for fpath in cleaned:
+                if not any(fpath == ap or fpath.startswith(ap) for ap in allowed_paths):
+                    errors.append(
+                        f"[ROLE_SCOPE_VIOLATION] Nhánh `{head}` (phạm vi `{prefix}`) không được sửa tệp ngoài vùng: "
+                        f"`{fpath}` (chỉ cho phép: {', '.join(allowed_paths)})."
+                    )
+            return errors
+
+    if head.startswith("docs/"):
+        for fpath in cleaned:
+            if any(fpath == fp or fpath.startswith(fp) for fp in DOCS_FORBIDDEN_PREFIXES):
+                errors.append(
+                    f"[ROLE_SCOPE_VIOLATION] Nhánh `docs/` không được sửa hạ tầng CI/CODEOWNERS: `{fpath}` (dùng nhánh `ci/`)."
+                )
+    return errors
+
+
+def validate_pr_metadata(
+    base_ref: str,
+    head_ref: str,
+    title: str,
+    body: str,
+    changed_files: list[str] | None = None,
+) -> list[str]:
     errors: list[str] = []
     base = (base_ref or "").strip()
     head = (head_ref or "").strip()
@@ -94,32 +145,53 @@ def validate_pr_metadata(base_ref: str, head_ref: str, title: str, body: str) ->
                     f"[SOD_CHECKLIST] Mục `## SoD & Compliance Checklist` cần tích đủ tối thiểu `5/5` mục `[x]` (hiện có `{checked}`)."
                 )
 
+        if changed_files is not None:
+            errors.extend(validate_role_scope(head, changed_files))
+
     return errors
 
 
-def build_summary_md(base_ref: str, head_ref: str, errors: list[str]) -> str:
-    lines = ["## PR Governance & SoD Checklist Gate\n"]
-    lines.append(f"- **Route:** `{head_ref}` -> `{base_ref}`")
-    if not errors:
-        lines.append("- **Verdict:** **PASS**\n")
-    else:
-        lines.append(f"- **Verdict:** **FAIL ({len(errors)} lỗi quản trị PR)**\n")
+def build_summary_md(
+    base_ref: str,
+    head_ref: str,
+    errors: list[str],
+    changed_count: int | None = None,
+) -> str:
+    lines = ["## PR Governance, Role-Scope & SoD Checklist Gate (CI v2)\n"]
+    lines.append("| Check | Value |")
+    lines.append("| :--- | :--- |")
+    lines.append(f"| **Route** | `{head_ref}` -> `{base_ref}` |")
+    if changed_count is not None:
+        lines.append(f"| **Changed Files** | `{changed_count}` |")
+    verdict = "**PASS**" if not errors else f"**FAIL ({len(errors)} lỗi quản trị PR)**"
+    lines.append(f"| **Verdict** | {verdict} |\n")
+    if errors:
         for err in errors:
             lines.append(f"- {err}")
     return "\n".join(lines) + "\n"
 
 
-def _write_summary(base_ref: str, head_ref: str, errors: list[str]) -> None:
+def _write_summary(
+    base_ref: str,
+    head_ref: str,
+    errors: list[str],
+    changed_count: int | None = None,
+) -> None:
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not summary_path:
         return
     with open(summary_path, "a", encoding="utf-8") as fp:
-        fp.write(build_summary_md(base_ref, head_ref, errors))
+        fp.write(build_summary_md(base_ref, head_ref, errors, changed_count))
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PR Governance & SoD Checklist Gatekeeper")
     parser.add_argument("--report-md", help="Optional path to write Markdown summary report")
+    parser.add_argument(
+        "--changed-files",
+        default="",
+        help="Optional newline-separated list of changed repo-relative paths for Role-to-Path scope check",
+    )
     args = parser.parse_args(argv)
 
     event_path = os.environ.get("GITHUB_EVENT_PATH")
@@ -139,12 +211,14 @@ def main(argv: list[str] | None = None) -> int:
     head_ref = pr.get("head", {}).get("ref", "")
     title = pr.get("title", "")
     body = pr.get("body") or ""
+    changed_files = [line.strip() for line in (args.changed_files or "").splitlines() if line.strip()]
 
-    errors = validate_pr_metadata(base_ref, head_ref, title, body)
-    _write_summary(base_ref, head_ref, errors)
+    errors = validate_pr_metadata(base_ref, head_ref, title, body, changed_files=changed_files)
+    changed_count = len(changed_files) if base_ref == "develop" or changed_files else None
+    _write_summary(base_ref, head_ref, errors, changed_count)
     if args.report_md:
         with open(args.report_md, "w", encoding="utf-8") as fp:
-            fp.write(build_summary_md(base_ref, head_ref, errors))
+            fp.write(build_summary_md(base_ref, head_ref, errors, changed_count))
 
     print(f"Checking PR metadata: {head_ref} -> {base_ref}")
     if errors:
