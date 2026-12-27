@@ -19,11 +19,11 @@
 | STT | Mã `FBK-*` | Nhãn KNW 07 | `answer_package_id` | `auto_applied` | Trạng thái duyệt `[P2]` |
 |---:|---|---|---|---|---|
 | 1 | `FBK-B6C9520F76` | `missing_source` | `ANS-2EC148B2AE` | `false` | Đã rà soát thủ công |
-| 2 | `FBK-6C34277208` | `missing_source` | `ANS-2EC148B2AE` | `false` | Đã rà soát thủ công |
+| 2 | `FBK-6C34277208` | `missing_source` | `null` | `false` | Đã rà soát thủ công |
 | 3 | `FBK-72F2744229` | `outdated_rule` | `ANS-2EC148B2AE` | `false` | Đã rà soát thủ công |
 | 4 | `FBK-7B7FFC16E4` | `wrong_scope` | `ANS-2EC148B2AE` | `false` | Đã rà soát thủ công |
 | 5 | `FBK-CA17948ABF` | `missing_exception` | `ANS-2EC148B2AE` | `false` | Đã rà soát thủ công |
-| 6 | `FBK-723C1B41F4` | `rejected` | `null` | `false` | Đã rà soát thủ công |
+| 6 | `FBK-723C1B41F4` | `rejected` | `ANS-2EC148B2AE` | `false` | Đã rà soát thủ công |
 
 ## 2. Xử lý Referral (`referrals.jsonl`) — 6/6 Closed, 0 false approval
 
