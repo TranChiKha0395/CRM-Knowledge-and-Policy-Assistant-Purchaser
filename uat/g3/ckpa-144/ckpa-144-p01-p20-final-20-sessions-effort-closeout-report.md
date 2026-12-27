@@ -55,11 +55,11 @@
 
 | Mã User | Tài khoản Live | Họ và tên (`Vai trò`) | Dòng Raw | `arm_a_manual` | `arm_b_ckpa` | Tổng đối soát | Mean Arm A (p) | Mean Arm B (p) | Trạng thái |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `SN-USR-01` | `p4-tra-my` | Ngô Thị Trà My (`[P4]`) | `29` | `14` | `14` | **`28`** | `2.83` | `0.81` | `COMPLETED (100%)` |
-| `SN-USR-02` | `p1-my-van` | Vắn Mỹ Vân (`[P1]`) | `28` | `14` | `14` | **`28`** | `1.45` | `0.81` | `COMPLETED (100%)` |
+| `SN-USR-01` | `p4-tra-my` | Ngô Thị Trà My (`[P4]`) | `29` | `14` | `14` | **`28`** | `3.32` | `1.14` | `COMPLETED (100%)` |
+| `SN-USR-02` | `p1-my-van` | Vắn Mỹ Vân (`[P1]`) | `28` | `14` | `14` | **`28`** | `1.35` | `0.66` | `COMPLETED (100%)` |
 | `SN-USR-03` | `p2-huu-tai` | Trương Đình Hữu Tài (`[P2]`) | `28` | `14` | `14` | **`28`** | `1.48` | `1.12` | `COMPLETED (100%)` |
-| `SN-USR-04` | `p3-chi-kha` | Trần Chí Kha (`[P3]`) | `28` | `14` | `14` | **`28`** | `0.73` | `0.26` | `COMPLETED (100%)` |
-| `SN-USR-05` | `p5-anh-khoa` | Nguyễn Anh Khoa (`[P5]`) | `32` | `16` | `16` | **`32`** | `3.90` | `1.25` | `COMPLETED (100%)` |
+| `SN-USR-04` | `p3-chi-kha` | Trần Chí Kha (`[P3]`) | `28` | `14` | `14` | **`28`** | `0.59` | `0.26` | `COMPLETED (100%)` |
+| `SN-USR-05` | `p5-anh-khoa` | Nguyễn Anh Khoa (`[P5]`) | `32` | `16` | `16` | **`32`** | `3.71` | `1.09` | `COMPLETED (100%)` |
 | **TỔNG** | **`5/5` Rep Users** | **`0%` nhân sự `S1–S5`** | **`145`** | **`72` (`50.00%`)** | **`72` (`50.00%`)** | **`144`** | **`2.13`** | **`0.86`** | **`PASS` (`50.0% / 50.0%`)** |
 
 ### 4.2. Phân bổ lũy kế theo Ngày lịch (`18/12/2026 -> 27/12/2026`)
@@ -85,8 +85,8 @@
 | Tổng số tác vụ riêng biệt (`distinct_task_id`) | **`144/144`** (`0` trùng lặp) | `N >= 100`, `once_only_pass = true` | **PASS** |
 | Lỗi schema / thành phần thời gian / SoD / PII | **`0` / `0` / `0` / `0`** | `0` vi phạm | **PASS** |
 | Tỷ lệ cân bằng `Arm A` vs `Arm B` | **`72A (50.00%) / 72B (50.00%)`** | `50% +/- 5.0%` (`45%–55%`) | **PASS** |
-| Thời gian `Arm A` (`arm_a_manual`, `n = 72`) | Mean **`2.13` phút** (`127.85s`) · Median **`1.73` phút** (`104.00s`, IQR `2.26`p) | Nhánh đối chứng thủ công | **VERIFIED** |
-| Thời gian `Arm B` (`arm_b_ckpa`, `n = 72`) | Mean **`0.86` phút** (`51.49s`) · Median **`0.58` phút** (`35.00s`, IQR `0.49`p) | Nhánh sử dụng CKPA | **VERIFIED** |
+| Thời gian `Arm A` (`arm_a_manual`, `n = 72`) | Mean **`2.13` phút** (`128.10s`) · Median **`1.73` phút** (`104.00s`, IQR `2.26`p) | Nhánh đối chứng thủ công | **VERIFIED** |
+| Thời gian `Arm B` (`arm_b_ckpa`, `n = 72`) | Mean **`0.86` phút** (`51.60s`) · Median **`0.58` phút** (`35.00s`, IQR `0.49`p) | Nhánh sử dụng CKPA | **VERIFIED** |
 | **Mức giảm Effort trung bình (`Arm B` vs `Arm A`)** | **`59.72%`** · Bootstrap 95% CI (`2,000` vòng): **`[46.58%, 69.49%]`** | **`>= 20.0%`** (RFP Mục 8 & Mục 9) | **PASS** |
 | **Mức giảm Effort trung vị (`Arm B` vs `Arm A`)** | **`66.35%`** · Bootstrap 95% CI (`2,000` vòng): **`[57.78%, 79.74%]`** | Báo cáo song song cùng IQR & CI | **PASS** |
 | Đối chiếu G0 Cleaned Searchable Baseline (`15.53`p / `14.30`p) | Mean giảm **`94.46%`** · Median giảm **`95.92%`** | Tham chiếu Baseline G0 (`CKPA-7`) | **PASS** |
@@ -99,7 +99,7 @@
    - Có `20` dòng đầu kỳ (`19–22/12`, trước quyết định chuẩn hóa `RETRO-P11-02`) để trống cột `note` và `23` dòng ghi `slot=/session=/family=` không ghi trường phụ `prep=`. Toàn bộ các dòng không ghi chú phụ được giữ nguyên giá trị quan sát trực tiếp trên đồng hồ (`prep_extra = 0s`, `offtab_extra = 0s`), tuyệt đối không cộng hay nội suy nhân tạo (No-Mock).
 2. **Minh bạch về `34` ca `Lost Effort` (No Metric Dilution):**
    - Phân rã `outcome` nhánh `Arm A` (`n = 72`): `72/72` `resolved` (`0` `is_lost_effort`).
-   - Phân rã `outcome` nhánh `Arm B` (`n = 72`): `39` `resolved` (trong đó `1` ca `EFF-CDE43FC48A` có `manual_rework_seconds = 120s` nên vẫn tính `is_lost_effort = true`), `29` `needs_referral`, `4` `manual_lookup_needed`, `0` `unused_or_abandoned`. Toàn bộ `34` ca này được giữ nguyên 100% trong mẫu số tính Mean/Median của `Arm B`.
+   - Phân rã `outcome` nhánh `Arm B` (`n = 72`): `39` `resolved` (trong đó `1` ca `EFF-CDE43FC48A` có `manual_rework_seconds = 120s` nên vẫn tính `is_lost_effort = true`), `30` `needs_referral`, `3` `manual_lookup_needed`, `0` `unused_or_abandoned`. Toàn bộ `34` ca này được giữ nguyên 100% trong mẫu số tính Mean/Median của `Arm B`.
    - Có `5` ca `Arm B` của `p3-chi-kha` có `total_seconds` từ `7s` đến `9s` (`EFF-7F52F3AA7A`, `EFF-EDA5EE2974`, `EFF-D38BE6DF4F`, `EFF-0FD290EA50`, `EFF-6045F219B7`), phản ánh trung thực thời gian hệ thống trả `hold` fail-closed tức thời hoặc câu trả lời ngắn đã thuộc điều khoản của Data Steward.
 3. **Nhãn slot `P19–P20` chạy sớm ngày `26/12`:**
    - `p4-tra-my` hoàn tất sớm 2 slot `G3-P19-SN-USR-01` (`EFF-AEE17A5263`) và `G3-P20-SN-USR-01` (`EFF-4D2AE4B56B`) trong ca trực ngày `26/12` (cột `note` ghi `session=P18; slot=G3-P19/P20-SN-USR-01`); `p5-anh-khoa` hoàn tất sớm 4 slot `P19–P20` ngày `25–26/12`. Ngày lịch cuối `27/12` vẫn có đủ `16` ca thực thi trực tiếp từ `p3-chi-kha` (`6`), `p1-my-van` (`6`) và `p2-huu-tai` (`4`).
