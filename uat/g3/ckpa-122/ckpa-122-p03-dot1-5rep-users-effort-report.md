@@ -19,7 +19,7 @@
 - **Điều kiện mở khóa đã xác nhận `Done`:**
   - `CKPA-184` (`Done`, Supplier PR #118 @ `542f09b`, CI `13/13 PASS`, live `OPS 02` `p95 = 6.76s <= 25.0s`, `0` failures/throttling).
   - `CKPA-133` (`Done`, Supplier PR #119 @ `afb9ab1`, Waiver `v2.2`, reset đồng hồ Pilot về `0/1000` packages & `0/2000` calls, `5/5` Purchaser Rep Users `LOCKED_VERIFIED`).
-- **Môi trường thực thi Live Pilot:** `https://20.46.119.178.sslip.io` (Azure `Japan East`, build đóng băng `v0.3.8-g3-rc @ 542f09b`, `OPTION_O1_ENABLED = False`, `LLM_ALLOW_TRAINING = False`, `LLM_ZERO_DATA_RETENTION = True`, `0% PII`, Code Freeze).
+- **Môi trường thực thi Live Pilot:** `<LIVE_PILOT_VM_URL>` (Azure `Japan East`, build đóng băng `v0.3.8-g3-rc @ 542f09b`, `OPTION_O1_ENABLED = False`, `LLM_ALLOW_TRAINING = False`, `LLM_ZERO_DATA_RETENTION = True`, `0% PII`, Code Freeze).
 
 ---
 
