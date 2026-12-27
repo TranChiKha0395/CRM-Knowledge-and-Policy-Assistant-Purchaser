@@ -1,0 +1,156 @@
+{
+  "audit_label": "CKPA-144-P01-P20-Final-144",
+  "stage": "final-del03",
+  "generated_at_vn": "2026-12-27T11:37:03.525079+07:00",
+  "effort_audit": {
+    "file": "uat/g3/ckpa-144/p01_p20_pilot_effort_logs_reconciled_ckpa203.csv",
+    "sha256": "f710553022dc428579a9e349cec8c31fb6400f76fa0caedd3204870afc181d46",
+    "total_rows": 144,
+    "distinct_task_id_count": 144,
+    "duplicate_task_id_count": 0,
+    "duplicate_task_ids": {},
+    "once_only_pass": true,
+    "missing_headers": [],
+    "schema_error_count": 0,
+    "schema_errors": [],
+    "sod_violation_count": 0,
+    "sod_violations": [],
+    "pii_hit_count": 0,
+    "pii_hits": [],
+    "arm_balance": {
+      "arm_a_manual": 72,
+      "arm_b_ckpa": 72,
+      "arm_a_pct": 50.0,
+      "arm_b_pct": 50.0,
+      "tolerance_pct": 5.0,
+      "balance_pass": true,
+      "per_actor": {
+        "p1-my-van": {
+          "arm_a_manual": 14,
+          "arm_b_ckpa": 14
+        },
+        "p2-huu-tai": {
+          "arm_a_manual": 14,
+          "arm_b_ckpa": 14
+        },
+        "p3-chi-kha": {
+          "arm_a_manual": 14,
+          "arm_b_ckpa": 14
+        },
+        "p4-tra-my": {
+          "arm_a_manual": 14,
+          "arm_b_ckpa": 14
+        },
+        "p5-anh-khoa": {
+          "arm_a_manual": 16,
+          "arm_b_ckpa": 16
+        }
+      }
+    },
+    "coverage_and_density": {
+      "active_rep_users_count": 5,
+      "rep_users_with_both_arms": 5,
+      "active_dates_count": 9,
+      "per_date_vn": {
+        "2026-12-19": {
+          "arm_a_manual": 10,
+          "arm_b_ckpa": 12
+        },
+        "2026-12-20": {
+          "arm_a_manual": 5,
+          "arm_b_ckpa": 20
+        },
+        "2026-12-21": {
+          "arm_a_manual": 6,
+          "arm_b_ckpa": 3
+        },
+        "2026-12-22": {
+          "arm_b_ckpa": 2,
+          "arm_a_manual": 5
+        },
+        "2026-12-23": {
+          "arm_a_manual": 5,
+          "arm_b_ckpa": 3
+        },
+        "2026-12-24": {
+          "arm_b_ckpa": 5,
+          "arm_a_manual": 8
+        },
+        "2026-12-25": {
+          "arm_b_ckpa": 7,
+          "arm_a_manual": 10
+        },
+        "2026-12-26": {
+          "arm_b_ckpa": 12,
+          "arm_a_manual": 15
+        },
+        "2026-12-27": {
+          "arm_a_manual": 8,
+          "arm_b_ckpa": 8
+        }
+      },
+      "outcome_by_arm": {
+        "arm_a_manual": {
+          "resolved": 72
+        },
+        "arm_b_ckpa": {
+          "resolved": 39,
+          "needs_referral": 30,
+          "manual_lookup_needed": 3
+        }
+      },
+      "lost_effort_by_arm": {
+        "arm_b_ckpa": 34
+      }
+    },
+    "outcomes": {
+      "resolved": 111,
+      "needs_referral": 30,
+      "manual_lookup_needed": 3
+    },
+    "lost_effort_count": 34,
+    "lost_effort_rate_pct": 23.61,
+    "effort_stats": {
+      "arm_a_manual": {
+        "n": 72,
+        "mean_sec": 128.1,
+        "median_sec": 104.0,
+        "q1_sec": 60.5,
+        "q3_sec": 196.25,
+        "iqr_sec": 135.75,
+        "stdev_sec": 77.74,
+        "ci95_half_width_sec": 17.96,
+        "mean_min": 2.13,
+        "median_min": 1.73,
+        "iqr_min": 2.26
+      },
+      "arm_b_ckpa": {
+        "n": 72,
+        "mean_sec": 51.6,
+        "median_sec": 35.0,
+        "q1_sec": 23.5,
+        "q3_sec": 53.0,
+        "iqr_sec": 29.5,
+        "stdev_sec": 55.89,
+        "ci95_half_width_sec": 12.91,
+        "mean_min": 0.86,
+        "median_min": 0.58,
+        "iqr_min": 0.49
+      },
+      "relative_effort_reduction_pct": 59.72,
+      "relative_median_reduction_pct": 66.35,
+      "vs_g0_baseline_mean_reduction_pct": 94.46,
+      "vs_g0_baseline_median_reduction_pct": 95.92,
+      "uncertainty_bootstrap_95ci": {
+        "iterations": 2000,
+        "mean_reduction_ci95_low_pct": 46.58,
+        "mean_reduction_ci95_high_pct": 69.49,
+        "median_reduction_ci95_low_pct": 57.78,
+        "median_reduction_ci95_high_pct": 79.74
+      },
+      "meets_20pct_gate": true
+    }
+  },
+  "s5_immutable_check": null,
+  "package_audit": null
+}

@@ -1,0 +1,145 @@
+id,task_id,answer_package_id,actor_id,pilot_arm,outcome,lookup_seconds,verify_seconds,manual_rework_seconds,total_seconds,is_lost_effort,note,created_at_vn
+EFF-86FCF062FA,TASK-G3-ARMA-P20-U03-002,,p2-huu-tai,arm_a_manual,resolved,55,35,0,90,false,prep=1m; offtab=0.0m; slot=G3-P20-SN-USR-03-ADD1; ref=DOC-001 PAS-008 (QBG-01-08) (DEV-019),2026-12-27T11:12:00.639241+07:00
+EFF-EECB95ABA9,TASK-G3-ARMA-P20-U03-001,,p2-huu-tai,arm_a_manual,resolved,60,40,0,100,false,prep=1m; offtab=0.0m; slot=G3-P20-SN-USR-03; ref=DOC-001 PAS-008 (QBG-01-08) (DEV-018),2026-12-27T11:07:01.535603+07:00
+EFF-7181722B81,TASK-C7A575A6,ANS-6D48327A9C,p2-huu-tai,arm_b_ckpa,resolved,7,30,0,37,false,prep=1m; offtab=0.0m; slot=G3-P19-SN-USR-03-ADD1; ref=DOC-002 (DEV-028),2026-12-27T10:57:28.835964+07:00
+EFF-657A44E117,TASK-5B2646AA,ANS-832342DA7E,p2-huu-tai,arm_b_ckpa,resolved,6,28,0,34,false,prep=1m; offtab=0.0m; slot=G3-P19-SN-USR-03; ref=DOC-002 (DEV-025),2026-12-27T10:53:50.108713+07:00
+EFF-E01DD72A95,TASK-G3-ARMA-P19-U02-003,,p1-my-van,arm_a_manual,resolved,16,10,0,26,false,"P19 | slot=G3-P19-SN-USR-02-A3 | session=P19 | POL-002 | prep=0.40m; offtab=0.0m; ref=DOC-002 PAS-061 CF-023 (chuyen phan nhom B2B can cu DKKD, CRM Manager, SLA <=4h)",2026-12-27T01:31:04.286554+07:00
+EFF-7F7754C5A5,TASK-G3-ARMA-P19-U02-002,,p1-my-van,arm_a_manual,resolved,27,10,0,37,false,"P19 | slot=G3-P19-SN-USR-02-A2 | session=P19 | POL-001 | prep=0.40m; offtab=0.0m; ref=DOC-001 PAS-035 CF-014 (tam ung non-stock >=30%, giam <30% trinh Sales Director)",2026-12-27T01:31:03.984172+07:00
+EFF-42625DDAC4,TASK-G3-ARMA-P19-U02-001,,p1-my-van,arm_a_manual,resolved,27,30,0,57,false,"P19 | slot=G3-P19-SN-USR-02 | session=P19 | POL-003 | prep=0.40m; offtab=0.0m; ref=DOC-003 PAS-084 PAS-023 CF-009 (Tuyen 1 <=37kW xuong chi nhanh, Tuyen 2 Vendor Chief Engineer, SLA <=4h)",2026-12-27T01:31:03.659130+07:00
+EFF-A0A9527573,TASK-B32FAD27,ANS-5FEDC83547,p1-my-van,arm_b_ckpa,resolved,6,32,0,38,false,P20 | slot=G3-P20-SN-USR-02-B3 | session=P20 | POL-002 | prep=0.40m; offtab=0.0m; ref=DOC-002 PAS-061 CF-023,2026-12-27T01:26:31.134006+07:00
+EFF-0EDF377560,TASK-A9A38101,ANS-19061BF25F,p1-my-van,arm_b_ckpa,resolved,6,29,0,35,false,P20 | slot=G3-P20-SN-USR-02-B2 | session=P20 | POL-001 | prep=0.40m; offtab=0.0m; ref=DOC-001 PAS-035 CF-014,2026-12-27T01:25:35.265604+07:00
+EFF-3B46948190,TASK-16E57193,ANS-6B200F44F5,p1-my-van,arm_b_ckpa,resolved,10,31,0,41,false,P20 | slot=G3-P20-SN-USR-02 | session=P20 | POL-003 | prep=0.40m; offtab=0.0m; ref=DOC-003 PAS-023 PAS-084 CF-009,2026-12-27T01:24:41.779585+07:00
+EFF-14E1C1AD98,TASK-G3-ARMA-P19-U04-003,,p3-chi-kha,arm_a_manual,resolved,10,11,0,21,false,"slot=G3-P19-SN-USR-04-A3; session=P19; family=POL-003; ref=DOC-003,DOC-010; verified=PAS-024,PAS-025,PAS-093,CF-010,CF-040",2026-12-27T00:56:38.208551+07:00
+EFF-8B306BDA4B,TASK-G3-ARMA-P19-U04-002,,p3-chi-kha,arm_a_manual,resolved,10,7,0,17,false,"slot=G3-P19-SN-USR-04-A2; session=P19; family=POL-001; ref=DOC-001; verified=PAS-031,PAS-033,CF-011,CF-013",2026-12-27T00:56:17.136905+07:00
+EFF-15FC257DD9,TASK-G3-ARMA-P19-U04-001,,p3-chi-kha,arm_a_manual,resolved,10,7,0,17,false,"slot=G3-P19-SN-USR-04; session=P19; family=POL-002; ref=DOC-002; verified=PAS-061,PAS-063,CF-023,CF-025",2026-12-27T00:55:59.690049+07:00
+EFF-6045F219B7,TASK-38D2CA55,ANS-44DAAD4C46,p3-chi-kha,arm_b_ckpa,needs_referral,7,2,0,9,true,"slot=G3-P20-SN-USR-04-B3; session=P20; family=POL-003; ref=DOC-003/PAS-026,PAS-091,CF-039; cited=none",2026-12-27T00:55:41.519899+07:00
+EFF-7F52F3AA7A,TASK-4D737C75,ANS-F6A0E18D4E,p3-chi-kha,arm_b_ckpa,needs_referral,5,2,0,7,true,"slot=G3-P20-SN-USR-04-B2; session=P20; family=POL-002; ref=DOC-002/PAS-063,CF-025; cited=none",2026-12-27T00:55:30.029734+07:00
+EFF-8D1E87EF1A,TASK-A02B059F,ANS-232658EE34,p3-chi-kha,arm_b_ckpa,needs_referral,12,2,0,14,true,"slot=G3-P20-SN-USR-04; session=P20; family=POL-001; ref=DOC-001/PAS-036,CF-021; cited=none",2026-12-27T00:55:20.088060+07:00
+EFF-9C58EBA710,TASK-0CD68F8B,ANS-2E977ACEF5,p1-my-van,arm_b_ckpa,needs_referral,8,13,0,21,true,P17 | slot=G3-P17-SN-USR-02-B3 | session=P17 | POL-003 | prep=0.40m; offtab=0.0m; ref=DOC-003 PAS-080 CF-033 (MV Inverter Fault Code <=4h); HOLD,2026-12-26T15:32:32.887623+07:00
+EFF-0655D91F25,TASK-B44853C4,ANS-F36094F8EB,p1-my-van,arm_b_ckpa,resolved,8,32,0,40,false,P17 | slot=G3-P17-SN-USR-02-B2 | session=P17 | POL-002 | prep=0.40m; offtab=0.0m; ref=DOC-002 PAS-062 CF-024 (Merge Request <=8h),2026-12-26T15:31:57.052016+07:00
+EFF-45483EFF6B,TASK-2E9C9822,ANS-11DDCE90BB,p1-my-van,arm_b_ckpa,needs_referral,12,42,0,54,true,P17 | slot=G3-P17-SN-USR-02 | session=P17 | POL-001 | prep=0.40m; offtab=0.0m; ref=DOC-001 PAS-032 CF-012 (Ex-d <=3%); HOLD,2026-12-26T15:31:00.517005+07:00
+EFF-2D32C797FC,TASK-G3-ARMA-P18-U03-002,,p2-huu-tai,arm_a_manual,resolved,60,30,0,90,false,prep=1m; offtab=0.0m; slot=G3-P18-SN-USR-03-ADD1; ref=DOC-001 PAS-008 (QBG-01-08) (DEV-017),2026-12-26T11:01:44.268216+07:00
+EFF-E00C84A40F,TASK-8D581D92,ANS-6B5A2CA8F6,p2-huu-tai,arm_b_ckpa,needs_referral,7,46,0,53,true,prep=1m; offtab=0.0m; slot=G3-P17-SN-USR-03-ADD1; ref=DOC-001 PAS-008 (DEV-016),2026-12-26T10:57:51.036217+07:00
+EFF-DD99B394B3,TASK-G3-ARMA-P18-U03-001,,p2-huu-tai,arm_a_manual,resolved,60,40,0,100,false,prep=1m; offtab=0.0m; slot=G3-P18-SN-USR-03; ref=DOC-001 PAS-002 (QBG-01-02..03) (DEV-010),2026-12-26T10:54:06.121434+07:00
+EFF-78DB5A1937,TASK-AEACE9BD,ANS-8F47C46829,p2-huu-tai,arm_b_ckpa,resolved,5,45,0,50,false,prep=1m; offtab=0.0m; slot=G3-P17-SN-USR-03; ref=DOC-001 PAS-002 (DEV-006),2026-12-26T10:48:45.741572+07:00
+EFF-91FB0AA992,TASK-G3-ARMA-P18-U01-003,,p4-tra-my,arm_a_manual,resolved,100,80,0,180,false,prep=1.0m; offtab=0.0m; session=P18; slot=G3-P18-SN-USR-01-EX2; ref=DOC-001 PAS-007 (ISG-010),2026-12-26T10:43:49.436584+07:00
+EFF-07C671A108,TASK-G3-ARMA-P18-U01-002,,p4-tra-my,arm_a_manual,resolved,95,75,0,170,false,prep=1.0m; offtab=0.0m; session=P18; slot=G3-P18-SN-USR-01-EX1; ref=DOC-003 PAS-021 (ISG-050),2026-12-26T10:43:49.166696+07:00
+EFF-AEE17A5263,TASK-G3-ARMA-P19-U01-001,,p4-tra-my,arm_a_manual,resolved,105,85,0,190,false,prep=1.0m; offtab=0.0m; session=P18; slot=G3-P19-SN-USR-01; ref=DOC-001 PAS-006 (ISG-007),2026-12-26T10:43:48.869006+07:00
+EFF-7D6CB1AFD0,TASK-G3-ARMA-P18-U01-001,,p4-tra-my,arm_a_manual,resolved,110,75,0,185,false,prep=1.0m; offtab=0.0m; session=P18; slot=G3-P18-SN-USR-01; ref=DOC-002 PAS-011 (ISG-025),2026-12-26T10:43:22.119056+07:00
+EFF-9EB2EFB2BD,TASK-32556A3C,ANS-7A3A4E7EC3,p4-tra-my,arm_b_ckpa,needs_referral,5,13,0,18,true,prep=1.0m; offtab=0.0m; session=P18; slot=G3-P18-SN-USR-01-EX; ref=ISG-030,2026-12-26T10:39:16.811521+07:00
+EFF-4D2AE4B56B,TASK-D356F870,ANS-18BC96A6A1,p4-tra-my,arm_b_ckpa,needs_referral,8,12,0,20,true,prep=1.0m; offtab=0.0m; session=P18; slot=G3-P20-SN-USR-01; ref=ISG-029,2026-12-26T10:38:42.850691+07:00
+EFF-B9E728824A,TASK-F771DBB0,ANS-4BF2E77D46,p4-tra-my,arm_b_ckpa,needs_referral,9,11,0,20,true,prep=1.0m; offtab=0.0m; session=P17; slot=G3-P17-SN-USR-01-EX; ref=ISG-049,2026-12-26T10:38:01.736251+07:00
+EFF-E4EC33EFC0,TASK-DC73DD4B,ANS-2703684C4A,p4-tra-my,arm_b_ckpa,resolved,8,31,0,39,false,prep=1.0m; offtab=0.0m; session=P17; slot=G3-P17-SN-USR-01; ref=ISG-001,2026-12-26T10:37:04.363620+07:00
+EFF-5D6E766DE9,TASK-G3-ARMA-P20-U05-003,,p5-anh-khoa,arm_a_manual,resolved,150,45,0,195,false,prep=0.5m; offtab=0.0m; slot=G3-P20-SN-USR-05; ref=DOC-002 (DEV-037),2026-12-26T10:23:48.130663+07:00
+EFF-FFBC0EEA9D,TASK-G3-ARMA-P20-U05-002,,p5-anh-khoa,arm_a_manual,resolved,180,55,0,235,false,prep=1.0m; offtab=0.0m; slot=G3-P20-SN-USR-05; ref=DOC-003 (DEV-051),2026-12-26T10:22:36.896163+07:00
+EFF-CEBE959E08,TASK-G3-ARMA-P20-U05-001,,p5-anh-khoa,arm_a_manual,resolved,160,50,0,210,false,prep=0.5m; offtab=0.0m; slot=G3-P20-SN-USR-05; ref=DOC-001 (DEV-015),2026-12-26T10:21:55.539578+07:00
+EFF-349ED3FBB7,TASK-G3-ARMA-P18-U04-003,,p3-chi-kha,arm_a_manual,resolved,18,10,0,28,false,"slot=G3-P18-SN-USR-04-A3; session=P18; family=POL-003; ref=DOC-003,DOC-009; verified=PAS-081,PAS-091",2026-12-26T09:23:25.350417+07:00
+EFF-BD31D2B365,TASK-G3-ARMA-P18-U04-002,,p3-chi-kha,arm_a_manual,resolved,19,10,0,29,false,"slot=G3-P18-SN-USR-04-A2; session=P18; family=POL-002; ref=DOC-002,DOC-005; verified=PAS-015,PAS-074",2026-12-26T09:22:56.574588+07:00
+EFF-CE094FBC26,TASK-G3-ARMA-P18-U04-001,,p3-chi-kha,arm_a_manual,resolved,19,10,0,29,false,"slot=G3-P18-SN-USR-04; session=P18; family=POL-001; ref=DOC-001; verified=PAS-002,PAS-003",2026-12-26T09:22:27.553472+07:00
+EFF-43B2DA3008,TASK-A1B4F65F,ANS-FCFE3D2F49,p3-chi-kha,arm_b_ckpa,needs_referral,15,2,0,17,true,slot=G3-P17-SN-USR-04-B3; session=P17; policy=POL-003; ref=DOC-003/PAS-080; cited=DOC-003/PAS-080,2026-12-26T09:21:58.399780+07:00
+EFF-43F31A81EB,TASK-8D765505,ANS-0FE0A80635,p3-chi-kha,arm_b_ckpa,needs_referral,20,2,0,22,true,slot=G3-P17-SN-USR-04-B2; session=P17; policy=POL-002; ref=DOC-002/PAS-012; cited=DOC-002/PAS-012,2026-12-26T09:21:39.597299+07:00
+EFF-0FD290EA50,TASK-C2755D92,ANS-C60DDF9641,p3-chi-kha,arm_b_ckpa,resolved,7,2,0,9,false,slot=G3-P17-SN-USR-04; session=P17; policy=POL-001; ref=DOC-001/PAS-006; cited=PAS-006,2026-12-26T09:21:15.195173+07:00
+EFF-649710E788,TASK-G3-ARMA-P18-U02-002,,p1-my-van,arm_a_manual,resolved,75,51,0,126,false,"P18 | slot=G3-P18-SN-USR-02-EXTRA-A2 | session=P18 | POL-003 | prep=0.40m; offtab=0.0m; ref=DOC-003 PAS-021 PAS-089 CF-038 (03 chung tu BH, CSKH Staff, SLA <=2h)",2026-12-26T01:43:54.425683+07:00
+EFF-F79D4ED914,TASK-G3-ARMA-P17-U02-001,,p1-my-van,arm_a_manual,resolved,29,30,0,59,false,"P17 | slot=G3-P17-SN-USR-02-EXTRA-A1 | session=P17 | POL-002 | prep=0.40m; offtab=0.0m; ref=DOC-002 PAS-062 CF-024 (hop nhat ho so trung ma so thue, CRM Data Steward, SLA <=8h)",2026-12-26T01:43:54.229530+07:00
+EFF-B7927F7E78,TASK-G3-ARMA-P18-U02-001,,p1-my-van,arm_a_manual,resolved,51,60,0,111,false,"P18 | slot=G3-P18-SN-USR-02 | session=P18 | POL-001 | prep=0.40m; offtab=0.0m; ref=DOC-001 PAS-032 CF-012 (Ex-d <=3%, Sales Staff, SLA <=2h)",2026-12-26T01:43:54.024449+07:00
+EFF-86B4B14CB7,TASK-5C8FA000,ANS-B9779F9941,p3-chi-kha,arm_b_ckpa,resolved,8,4,0,12,false,"slot=G3-P16-SN-USR-04; session=P16; policy=POL-003; ref=DOC-003/PAS-023,PAS-084",2026-12-25T12:20:13.295230+07:00
+EFF-C1EABED7AE,TASK-G3-ARMA-P15-U02-001,,p1-my-van,arm_a_manual,resolved,54,34,0,88,false,"P15 | slot=G3-P15-SN-USR-02 | session=P15 | POL-002 | prep=0.45m; offtab=0.0m; ref=DOC-002 PAS-017 CF-008 (KH-03-10 ngoai gio hanh chinh, CRM Director, SLA <=1h)",2026-12-25T12:08:02.372632+07:00
+EFF-3BD2AB7D48,TASK-735486BA,ANS-7718D22052,p1-my-van,arm_b_ckpa,resolved,9,26,0,35,false,P16 | slot=G3-P16-SN-USR-02 | session=P16 | POL-001 | prep=0.45m; offtab=0.0m; ref=DOC-001 PAS-004 CF-001 (DAT04-6D),2026-12-25T12:05:12.369928+07:00
+EFF-89CBC25A75,TASK-G3-ARMA-P19-U05-001,,p5-anh-khoa,arm_a_manual,resolved,150,40,0,190,false,prep=1.0m; offtab=0.0m; slot=G3-P19-SN-USR-05; ref=DOC-002 (DEV-036),2026-12-25T10:54:58.319702+07:00
+EFF-0C4BC47B15,TASK-G3-ARMA-P18-U05-001,,p5-anh-khoa,arm_a_manual,resolved,185,55,0,240,false,prep=0.5m; offtab=0.0m; slot=G3-P18-SN-USR-05; ref=DOC-003 (DEV-050),2026-12-25T10:54:21.176865+07:00
+EFF-622BBB1368,TASK-G3-ARMA-P17-U05-001,,p5-anh-khoa,arm_a_manual,resolved,155,45,0,200,false,prep=1.0m; offtab=0.0m; slot=G3-P17-SN-USR-05; ref=DOC-001 (DEV-014),2026-12-25T10:53:57.388747+07:00
+EFF-2A43C8A5CC,TASK-G3-ARMA-P16-U05-001,,p5-anh-khoa,arm_a_manual,resolved,175,50,0,225,false,prep=0.5m; offtab=0.0m; slot=G3-P16-SN-USR-05; ref=DOC-002 (DEV-035),2026-12-25T10:53:19.281556+07:00
+EFF-5A4972CA30,TASK-G3-ARMA-P16-U03-002,,p2-huu-tai,arm_a_manual,resolved,60,45,0,105,false,prep=1.0m; offtab=0.0m; slot=G3-P16-SN-USR-03-ADD1; rerun=2026-12-25; ref=DOC-001 PAS-002 (QBG-01-02..03) (DEV-004),2026-12-25T10:46:49.185682+07:00
+EFF-3C772DFD3E,TASK-BA3B6D28,ANS-310E8B32F4,p2-huu-tai,arm_b_ckpa,resolved,8,27,0,35,false,prep=1m; offtab=0.0m; slot=G3-P15-SN-USR-03-ADD2; ref=DOC-001 (DEV-005),2026-12-25T10:37:12.173305+07:00
+EFF-5EF96E1D60,TASK-7849FB26,ANS-001483AAFD,p2-huu-tai,arm_b_ckpa,needs_referral,7,25,0,32,true,prep=1m; offtab=0.0m; slot=G3-P15-SN-USR-03-ADD1; ref=DOC-001 (DEV-003),2026-12-25T10:32:50.711318+07:00
+EFF-6660149371,TASK-G3-ARMA-P16-U03-001,,p2-huu-tai,arm_a_manual,resolved,30,40,0,70,false,prep=1m; offtab=0.0m; slot=G3-P16-SN-USR-03; ref=DOC-001 (DEV-002),2026-12-25T10:17:14.658658+07:00
+EFF-AF0A171D28,TASK-C7273179,ANS-2591E72D4A,p2-huu-tai,arm_b_ckpa,resolved,10,36,0,46,false,prep=1m; offtab=0.0m; slot=G3-P15-SN-USR-03; ref=DOC-001 (DEV-001),2026-12-25T10:14:09.263999+07:00
+EFF-036F64433C,TASK-G3-ARMA-P15-U01-002,,p4-tra-my,arm_a_manual,resolved,100,80,0,180,false,prep=1.0m; offtab=0.0m; session=P15; slot=G3-P15-SN-USR-01-EX; ref=DOC-002 PAS-014 (DAT04-6D),2026-12-25T02:31:32.277757+07:00
+EFF-60D21FFF34,TASK-G3-ARMA-P15-U01-001,,p4-tra-my,arm_a_manual,resolved,105,85,0,190,false,prep=1.0m; offtab=0.0m; session=P15; slot=G3-P15-SN-USR-01; ref=DOC-003 PAS-026 (DEV-054),2026-12-25T02:31:32.005598+07:00
+EFF-78AFE59479,TASK-D9EB0EFF,ANS-C3B8B53C2E,p4-tra-my,arm_b_ckpa,resolved,10,19,0,29,false,prep=1.0m; offtab=0.0m; session=P16; slot=G3-P16-SN-USR-01-EX; ref=POL-001-PAS004-DAT04-6D,2026-12-25T02:28:09.462424+07:00
+EFF-8F22B8C4D2,TASK-68C54198,ANS-01F3F9D93E,p4-tra-my,arm_b_ckpa,resolved,8,26,0,34,false,prep=1.0m; offtab=0.0m; session=P16; slot=G3-P16-SN-USR-01; ref=DEV-040,2026-12-25T02:27:06.187781+07:00
+EFF-1B9D21429E,TASK-G3-ARMA-P15-U04-001,,p3-chi-kha,arm_a_manual,resolved,23,15,0,38,false,"slot=G3-P15-SN-USR-04; session=P15; family=POL-002; ref=DOC-002; verified=PAS-013,PAS-014,CF-006",2026-12-25T01:23:19.092943+07:00
+EFF-EDA5EE2974,TASK-C15504E0,ANS-08D6A1763C,p3-chi-kha,arm_b_ckpa,resolved,8,0,0,8,false,slot=G3-P14-SN-USR-04; session=P14; policy=POL-002; ref=DOC-002/PAS-016,2026-12-24T12:46:39.365212+07:00
+EFF-79470445CC,TASK-83197367,ANS-516FC68145,p2-huu-tai,arm_b_ckpa,resolved,7,38,0,45,false,prep=1m; offtab=0.0m; slot=G3-P14-SN-USR-03; ref=DOC-002 (DEV-013),2026-12-24T11:15:37.376311+07:00
+EFF-242FBE65CF,TASK-G3-ARMA-P13-U03-001,,p2-huu-tai,arm_a_manual,resolved,30,40,0,70,false,"prep=1m; offtab=0.0m; slot=G3-P13-SN-USR-03; ref=DEV-012; clauses=PAS-011,PAS-012",2026-12-24T11:02:23.772293+07:00
+EFF-84BF390BAF,TASK-G3-ARMA-P14-U01-002,,p4-tra-my,arm_a_manual,resolved,110,80,0,190,false,prep=1.0m; offtab=0.0m; session=P14; slot=G3-P14-SN-USR-01-EX; ref=DOC-002 PAS-012 (DAT04-6D),2026-12-24T10:56:37.665627+07:00
+EFF-BB07D23853,TASK-E86B2085,ANS-A2FAAB0AE4,p4-tra-my,arm_b_ckpa,resolved,8,19,0,27,false,prep=1.0m; offtab=0.0m; session=P14; slot=G3-P14-SN-USR-01-EX; ref=POL-001-DAT04-6D,2026-12-24T10:54:35.911469+07:00
+EFF-26A983FA21,TASK-G3-ARMA-P15-U05-001,,p5-anh-khoa,arm_a_manual,resolved,185,60,0,245,false,prep=0.5m; offtab=0.0m; slot=G3-P15-SN-USR-05; ref=DOC-003 (DEV-048),2026-12-24T09:31:54.629774+07:00
+EFF-63E884B9BE,TASK-G3-ARMA-P14-U05-001,,p5-anh-khoa,arm_a_manual,resolved,145,45,0,190,false,prep=1m; offtab=0.0m; slot=G3-P14-SN-USR-05; ref=DOC-002 (DEV-034),2026-12-24T09:29:26.709563+07:00
+EFF-0D68F56B06,TASK-G3-ARMA-P13-U05-001,,p5-anh-khoa,arm_a_manual,resolved,165,55,0,220,false,prep=0.5m; offtab=0.0m; slot=G3-P13-SN-USR-05; ref=DOC-001 (DEV-012),2026-12-24T09:28:33.322777+07:00
+EFF-6F5919BE2E,TASK-86EE532C,ANS-1C9E0BF941,p1-my-van,arm_b_ckpa,needs_referral,3,93,0,96,true,P14 | slot=G3-P14-SN-USR-02 | POL-002 KH >=500tr | fail-closed HOLD (CF-007 repair skipped token budget 2200/6000; chuyen policy_owner),2026-12-24T01:32:40.627954+07:00
+EFF-CCC524C057,TASK-G3-ARMA-P13-U02-001,,p1-my-van,arm_a_manual,resolved,63,38,0,101,false,"P13 | slot=G3-P13-SN-USR-02 | POL-003 Ex-d 22kW | prep=31s; offtab=0s; ref=DOC-003 PAS-079 CF-032 (Tuyen 2 Vendor Chief Engineer, SLA <=4h, cam mo vo)",2026-12-24T01:19:27.980545+07:00
+EFF-50D2C7A7D5,TASK-G3-ARMA-P14-U01-001,,p4-tra-my,arm_a_manual,resolved,115,85,0,200,false,prep=1.0m; offtab=0.0m; session=P14; slot=G3-P14-SN-USR-01; ref=DOC-003 PAS-021 (DEV-049),2026-12-24T01:17:19.102717+07:00
+EFF-E516B27BEC,TASK-0D222F25,ANS-43773BA409,p4-tra-my,arm_b_ckpa,needs_referral,12,238,0,250,true,prep=1.0m; offtab=0.0m; session=P13; slot=G3-P13-SN-USR-01; ref=DEV-047; hold_cf009_37kw,2026-12-24T01:13:55.405650+07:00
+EFF-D6A42CE678,TASK-G3-ARMA-P13-U04-001,,p3-chi-kha,arm_a_manual,resolved,20,15,0,35,false,slot=G3-P13-SN-USR-04; session=P13; family=POL-002; ref=DOC-002; verified=PAS-018,2026-12-24T01:03:03.418804+07:00
+EFF-164D0B7C72,TASK-G3-ARMA-P12-U02-001,,p1-my-van,arm_a_manual,resolved,45,30,0,75,false,prep=0.43m; offtab=0.0m; slot=G3-P12-SN-USR-02; ref=DOC-003 (DEV-053),2026-12-23T11:58:53.961102+07:00
+EFF-12BA5F55C0,TASK-G3-ARMA-P12-U03-001,,p2-huu-tai,arm_a_manual,resolved,30,40,0,70,false,prep=1m; offtab=0.0m; slot=G3-P12-SN-USR-03; ref=DOC-002 (DEV-033),2026-12-23T11:28:31.058302+07:00
+EFF-5127980719,TASK-420183AE,ANS-DB24D71152,p2-huu-tai,arm_b_ckpa,needs_referral,1,60,0,61,true,prep=1m; offtab=0.0m; slot=G3-P11-SN-USR-03; ref=DEV-009,2026-12-23T11:11:22.714442+07:00
+EFF-A3F61329BF,TASK-G3-ARMA-P11-U01-001,,p4-tra-my,arm_a_manual,resolved,120,90,0,210,false,prep=1.0m; offtab=0.0m; session=P11; slot=G3-P11-SN-USR-01; ref=DOC-001 PAS-002 (DEV-008),2026-12-23T11:10:51.256373+07:00
+EFF-A92188EDE5,TASK-G3-ARMA-P12-U05-001,,p5-anh-khoa,arm_a_manual,resolved,180,60,0,240,false,prep=0.5m; offtab=0.0m; slot=G3-P12-SN-USR-05; ref=DOC-001 (DEV-011),2026-12-23T10:58:39.814623+07:00
+EFF-F35EC7A608,TASK-D8511063,ANS-A7436E95BB,p4-tra-my,arm_b_ckpa,resolved,8,22,0,30,false,prep=1.0m; offtab=0.0m; session=P12; slot=G3-P12-SN-USR-01; ref=DEV-032,2026-12-23T10:56:00.874713+07:00
+EFF-B48BD7C6DC,TASK-G3-ARMA-P12-U04-001,,p3-chi-kha,arm_a_manual,resolved,23,15,0,38,false,slot=G3-P12-SN-USR-04; session=P12; family=POL-003; ref=DOC-003; verified=PAS-070,2026-12-23T10:37:17.751486+07:00
+EFF-54F278B3A1,TASK-G3-ARMB-P11-U04-001,ANS-2EC148B2AE,p3-chi-kha,arm_b_ckpa,resolved,13,8,0,21,false,slot=G3-P11-SN-USR-04; session=P11; family=POL-001; ref=DOC-001,2026-12-23T10:36:07.783390+07:00
+EFF-D38BE6DF4F,TASK-A753E387,ANS-36BF12A477,p3-chi-kha,arm_b_ckpa,needs_referral,7,2,0,9,true,prep=0.35m; offtab=0.0m; slot=G3-P10-SN-USR-04; ref=POL-003,2026-12-22T14:33:12.493460+07:00
+EFF-A26C3483C6,TASK-G3-ARMA-P09-U03-002,,p2-huu-tai,arm_a_manual,resolved,60,51,0,111,false,prep=1.0m; offtab=0.0m; slot=G3-P09-SN-USR-03; rerun=2026-12-22; ref=DOC-003 PAS-081 (BH-02-14),2026-12-22T14:32:35.306103+07:00
+EFF-D2F3CABDA1,TASK-G3-ARMA-P09-U01-001,,p4-tra-my,arm_a_manual,resolved,90,60,0,150,false,prep=1.0m; offtab=0.0m; slot=G3-P09-SN-USR-01; ref=DOC-002 PAS-012 (DEV-026),2026-12-22T11:36:32.065662+07:00
+EFF-2CE8E5317C,TASK-28C42A67,ANS-ABB4D06BD2,p4-tra-my,arm_b_ckpa,manual_lookup_needed,7,301,0,308,true,,2026-12-22T11:18:00.290211+07:00
+EFF-D35EE6484C,TASK-G3-ARMA-P10-U05-001,,p5-anh-khoa,arm_a_manual,resolved,150,60,0,210,false,prep=0.5m; offtab=0.0m; slot=G3-P10-SN-USR-05; ref=DOC-001 (DEV-007),2026-12-22T10:05:21.792547+07:00
+EFF-FA5F7E1827,TASK-G3-ARMA-P09-U02-001,,p1-my-van,arm_a_manual,resolved,55,29,0,84,false,prep=0.48m; offtab=0.0m; slot=G3-P09-SN-USR-02; ref=DOC-003 (DEV-043),2026-12-22T05:29:43.380275+07:00
+EFF-99FB29F265,TASK-G3-ARMA-P09-U04-005,,p3-chi-kha,arm_a_manual,resolved,24,19,0,43,false,prep=0.40m; offtab=0.0m; slot=G3-P09-SN-USR-04; ref=DOC-001 PAS-005 CF-002,2026-12-22T00:04:28.498409+07:00
+EFF-36E21417DD,TASK-G3-ARMA-P08-U02-001,,p1-my-van,arm_a_manual,resolved,67,30,0,97,false,prep=0.40m; offtab=0.0m; slot=G3-P08-SN-USR-02; ref=DOC-002 (DEV-026),2026-12-21T16:18:52.513785+07:00
+EFF-6D6E535342,TASK-G3-ARMA-P09-U03-001,,p2-huu-tai,arm_a_manual,resolved,45,65,0,110,false,prep=1.0m; offtab=0.0m; slot=G3-P09-SN-USR-03; ref=DOC-001 PAS-002 (DEV-004),2026-12-21T13:39:42.458948+07:00
+EFF-6F63216425,TASK-EC277351,ANS-0173D4E57A,p2-huu-tai,arm_b_ckpa,resolved,7,70,0,77,false,prep=1.0m; offtab=0.0m; slot=G3-P08-SN-USR-03; ref=DEV-027,2026-12-21T13:33:52.215867+07:00
+EFF-9FEBC0E74D,TASK-G3-ARMA-P07-U03-001,,p2-huu-tai,arm_a_manual,resolved,60,45,0,105,false,prep=1.0m; offtab=0.0m; slot=G3-P07-SN-USR-03; ref=DOC-001 PAS-002 (DEV-002),2026-12-21T13:26:14.060706+07:00
+EFF-5D4B53B5BE,TASK-08E1ECD9,ANS-1C9840E277,p3-chi-kha,arm_b_ckpa,needs_referral,7,10,0,17,true,prep=0.35m; offtab=0.0m; slot=G3-P08-SN-USR-04; ref=DOC-002,2026-12-21T12:22:00.628385+07:00
+EFF-1F1125620A,TASK-G3-ARMA-P07-U04-004,,p3-chi-kha,arm_a_manual,resolved,22,18,0,40,false,prep=0.40m; offtab=0.0m; slot=G3-P07-SN-USR-04; ref=DOC-001 PAS-004 CF-001,2026-12-21T11:59:04.287302+07:00
+EFF-9AF0C9F262,TASK-G3-ARMA-P07-U05-001,,p5-anh-khoa,arm_a_manual,resolved,180,60,0,240,false,prep=0.5m; offtab=0.0m; slot=G3-P07-SN-USR-05; ref=DOC-003 (DEV-041),2026-12-21T10:51:17.145912+07:00
+EFF-7A8A6B2DA9,TASK-G3-ARMA-P08-U01-001,,p4-tra-my,arm_a_manual,resolved,145,75,0,220,false,prep=1.0m; offtab=0.0m; slot=G3-P08-SN-USR-01; ref=DOC-003 (DEV-042),2026-12-21T10:04:11.666436+07:00
+EFF-5DFCD82B2D,TASK-7343F66C,ANS-1CDC56BEAB,p4-tra-my,arm_b_ckpa,resolved,9,20,0,29,false,prep=1.0m; offtab=0.0m; slot=G3-P07-SN-USR-01; ref=DEV-001,2026-12-21T10:02:18.033547+07:00
+EFF-14C71CA426,TASK-G3-ARMA-P03-U03-003,,p2-huu-tai,arm_a_manual,resolved,30,60,0,90,false,prep=1.0m; offtab=0.0m; ref=DOC-003 PAS-081 (NOTE-SYN-003),2026-12-20T20:44:36.228303+07:00
+EFF-7CB2031F0B,TASK-G3-ARMA-P06-U01-003,,p4-tra-my,arm_a_manual,resolved,140,75,0,215,false,prep=1.0m; offtab=0.5m; ref=DOC-001 PAS-005 CF-002,2026-12-20T18:38:45.625502+07:00
+EFF-79DF1552D8,TASK-29A1211F,ANS-A595436A4D,p4-tra-my,arm_b_ckpa,resolved,7,22,0,29,false,prep=1.0m; offtab=0.5m,2026-12-20T18:38:04.099104+07:00
+EFF-D15F9F209A,TASK-G3-ARMA-P05-U04-003,,p3-chi-kha,arm_a_manual,resolved,26,22,0,48,false,prep=0.40m; offtab=0.0m; slot=G3-P05-SN-USR-04; ref=DOC-002 PAS-064 CF-026 CF-031,2026-12-20T18:05:11.005773+07:00
+EFF-1915D44D50,TASK-G3-ARMA-P04-U04-002,,p3-chi-kha,arm_a_manual,resolved,33,22,0,55,false,prep=0.45m; offtab=0.0m; slot=G3-P04-SN-USR-04; ref=DOC-003 PAS-021 PAS-089 CF-038,2026-12-20T18:04:22.991592+07:00
+EFF-0910640FC3,TASK-G3-ARMA-P01-U04-001,,p3-chi-kha,arm_a_manual,resolved,33,22,0,55,false,prep=0.40m; offtab=0.0m; slot=G3-P01-SN-USR-04; ref=DOC-002 PAS-062 CF-024,2026-12-20T18:03:27.956854+07:00
+EFF-B3DB35062B,TASK-0AB51DF8,ANS-8147002C42,p3-chi-kha,arm_b_ckpa,resolved,5,19,0,24,false,prep=0.35m; offtab=0.0m; slot=G3-P06-SN-USR-04; ref=DOC-001 PAS-035 CF-014,2026-12-20T18:02:32.718667+07:00
+EFF-7374984A61,TASK-38102FD7,ANS-948CC56628,p3-chi-kha,arm_b_ckpa,resolved,6,19,0,25,false,prep=0.40m; offtab=0.0m; slot=G3-P03-SN-USR-04; ref=DOC-003 PAS-079 CF-032,2026-12-20T18:02:00.980868+07:00
+EFF-E9804DEDF5,TASK-1275CC59,ANS-F7878701C5,p1-my-van,arm_b_ckpa,resolved,8,13,0,21,false,,2026-12-20T17:29:08.055340+07:00
+EFF-0627BC883B,TASK-D56C7C2A,ANS-C52C86B647,p1-my-van,arm_b_ckpa,needs_referral,0,19,0,19,true,daily P06 check; ref=DOC-003 PAS-021 CF-009,2026-12-20T17:10:35.580771+07:00
+EFF-D7E4F91104,TASK-0B75B472,ANS-F00AF25F25,p1-my-van,arm_b_ckpa,needs_referral,0,47,0,47,true,daily P06 check; ref=DOC-002 PAS-012 CF-005; post-CKPA185,2026-12-20T17:09:35.840301+07:00
+EFF-F3DE0533A2,TASK-C4BCBB42,ANS-3A339337FF,p5-anh-khoa,arm_b_ckpa,needs_referral,6,22,0,28,true,,2026-12-20T11:00:09.201807+07:00
+EFF-AB15BD8B87,TASK-AF9D9DD4,ANS-81E501CF36,p5-anh-khoa,arm_b_ckpa,needs_referral,5,23,0,28,true,,2026-12-20T10:59:24.173303+07:00
+EFF-56DE21EED3,TASK-D4FBB70D,ANS-639301232F,p5-anh-khoa,arm_b_ckpa,resolved,4,22,0,26,false,,2026-12-20T10:58:39.075509+07:00
+EFF-87925C029C,TASK-4E794838,ANS-F8A94B2ED3,p5-anh-khoa,arm_b_ckpa,resolved,5,25,0,30,false,,2026-12-20T10:57:43.531164+07:00
+EFF-ED762BECD3,TASK-5450DC40,ANS-4E09C9E89B,p5-anh-khoa,arm_b_ckpa,resolved,6,33,0,39,false,,2026-12-20T10:56:54.566126+07:00
+EFF-F6CB73B809,TASK-9DCC2153,ANS-A48BD51249,p5-anh-khoa,arm_b_ckpa,resolved,5,40,0,45,false,,2026-12-20T10:55:53.813887+07:00
+EFF-37AC9F595D,TASK-D6649938,ANS-E312B40A7F,p5-anh-khoa,arm_b_ckpa,needs_referral,6,27,0,33,true,,2026-12-20T10:51:40.630628+07:00
+EFF-62B6824806,TASK-7189D73A,ANS-B8AEA8004F,p5-anh-khoa,arm_b_ckpa,needs_referral,5,39,0,44,true,,2026-12-20T10:50:44.647584+07:00
+EFF-AE55FCB18F,TASK-ED17A31D,ANS-8AB5664946,p5-anh-khoa,arm_b_ckpa,needs_referral,7,57,0,64,true,remaining input token budget ~2300/6000 insufficient for repair prompt ~5400 tokens,2026-12-20T10:49:37.173210+07:00
+EFF-EE7CF88E08,TASK-061DD672,ANS-0DABDA0DAA,p5-anh-khoa,arm_b_ckpa,resolved,4,78,0,82,false,,2026-12-20T10:48:05.709483+07:00
+EFF-7C0EC8DB7E,TASK-15DF227F,ANS-D1D6FA5526,p5-anh-khoa,arm_b_ckpa,needs_referral,6,37,0,43,true,,2026-12-20T10:46:05.258077+07:00
+EFF-4025FCED60,TASK-DA469420,ANS-D0D244DEBD,p5-anh-khoa,arm_b_ckpa,resolved,5,47,0,52,false,,2026-12-20T10:43:30.443103+07:00
+EFF-274829C6FF,TASK-C03D200B,ANS-80024CFCFB,p5-anh-khoa,arm_b_ckpa,needs_referral,1,62,0,63,true,,2026-12-20T10:41:36.316591+07:00
+EFF-345D10B75C,TASK-E3EE5E7F,ANS-C912ACEEC2,p3-chi-kha,arm_b_ckpa,resolved,7,18,0,25,false,,2026-12-20T07:55:02.440506+07:00
+EFF-F5B2B394E2,TASK-G3-ARMA-P03-U02-003,,p1-my-van,arm_a_manual,resolved,56,38,0,94,false,prep=0.37m; offtab=0.0m; slot=G3-P06-SN-USR-02; ref=DOC-002 PAS-016 CF-007,2026-12-19T13:50:11.030616+07:00
+EFF-5790621B23,TASK-G3-ARMA-P03-U02-002,,p1-my-van,arm_a_manual,resolved,30,45,0,75,false,prep=0.30m; offtab=0.0m; slot=G3-P04-SN-USR-02; ref=DOC-001 PAS-002/003 CF-004,2026-12-19T13:50:10.745493+07:00
+EFF-0EE1015FAE,TASK-G3-ARMA-P03-U02-001,,p1-my-van,arm_a_manual,resolved,48,55,0,103,false,prep=0.33m; offtab=0.0m; slot=G3-P01-SN-USR-02; ref=DOC-002 PAS-011/012 CF-005,2026-12-19T13:50:10.467477+07:00
+EFF-153F6E7012,TASK-7C0B9D53,ANS-C5091A5384,p1-my-van,arm_b_ckpa,needs_referral,7,14,0,21,true,prep=0.5m; offtab=0.0m; slot=G3-P05-SN-USR-02; ref=DOC-003 PAS-024 CF-010,2026-12-19T13:21:33.291707+07:00
+EFF-9023928A40,TASK-BAB6E8FE,ANS-0D7EC9B419,p1-my-van,arm_b_ckpa,needs_referral,10,25,0,35,true,prep=0.5m; offtab=0.0m; slot=G3-P03-SN-USR-02; ref=DOC-001 PAS-008 CF-003,2026-12-19T13:20:50.099776+07:00
+EFF-307BF547A3,TASK-9C5780D3,ANS-786C44BC48,p1-my-van,arm_b_ckpa,needs_referral,9,44,0,53,true,prep=0.5m; offtab=0.0m; slot=G3-P02-SN-USR-02; ref=DOC-001 PAS-005 CF-002,2026-12-19T13:20:00.689549+07:00
+EFF-D7DE9FA969,TASK-G3-ARMA-P03-U05-003,,p5-anh-khoa,arm_a_manual,resolved,180,120,0,300,false,prep=0.38m; offtab=0.0m; ref=DOC-003 (Doi moi bao hanh loi 7 ngay dau),2026-12-19T11:26:07.066328+07:00
+EFF-4E7A62C2ED,TASK-G3-ARMA-P03-U05-002,,p5-anh-khoa,arm_a_manual,resolved,120,60,0,180,false,prep=0.47m; offtab=0.0m; ref=DOC-002 (Ngoai le thoi han thanh toan KH VIP),2026-12-19T11:26:06.970018+07:00
+EFF-E70F8E8F3C,TASK-G3-ARMA-P03-U05-001,,p5-anh-khoa,arm_a_manual,resolved,150,90,0,240,false,prep=0.57m; offtab=0.0m; ref=DOC-002 (Chiet khau 12% B2B),2026-12-19T11:26:06.873195+07:00
+EFF-69A3B1607A,TASK-G3-ARMA-P03-U03-002,,p2-huu-tai,arm_a_manual,resolved,28,33,0,61,false,prep=1.0m; offtab=0.5m; ref=DOC-006 PAS-055 (HDNT-04-02),2026-12-19T11:22:53.377155+07:00
+EFF-9724E76A0C,TASK-G3-ARMA-P03-U03-001,,p2-huu-tai,arm_a_manual,resolved,25,50,0,75,false,prep=1.0m; offtab=0.5m; ref=DOC-007 PAS-058 (NOTE-SYN-001),2026-12-19T11:22:53.287906+07:00
+EFF-CDE43FC48A,TASK-6E28CF89,ANS-F486159580,p2-huu-tai,arm_b_ckpa,resolved,7,63,120,190,true,offtab=0.5m,2026-12-19T10:22:48.052861+07:00
+EFF-C2BE4766BF,TASK-D85E6E18,ANS-1A7B823ACE,p2-huu-tai,arm_b_ckpa,resolved,7,69,0,76,false,prep=1.0m,2026-12-19T10:20:10.593199+07:00
+EFF-3FF52C50E6,TASK-369BC867,ANS-19FB3E01F8,p2-huu-tai,arm_b_ckpa,resolved,10,74,0,84,false,,2026-12-19T10:17:16.605257+07:00
+EFF-7161CA0CD5,TASK-1CF1C295,ANS-EEF9B02AF4,p2-huu-tai,arm_b_ckpa,manual_lookup_needed,9,111,0,120,true,,2026-12-19T10:10:13.444887+07:00
+EFF-3CD9460B90,TASK-5A10032C,ANS-84E1AA9E2A,p5-anh-khoa,arm_b_ckpa,resolved,8,104,0,112,false,,2026-12-19T09:48:35.439091+07:00
+EFF-9496A12059,TASK-3DC92C97,ANS-99CF4D3A00,p5-anh-khoa,arm_b_ckpa,resolved,6,80,0,86,false,,2026-12-19T09:45:30.281216+07:00
+EFF-ED88500D53,TASK-C8891A43,ANS-C82DD63400,p5-anh-khoa,arm_b_ckpa,manual_lookup_needed,8,260,0,268,true,,2026-12-19T09:42:16.497827+07:00
+EFF-105C8D2738,TASK-G3-ARMA-P03-U01-002,,p4-tra-my,arm_a_manual,resolved,150,80,0,230,false,prep=1.0m; offtab=0.5m; ref=DOC-003 PAS-023 CF-009,2026-12-19T09:29:04.089380+07:00
+EFF-65D1ED4458,TASK-G3-ARMA-P03-U01-001,,p4-tra-my,arm_a_manual,resolved,185,95,0,280,false,prep=1.5m; offtab=0.5m; ref=DOC-003 PAS-021/022 CF-009,2026-12-19T09:29:03.902711+07:00
+EFF-117B6CEA82,TASK-B88B0E01,ANS-13430D4950,p4-tra-my,arm_b_ckpa,needs_referral,6,20,60,86,true,prep=1.0m; offtab=0.5m,2026-12-19T09:27:58.876854+07:00
+EFF-A45858A69B,TASK-59DAB348,ANS-2D3BDCD596,p4-tra-my,arm_b_ckpa,resolved,8,30,0,38,false,prep=1.0m; offtab=0.5m,2026-12-19T09:27:11.741509+07:00

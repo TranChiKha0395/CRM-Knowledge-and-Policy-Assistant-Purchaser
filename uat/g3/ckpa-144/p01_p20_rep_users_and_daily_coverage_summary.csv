@@ -1,0 +1,6 @@
+rep_user_slot,live_account_id,full_name_ascii,role_code,rbac_roles,raw_rows_count,reconciled_distinct_tasks,arm_a_manual_count,arm_b_ckpa_count,arm_balance_ratio,active_db_dates_count,resolved_count,lost_effort_cases_count,arm_a_mean_min,arm_b_mean_min,ckpa203_reconciliation_note
+SN-USR-01,p4-tra-my,Ngo Thi Tra My,P4,reader,29,28,14,14,14A/14B (50.0%/50.0%),8,22,6,3.32,1.14,Excluded 1 double-submit EFF-8DA8142AB4 per CKPA-203
+SN-USR-02,p1-my-van,Van My Van,P1,"policy_owner,reader",28,28,14,14,14A/14B (50.0%/50.0%),9,20,8,1.35,0.66,0 duplicate task_id
+SN-USR-03,p2-huu-tai,Truong Dinh Huu Tai,P2,policy_owner,28,28,14,14,14A/14B (50.0%/50.0%),9,23,5,1.48,1.12,Remapped EFF-5A4972CA30 to TASK-G3-ARMA-P16-U03-002 per CKPA-203
+SN-USR-04,p3-chi-kha,Tran Chi Kha,P3,steward,28,28,14,14,14A/14B (50.0%/50.0%),8,21,7,0.59,0.26,0 duplicate task_id
+SN-USR-05,p5-anh-khoa,Nguyen Anh Khoa,P5,"administrator,privacy_security_owner",32,32,16,16,16A/16B (50.0%/50.0%),8,24,8,3.71,1.09,0 duplicate task_id
