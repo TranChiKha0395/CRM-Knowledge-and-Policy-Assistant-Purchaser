@@ -92,5 +92,5 @@ Dữ liệu chi tiết lưu tại [`ckpa-129-p3-steward-maintenance-hours-annex-
   - [x] Ghi nhận đầy đủ giờ công duy trì thực tế của `[P3]` từ ngày đầu (`2.50` giờ = `375.000 VND`) để chuyển `[S1]` tổng hợp vào `Annex E`.
   - [x] Tuân thủ `Base Scope M` (`OPTION_O1_ENABLED = False`), `0%` PII, `0%` Raw Sealed Data, Code Freeze và SoD.
 - **Người hỗ trợ tổng hợp kỹ thuật (`[P4]`):** Ngô Thị Trà My (*đã đối soát dữ liệu thực tế & mở PR #117 vào `develop`, không tự merge*)
-- **Knowledge & Data Steward (`[P3]`):** **Trần Chí Kha** (Jira: `Kha Trần Chí`) — **Trạng thái ký duyệt:** `PENDING_P3_APPROVAL_AND_MERGE` *(xác nhận chính thức qua Approve/Merge PR #117 trên `/data/` và xác nhận trên Jira `CKPA-129`)*
+- **Knowledge & Data Steward (`[P3]`):** **Trần Chí Kha** (Jira: `Kha Trần Chí`) — **Trạng thái ký duyệt:** `SIGNED_APPROVED_AND_MERGED` *(đã xác nhận chính thức qua Approve/Merge PR `#117 @ f0a35b3` trên `/data/` và xác nhận trên Jira `CKPA-129 #10729`, `Done 2026-12-18`; dọn trạng thái theo `CKPA-213` / `m-06`)*
 - **Thời điểm lập hồ sơ:** `2026-12-18` (UTC+7)
