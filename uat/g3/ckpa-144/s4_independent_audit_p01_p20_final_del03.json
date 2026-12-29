@@ -1,7 +1,7 @@
 {
   "audit_label": "CKPA-144-P01-P20-Final-144",
   "stage": "final-del03",
-  "generated_at_vn": "2026-12-27T11:37:03.525079+07:00",
+  "generated_at_vn": "2026-12-29T21:53:06.179444+07:00",
   "effort_audit": {
     "file": "uat/g3/ckpa-144/p01_p20_pilot_effort_logs_reconciled_ckpa203.csv",
     "sha256": "f710553022dc428579a9e349cec8c31fb6400f76fa0caedd3204870afc181d46",
@@ -143,10 +143,10 @@
       "vs_g0_baseline_median_reduction_pct": 95.92,
       "uncertainty_bootstrap_95ci": {
         "iterations": 2000,
-        "mean_reduction_ci95_low_pct": 46.58,
+        "mean_reduction_ci95_low_pct": 46.95,
         "mean_reduction_ci95_high_pct": 69.49,
-        "median_reduction_ci95_low_pct": 57.78,
-        "median_reduction_ci95_high_pct": 79.74
+        "median_reduction_ci95_low_pct": 58.33,
+        "median_reduction_ci95_high_pct": 80.0
       },
       "meets_20pct_gate": true
     }
