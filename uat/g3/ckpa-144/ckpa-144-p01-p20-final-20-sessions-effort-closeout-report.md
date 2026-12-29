@@ -1,6 +1,6 @@
 # BÁO CÁO KHÓA SỔ NHẬT KÝ NỖ LỰC 20 PHIÊN (`P01–P20`) & BÀN GIAO KIỂM TOÁN ĐỘC LẬP `[S4]` (`CKPA-144`)
 
-> **TRẠNG THÁI:** `COMPLETED_20_SESSIONS_READY_FOR_P3_REVIEW_AND_S4_DEL03_AUDIT` — Đã hoàn tất khóa sổ **100% (`144/144` `distinct_task_id` duy nhất sau đối soát `CKPA-203` trên `145` dòng raw bất biến từ `/admin`)** cho đủ **`5/5` Purchaser Rep Users (`100%` ngoài `S1–S5`, `0% PII`, `O1 = OFF`)**, đạt cân bằng tuyệt đối **`72` `arm_a_manual` (`50.00%`) / `72` `arm_b_ckpa` (`50.00%`)** và vượt xa ngưỡng Gate G3 (`>= 20%`) với mức giảm nỗ lực trung bình **`59.72%`** (Bootstrap 95% CI `2,000` vòng: **`[46.58%, 69.49%]`**, `EXIT = 0`).
+> **TRẠNG THÁI:** `COMPLETED_20_SESSIONS_READY_FOR_P3_REVIEW_AND_S4_DEL03_AUDIT` — Đã hoàn tất khóa sổ **100% (`144/144` `distinct_task_id` duy nhất sau đối soát `CKPA-203` trên `145` dòng raw bất biến từ `/admin`)** cho đủ **`5/5` Purchaser Rep Users (`100%` ngoài `S1–S5`, `0% PII`, `O1 = OFF`)**, đạt cân bằng tuyệt đối **`72` `arm_a_manual` (`50.00%`) / `72` `arm_b_ckpa` (`50.00%`)** và vượt xa ngưỡng Gate G3 (`>= 20%`) với mức giảm nỗ lực trung bình **`59.72%`** (Bootstrap 95% CI `2,000` vòng, seed chuẩn `CKPA-149-G3-FINAL-2026-12-28`: **`[46.95%, 69.49%]`**, `EXIT = 0`).
 
 ---
 
@@ -28,7 +28,7 @@
 1. [p01_p20_pilot_effort_logs_reconciled_ckpa203.csv](./p01_p20_pilot_effort_logs_reconciled_ckpa203.csv) — Tập dữ liệu `PilotEffortLog` chuẩn 13 cột (`144` dòng = `144` `distinct_task_id` duy nhất, `72A / 72B`) đã áp dụng quy tắc đối soát chính thức `CKPA-203` (`Song-Nhat/CKPA-Deliverables#18`, `APPROVED_BY_S4_RECONCILIATION`).
 2. [p01_p20_rep_users_and_daily_coverage_summary.csv](./p01_p20_rep_users_and_daily_coverage_summary.csv) — Bảng tổng hợp phân bổ tác vụ, tỷ lệ cân bằng `Arm A / Arm B` và nỗ lực trung bình của `5/5` Purchaser Rep Users xuyên suốt `P01–P20`.
 3. [p01_p20_fallback_referral_and_knw07_master_log.csv](./p01_p20_fallback_referral_and_knw07_master_log.csv) — Sổ Master tổng hợp `46` sự kiện vận hành toàn kỳ: `34` ca Lost Effort / Hold / Manual Fallback / Rework (giữ nguyên 100% trong mẫu số `Arm B`), `6` phiếu `Local Referral` (`KNW 05`, `6/6 closed`), và `6` mục `feedback_candidate` (`KNW 07`, `6/6 auto_applied = false`).
-4. [s4_independent_audit_p01_p20_final_del03.json](./s4_independent_audit_p01_p20_final_del03.json) — Kết quả chạy script kiểm toán độc lập `[S4]` (`scripts/audit_g3_effort_and_packages.py --stage final-del03`, seed `CKPA-149-DEL03-FINAL-2026-12-27`, `EXIT = 0`).
+4. [s4_independent_audit_p01_p20_final_del03.json](./s4_independent_audit_p01_p20_final_del03.json) — Kết quả chạy script kiểm toán độc lập `[S4]` (`scripts/audit_g3_effort_and_packages.py --stage final-del03`, seed chuẩn đồng bộ `CKPA-212` / `ADD08`: `CKPA-149-G3-FINAL-2026-12-28`, `EXIT = 0`).
 5. [SHA256SUMS.txt](./SHA256SUMS.txt) — Bảng băm toàn vẹn `SHA-256` chuẩn UTF-8 no-BOM, LF cho toàn bộ tệp trong gói bàn giao `uat/g3/ckpa-144/`.
 
 ---
@@ -87,8 +87,8 @@
 | Tỷ lệ cân bằng `Arm A` vs `Arm B` | **`72A (50.00%) / 72B (50.00%)`** | `50% +/- 5.0%` (`45%–55%`) | **PASS** |
 | Thời gian `Arm A` (`arm_a_manual`, `n = 72`) | Mean **`2.13` phút** (`128.10s`) · Median **`1.73` phút** (`104.00s`, IQR `2.26`p) | Nhánh đối chứng thủ công | **VERIFIED** |
 | Thời gian `Arm B` (`arm_b_ckpa`, `n = 72`) | Mean **`0.86` phút** (`51.60s`) · Median **`0.58` phút** (`35.00s`, IQR `0.49`p) | Nhánh sử dụng CKPA | **VERIFIED** |
-| **Mức giảm Effort trung bình (`Arm B` vs `Arm A`)** | **`59.72%`** · Bootstrap 95% CI (`2,000` vòng): **`[46.58%, 69.49%]`** | **`>= 20.0%`** (RFP Mục 8 & Mục 9) | **PASS** |
-| **Mức giảm Effort trung vị (`Arm B` vs `Arm A`)** | **`66.35%`** · Bootstrap 95% CI (`2,000` vòng): **`[57.78%, 79.74%]`** | Báo cáo song song cùng IQR & CI | **PASS** |
+| **Mức giảm Effort trung bình (`Arm B` vs `Arm A`)** | **`59.72%`** · Bootstrap 95% CI (`2,000` vòng): **`[46.95%, 69.49%]`** | **`>= 20.0%`** (RFP Mục 8 & Mục 9) | **PASS** |
+| **Mức giảm Effort trung vị (`Arm B` vs `Arm A`)** | **`66.35%`** · Bootstrap 95% CI (`2,000` vòng): **`[58.33%, 80.00%]`** | Báo cáo song song cùng IQR & CI | **PASS** |
 | Đối chiếu G0 Cleaned Searchable Baseline (`15.53`p / `14.30`p) | Mean giảm **`94.46%`** · Median giảm **`95.92%`** | Tham chiếu Baseline G0 (`CKPA-7`) | **PASS** |
 | Tỷ lệ `Lost Effort` (`is_lost_effort = true`) | **`34/144` (`23.61%`)** — toàn bộ thuộc `Arm B` (`34/72 = 47.22%`) | Giữ nguyên 100% trong mẫu số | **PASS** |
 
