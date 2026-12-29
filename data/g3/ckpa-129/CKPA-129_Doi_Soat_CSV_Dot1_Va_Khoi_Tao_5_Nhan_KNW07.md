@@ -5,7 +5,7 @@
 - **Người thực hiện / Chủ trì (Assignee):** `[P3]` Trần Chí Kha (*Knowledge & Data Steward*, Nhóm `N3`) — *Hỗ trợ tổng hợp kỹ thuật & mở PR #117: `[P4]` Ngô Thị Trà My*
 - **Đồng phối hợp trực tiếp:** `[S2]` Trần Quốc Hưng (*Phụ trách `CKPA-126`*, Nhóm `N3`), `[S1]` Hoàng Tiến (*Tổng hợp `Annex E` / `CKPA-133`*), `[P2]` Trương Đình Hữu Tài (*Policy Owner duyệt tay `KNW 06`*), `[S4]` Phạm Quý Hải (*QA Độc lập*)
 - **Phạm vi & Tuân thủ:** Base Scope thuần túy (`OPTION_O1_ENABLED = False`), `0%` PII khách hàng thật, `0%` Raw Sealed Data, giữ nguyên tắc **Code Freeze** (chỉ bổ sung hồ sơ đối soát tại `data/g3/ckpa-129/`) và **SoD** (`[S2]` không xuất telemetry đánh giá cho `[S4]`).
-- **Trạng thái bàn giao (No-Mock / Fail-Closed):** **`SUBMITTED_FOR_P3_SIGNOFF`** (`2026-12-18`, UTC+7 — *chờ `[P3]` Trần Chí Kha kiểm tra số liệu, xác nhận giờ công `Annex E` và duyệt merge PR #117*)
+- **Trạng thái bàn giao (No-Mock / Fail-Closed):** **`SIGNED_APPROVED_AND_MERGED`** (`2026-12-18`, UTC+7 — *đã được `[P3]` Trần Chí Kha kiểm tra số liệu, xác nhận giờ công `Annex E` và duyệt merge PR `#117 @ f0a35b3`, Jira `CKPA-129 #10729` `Done`; dọn trạng thái theo `CKPA-213` / `m-06`*)
 
 ---
 
