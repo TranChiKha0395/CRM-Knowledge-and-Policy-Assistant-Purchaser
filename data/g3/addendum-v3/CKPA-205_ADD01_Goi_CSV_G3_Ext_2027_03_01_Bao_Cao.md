@@ -6,7 +6,7 @@
 - **Phụ trách:** `[P3]` Trần Chí Kha (Knowledge & Data Steward)
 - **Reviewer (SoD):** `[P2]` Hữu Tài (Policy Owner)
 - **Baseline Live VM:** `Song-Nhat/CRM-Knowledge-and-Policy-Assistant` `origin/main @ 3d344ab` (`0` sửa mã nguồn, `O1 = OFF`, `0% PII`, `Asia/Ho_Chi_Minh`)
-- **Trạng thái hiện tại:** `PREPARED_AWAITING_ADD02_ADD12_SIGNOFF_FOR_LIVE_IMPORT` *(ĐÃ đóng gói & kiểm định cục bộ 100%; chưa nạp Live VM do đang chờ `CKPA-206` & `CKPA-216` hoàn tất ký duyệt)*
+- **Trạng thái hiện tại:** `P3_LIVE_IMPORT_DONE_AWAITING_S5_SQL_SYNC_AND_P2_REVIEW` *(Đã nạp `full_snapshot` thành công lên Live VM `https://ckpa.id.vn` lúc `2026-12-29T15:56:07+07:00` ngay sau khi `CKPA-216` PR `#132` & `CKPA-206` PR `#135` merge; chờ `[S5]` kiểm chứng SQL 2 bảng + đồng bộ 3 dòng `document_versions` và `[P2]` duyệt PR `#133`)*
 
 ---
 
@@ -70,3 +70,18 @@
 - `ci_purchaser_guard.py`: **PASS** (`0` lỗi BOM/PII/O1/CSV schema `21`/`23` cột/`SHA256SUMS.txt`).
 - `g2_metrics_auditor.py verify-corpus-sync`: **PASS** (`14/14` tệp `data/g1/full/` khớp `100%` SHA-256 giữa Purchaser & Supplier).
 - `g3_pr_evidence_auditor.py audit-md`: **PASS** (`0` BOM, `0` CRLF, bảng Markdown chuẩn).
+---
+
+## 5. Kết quả Nạp Thực Tế lên Live VM (`2026-12-29 15:56:07 UTC+7`)
+
+Sau khi cả hai điều kiện mở khóa được hợp nhất vào `PURCH@develop` (`CKPA-216` PR `#132 @ ff7f19d` và `CKPA-206` PR `#135 @ 397e6d3`), `[P3]` (`p3-chi-kha`, `steward`) đã thực thi dry-run `/api/v1/ingestion/csv/validate` (`PASS`) và nạp chính thức `/api/v1/ingestion/csv/import` (`full_snapshot`) kèm đăng xuất sạch (`LOGOUT_HTTP: 200`):
+
+| Hạng mục | `idempotency_key` | `batch_id` | Kết quả đối soát |
+| :--- | :--- | :--- | :--- |
+| **Passages (`21` cột)** | `g3-add01-2027-03-01` + `-2026-12-29-passages` | `71487b76a9744f94ab83dc1cc764e617` | `expected = 96 = accepted (93) + quarantined (3)` (`PAS-040`, `PAS-066`, `PAS-082`), `rejected = 0`, `mismatch = 0` |
+| **Critical Fields (`23` cột)** | `g3-add01-2027-03-01` + `-2026-12-29-critical-fields` | `bb92eda1e2484ff5be800e6887c8e1d2` | `expected = 40 = accepted (40) + quarantined (0)`, `rejected = 0`, `mismatch = 0` |
+
+- **Trạng thái Live DB sau nạp (`ckpa205-live-import-evidence-2026-12-29.json` & `snapshot_age.json`):**
+  - `last_successful_import_at = 2026-12-29T15:56:07.633511+07:00`, `snapshot_age_hours = 0.0` (`is_stale = false <= 25h`).
+  - `active_passages_count = 90`, `indexed_passages_count = 90`, `quarantine = 3` (`PAS-040`, `PAS-066`, `PAS-082`, `0` trùng lặp), `LOGOUT_HTTP = 200`.
+- **Bàn giao bước chốt cho `[S5]` Nguyễn Ngọc Duy:** Mời `[S5]` chạy truy vấn SQL chỉ đọc trên cả `policy_versions` và `document_versions`, đồng bộ 1 lần metadata `3` dòng `DOC001/002/003-VER-002` trong `document_versions` sang `2027-03-01T00:00:00+07:00` (`0 DELETE`, kèm dump trước/sau) nếu cần để xác nhận truy vấn `status='scheduled' AND effective_from <= '2027-01-31 23:59:59+07'` trả về **`0` dòng** trên cả 2 bảng.
