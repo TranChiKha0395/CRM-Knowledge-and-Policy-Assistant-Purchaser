@@ -1,0 +1,62 @@
+{
+  "jira_key": "CKPA-205",
+  "executed_by": "[P3] p3-chi-kha (SN-USR-04, steward)",
+  "executed_at_vn": "2026-12-29T15:56:07.633511+07:00",
+  "live_origin": "https://ckpa.id.vn",
+  "prerequisites_merged": {
+    "CKPA-216": "TranChiKha0395/CRM-Knowledge-and-Policy-Assistant-Purchaser#132 (ff7f19d)",
+    "CKPA-206": "TranChiKha0395/CRM-Knowledge-and-Policy-Assistant-Purchaser#135 (397e6d3)"
+  },
+  "passages_import": {
+    "idempotency_key_prefix": "g3-add01-2027-03-01",
+    "idempotency_key_suffix": "2026-12-29-passages",
+    "batch_id": "71487b76a9744f94ab83dc1cc764e617",
+    "batch_type": "full_snapshot",
+    "expected_rows": 96,
+    "received_rows": 96,
+    "accepted_rows": 93,
+    "quarantined_rows": 3,
+    "rejected_rows": 0,
+    "imported_rows": 93,
+    "quarantined_record_ids": [
+      "PAS-040",
+      "PAS-066",
+      "PAS-082"
+    ]
+  },
+  "critical_fields_import": {
+    "idempotency_key_prefix": "g3-add01-2027-03-01",
+    "idempotency_key_suffix": "2026-12-29-critical-fields",
+    "batch_id": "bb92eda1e2484ff5be800e6887c8e1d2",
+    "batch_type": "full_snapshot",
+    "expected_rows": 40,
+    "received_rows": 40,
+    "accepted_rows": 40,
+    "quarantined_rows": 0,
+    "rejected_rows": 0,
+    "imported_rows": 40
+  },
+  "post_import_snapshot_age": {
+    "last_successful_import_at": "2026-12-29T15:56:07.633511+07:00",
+    "snapshot_age_hours": 0.0,
+    "snapshot_age_seconds": 0,
+    "staleness_threshold_hours": 25,
+    "is_stale": false
+  },
+  "post_import_ops_summary": {
+    "timezone": "Asia/Ho_Chi_Minh",
+    "answer_streaming_enabled": false,
+    "snapshot_staleness_threshold_hours": 25,
+    "cache_withdrawal_max_seconds": 300,
+    "pilot_max_named_users": 20,
+    "pilot_max_concurrent_sessions": 5,
+    "corpus_max_documents": 30,
+    "corpus_max_passages": 300,
+    "corpus_max_critical_fields": 50,
+    "active_passages_count": 90,
+    "indexed_passages_count": 90,
+    "embedding_provider_configured": true
+  },
+  "logout_http": 200,
+  "next_step_s5_sql_check": "Awaiting [S5] read-only SQL verification on policy_versions & document_versions (and 1-time 3-row metadata sync DOC001/002/003-VER-002 to 2027-03-01 with 0 DELETE if document_versions still shows 2027-01-01)."
+}
