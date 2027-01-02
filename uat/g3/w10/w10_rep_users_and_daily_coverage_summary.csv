@@ -1,0 +1,6 @@
+rep_user_slot,live_account_id,full_name_ascii,role_code,rbac_roles,w10_valid_tasks,w10_arm_a_count,w10_arm_b_count,w10_arm_balance,w10_active_dates,w10_resolved_count,w10_lost_effort_count,w10_arm_a_mean_sec,w10_arm_b_mean_sec,cumulative_w1_w10_tasks,cumulative_arm_balance
+SN-USR-01,p4-tra-my,Ngo Thi Tra My,P4,reader,10,5,5,5A/5B (50.0%/50.0%),5,10,0,134.00,46.20,38,19A/19B (50.0%/50.0%)
+SN-USR-02,p1-my-van,Van My Van,P1,"policy_owner,reader",10,5,5,5A/5B (50.0%/50.0%),5,9,1,36.20,57.20,38,19A/19B (50.0%/50.0%)
+SN-USR-03,p2-huu-tai,Truong Dinh Huu Tai,P2,policy_owner,10,5,5,5A/5B (50.0%/50.0%),5,10,0,102.00,55.00,38,19A/19B (50.0%/50.0%)
+SN-USR-04,p3-chi-kha,Tran Chi Kha,P3,steward,10,5,5,5A/5B (50.0%/50.0%),5,7,3,11.60,9.00,38,19A/19B (50.0%/50.0%)
+SN-USR-05,p5-anh-khoa,Nguyen Anh Khoa,P5,"administrator,privacy_security_owner",10,5,5,5A/5B (50.0%/50.0%),5,6,4,123.00,36.80,42,21A/21B (50.0%/50.0%)
