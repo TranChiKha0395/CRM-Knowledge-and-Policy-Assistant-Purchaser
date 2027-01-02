@@ -1,0 +1,176 @@
+{
+  "audit_label": "CKPA-217-Cumulative-W1-W10-194Cases",
+  "stage": "final-del03",
+  "generated_at_vn": "2027-01-02T10:28:39.952194+07:00",
+  "effort_audit": {
+    "file": "uat\\g3\\w10\\w1_w10_cumulative_pilot_effort_logs_194_cases.csv",
+    "sha256": "141cffd8db53d46eec1a891c9ff71c8ab3734c77dec298d30d65b057144bb568",
+    "total_rows": 194,
+    "distinct_task_id_count": 194,
+    "duplicate_task_id_count": 0,
+    "duplicate_task_ids": {},
+    "once_only_pass": true,
+    "missing_headers": [],
+    "schema_error_count": 0,
+    "schema_errors": [],
+    "sod_violation_count": 0,
+    "sod_violations": [],
+    "pii_hit_count": 0,
+    "pii_hits": [],
+    "arm_balance": {
+      "arm_a_manual": 97,
+      "arm_b_ckpa": 97,
+      "arm_a_pct": 50.0,
+      "arm_b_pct": 50.0,
+      "tolerance_pct": 5.0,
+      "balance_pass": true,
+      "per_actor": {
+        "p1-my-van": {
+          "arm_a_manual": 19,
+          "arm_b_ckpa": 19
+        },
+        "p2-huu-tai": {
+          "arm_b_ckpa": 19,
+          "arm_a_manual": 19
+        },
+        "p3-chi-kha": {
+          "arm_a_manual": 19,
+          "arm_b_ckpa": 19
+        },
+        "p4-tra-my": {
+          "arm_a_manual": 19,
+          "arm_b_ckpa": 19
+        },
+        "p5-anh-khoa": {
+          "arm_b_ckpa": 21,
+          "arm_a_manual": 21
+        }
+      }
+    },
+    "coverage_and_density": {
+      "active_rep_users_count": 5,
+      "rep_users_with_both_arms": 5,
+      "active_dates_count": 14,
+      "per_date_vn": {
+        "2026-12-19": {
+          "arm_a_manual": 10,
+          "arm_b_ckpa": 12
+        },
+        "2026-12-20": {
+          "arm_a_manual": 5,
+          "arm_b_ckpa": 20
+        },
+        "2026-12-21": {
+          "arm_a_manual": 6,
+          "arm_b_ckpa": 3
+        },
+        "2026-12-22": {
+          "arm_b_ckpa": 2,
+          "arm_a_manual": 5
+        },
+        "2026-12-23": {
+          "arm_a_manual": 5,
+          "arm_b_ckpa": 3
+        },
+        "2026-12-24": {
+          "arm_b_ckpa": 5,
+          "arm_a_manual": 8
+        },
+        "2026-12-25": {
+          "arm_b_ckpa": 7,
+          "arm_a_manual": 10
+        },
+        "2026-12-26": {
+          "arm_b_ckpa": 12,
+          "arm_a_manual": 15
+        },
+        "2026-12-27": {
+          "arm_a_manual": 8,
+          "arm_b_ckpa": 8
+        },
+        "2026-12-29": {
+          "arm_a_manual": 5,
+          "arm_b_ckpa": 5
+        },
+        "2026-12-30": {
+          "arm_a_manual": 5,
+          "arm_b_ckpa": 5
+        },
+        "2026-12-31": {
+          "arm_b_ckpa": 5,
+          "arm_a_manual": 5
+        },
+        "2027-01-01": {
+          "arm_a_manual": 5,
+          "arm_b_ckpa": 5
+        },
+        "2027-01-02": {
+          "arm_a_manual": 5,
+          "arm_b_ckpa": 5
+        }
+      },
+      "outcome_by_arm": {
+        "arm_a_manual": {
+          "resolved": 97
+        },
+        "arm_b_ckpa": {
+          "resolved": 56,
+          "needs_referral": 36,
+          "manual_lookup_needed": 5
+        }
+      },
+      "lost_effort_by_arm": {
+        "arm_b_ckpa": 42
+      }
+    },
+    "outcomes": {
+      "resolved": 153,
+      "needs_referral": 36,
+      "manual_lookup_needed": 5
+    },
+    "lost_effort_count": 42,
+    "lost_effort_rate_pct": 21.65,
+    "effort_stats": {
+      "arm_a_manual": {
+        "n": 97,
+        "mean_sec": 116.05,
+        "median_sec": 103.0,
+        "q1_sec": 55.0,
+        "q3_sec": 185.0,
+        "iqr_sec": 130.0,
+        "stdev_sec": 74.28,
+        "ci95_half_width_sec": 14.78,
+        "mean_min": 1.93,
+        "median_min": 1.72,
+        "iqr_min": 2.17
+      },
+      "arm_b_ckpa": {
+        "n": 97,
+        "mean_sec": 48.82,
+        "median_sec": 35.0,
+        "q1_sec": 22.0,
+        "q3_sec": 54.0,
+        "iqr_sec": 32.0,
+        "stdev_sec": 49.94,
+        "ci95_half_width_sec": 9.94,
+        "mean_min": 0.81,
+        "median_min": 0.58,
+        "iqr_min": 0.53
+      },
+      "relative_effort_reduction_pct": 57.93,
+      "relative_median_reduction_pct": 66.02,
+      "vs_g0_baseline_mean_reduction_pct": 94.76,
+      "vs_g0_baseline_median_reduction_pct": 95.92,
+      "uncertainty_bootstrap_95ci": {
+        "iterations": 2000,
+        "mean_reduction_ci95_low_pct": 46.89,
+        "mean_reduction_ci95_high_pct": 67.1,
+        "median_reduction_ci95_low_pct": 58.0,
+        "median_reduction_ci95_high_pct": 72.01
+      },
+      "meets_20pct_gate": true
+    }
+  },
+  "s5_immutable_check": null,
+  "package_audit": null
+}
